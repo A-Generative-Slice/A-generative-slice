@@ -50,7 +50,8 @@ export const CityPage = () => {
                     '@type': 'ProfessionalService',
                     name: 'A Generative Slice',
                     url: SITE,
-                    telephone: '+917812891494',
+                    telephone: '+91-78128-91494',
+                    hasMap: 'https://maps.google.com/?q=13.05692,80.24248',
                     email: 'smdhussain@agenerativeslice.com',
                     address: {
                         '@type': 'PostalAddress',
@@ -59,6 +60,11 @@ export const CityPage = () => {
                         addressRegion: 'Tamil Nadu',
                         postalCode: '600034',
                         addressCountry: 'IN'
+                    },
+                    geo: {
+                        '@type': 'GeoCoordinates',
+                        latitude: 13.05692,
+                        longitude: 80.24248
                     }
                 },
                 areaServed: { '@type': 'City', name: 'Chennai' }

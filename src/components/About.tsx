@@ -88,7 +88,7 @@ export const About = () => {
                                     <Building className="w-3.5 h-3.5" /> Chennai Engineering Hub
                                 </div>
                                 <h3 className="text-white text-3xl font-black tracking-tight mb-2">A Generative Slice Labs</h3>
-                                <p className="text-white/60 text-sm max-w-xs font-mono">13.0827° N, 80.2707° E • Chennai, India</p>
+                                <p className="text-white/60 text-sm max-w-xs font-mono">13.05692° N, 80.24248° E • Chennai, India</p>
                             </div>
                         </div>
 

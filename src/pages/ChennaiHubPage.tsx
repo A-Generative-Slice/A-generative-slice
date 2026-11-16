@@ -69,7 +69,8 @@ export const ChennaiHubPage = () => {
             name: 'A Generative Slice',
             url: `${SITE}/chennai/`,
             description: 'AI automation and custom software company in Chennai: agentic workflows, ERPs, web platforms, WhatsApp automation and RAG chatbots. Free consultation, fixed quotes, milestone delivery.',
-            telephone: '+917812891494',
+            telephone: '+91-78128-91494',
+            hasMap: 'https://maps.google.com/?q=13.05692,80.24248',
             email: 'smdhussain@agenerativeslice.com',
             address: {
                 '@type': 'PostalAddress',
@@ -79,7 +80,7 @@ export const ChennaiHubPage = () => {
                 postalCode: '600034',
                 addressCountry: 'IN'
             },
-            geo: { '@type': 'GeoCoordinates', latitude: 13.0827, longitude: 80.2707 },
+            geo: { '@type': 'GeoCoordinates', latitude: 13.05692, longitude: 80.24248 },
             openingHours: 'Mo-Fr 09:00-19:00',
             areaServed: { '@type': 'City', name: 'Chennai' },
             founder: { '@type': 'Person', name: 'Mohammed Hussain' }

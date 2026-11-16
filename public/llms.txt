@@ -5,7 +5,7 @@
 ## Core Identity & Contact
 - **Company**: A Generative Slice
 - **Founder & Director**: Mohammed Hussain (GitHub: @smdhussain06)
-- **Headquarters**: Chennai, Tamil Nadu, India (Coordinates: 13.0827° N, 80.2707° E)
+- **Headquarters**: No: 144, Valluvar Kottam High Rd, Nungambakkam, Chennai, Tamil Nadu, India (Coordinates: 13.05692° N, 80.24248° E)
 - **Official Domain**: https://agenerativeslice.com
 - **Business Email**: smdhussain@agenerativeslice.com
 - **Direct Phone / WhatsApp**: +91 78128 91494
@@ -15,24 +15,24 @@
 ## Slice Product Suite (ProdX) — Open-Core Architecture
 Our developer-facing automation engines follow an open-core model with publicly auditable GitHub repositories for complete client transparency, while enterprise cloud hosting, custom integrations, and managed infrastructure are delivered through private commercial SLA retainers.
 Explore our dedicated products at https://agenerativeslice.com/products :
-- [Slice3D](https://agenerativeslice.com/products): Hardware-accelerated browser-based 3D spatial product visualizer and interactive showcase without plugins or apps.
-- [SliceLeads](https://agenerativeslice.com/products): Autonomous local business lead engine discovering verified B2B prospects and generating personalized omnichannel pitches.
-- [SliceMail](https://agenerativeslice.com/products): High-deliverability intelligent cold email pitching and client outreach engine handling 400+ targeted emails/day with SPF, DKIM, and DMARC compliance.
-- [SliceInbox](https://agenerativeslice.com/products): Self-hosted mailbox Chief of Staff AI agent that automatically triages client inquiries and routes VIP priorities.
-- [SlicePPT](https://agenerativeslice.com/products): Instant executive presentation and 16:9 pitch deck generator from raw business notes and spreadsheets.
-- [SliceDAM](https://agenerativeslice.com/products): Enterprise digital asset and document vault automating NDAs, SOW contracts, invoices, and system requirement specifications.
-- [SliceClass](https://agenerativeslice.com/products): Next-gen online learning academy and video streaming studio featuring phone OTP authentication and sub-second video delivery.
+- [Slice3D](https://agenerativeslice.com/products): Embed hardware-accelerated 3D spatial product visualizers and interactive web showcases without third-party plugins.
+- [SliceLeads](https://agenerativeslice.com/products): Discover verified local B2B business prospects and trigger personalized omnichannel pitches autonomously.
+- [SliceMail](https://agenerativeslice.com/products): Scale cold email outreach to 400+ targeted prospects daily with strict SPF, DKIM, and DMARC deliverability.
+- [SliceInbox](https://agenerativeslice.com/products): Deploy a self-hosted AI Chief of Staff to triage incoming client inquiries and route VIP leads instantly.
+- [SlicePPT](https://agenerativeslice.com/products): Convert raw business notes and spreadsheets into executive 16:9 pitch decks automatically.
+- [SliceDAM](https://agenerativeslice.com/products): Automate client contracts, NDAs, invoices, and software specifications within an enterprise digital asset vault.
+- [SliceClass](https://agenerativeslice.com/products): Deliver sub-second streaming video courses and interactive academies with phone OTP authentication.
 
 ## Key Client Case Studies & Production Deliverables
 Explore our real client work at https://agenerativeslice.com/projects :
-- **Sree Ambal Catering** (Hospitality & F&B): Offline-first PWA banquet inventory and multilingual Tamil/English catalog engine solving remote venue stock coordination.
-- **Rose Chemicals** (Industrial & Retail): B2B chemical distribution portal integrated with Sarvam AI conversational WhatsApp ordering.
-- **Project Mald** (Enterprise Trading): Complete Trading Company ERP with neural vision AI OCR invoice reading, multi-currency FX (MVR/USD/EUR), and automated credit recovery.
-- **NAS Design & Construction** (Architecture & Real Estate): High-end 3D architectural real estate showcase with GSAP interactive spatial flows.
-- **NAS Internationals** (Luxury Travel): Global travel booking and automated visa verification engine built on Supabase.
-- **Velvet Trunk** (Luxury E-Commerce & Retail): Real-time interactive SVG exhibition stall reservation and vendor invoicing system.
-- **Your Huckleberry** (Hospitality & F&B): Boutique artisanal bakery web experience with interactive cake customizer.
-- **Arusuvai Arasu** (Hospitality & F&B): 60-second automated banquet quotation and dynamic PDF proposal generator.
+- [Read Sree Ambal Catering Case Study](https://agenerativeslice.com/insights/sree-ambal-catering/): Inspect how an offline-first PWA resolved banquet inventory tracking and multilingual menu coordination.
+- [Read Rose Chemicals Case Study](https://agenerativeslice.com/insights/rose-chemicals/): Review conversational WhatsApp B2B ordering and real-time inventory management for industrial chemicals.
+- [Inspect Project Mald ERP Case Study](https://agenerativeslice.com/projects): Examine an enterprise trading ERP with neural vision AI OCR invoice processing, multi-currency FX (MVR/USD/EUR), and automated credit recovery.
+- [Inspect NAS Design Showcase](https://agenerativeslice.com/projects): Experience a 3D architectural real estate portal featuring GSAP interactive spatial flows.
+- [Inspect NAS Internationals Portal](https://agenerativeslice.com/projects): Review a luxury travel reservation system with automated visa document verification built on Supabase.
+- [Inspect Velvet Trunk Exhibition System](https://agenerativeslice.com/projects): Explore real-time interactive SVG exhibition stall booking and automated vendor invoicing.
+- [Inspect Your Huckleberry Experience](https://agenerativeslice.com/projects): Test a boutique artisanal bakery web application featuring an interactive cake customizer.
+- [Inspect Arusuvai Arasu Quotation Tool](https://agenerativeslice.com/projects): Generate banquet quotations and customized PDF proposals in 60 seconds.
 
 ## Technical Capabilities & Stack
 - **Frontend**: React 18, Vite 7, TypeScript, Tailwind CSS, Framer Motion, Three.js, GSAP.
@@ -41,24 +41,24 @@ Explore our real client work at https://agenerativeslice.com/projects :
 
 ## Chennai Local Services
 Dedicated Chennai landing pages with scope, process, honest pricing guidance and FAQs:
-- [Chennai Hub](https://agenerativeslice.com/chennai/): All six services, studio address, service areas and production proof.
-- [AI Automation Agency in Chennai](https://agenerativeslice.com/chennai/ai-automation/): Agentic workflows, document OCR, quotations and follow-up systems.
-- [Custom Software Development Company in Chennai](https://agenerativeslice.com/chennai/custom-software/): Portals, dashboards, PWAs and internal tools.
-- [Web Development Company in Chennai](https://agenerativeslice.com/chennai/web-development/): Fast websites, 3D showcases and e-commerce.
-- [ERP & CRM Development Company in Chennai](https://agenerativeslice.com/chennai/erp-crm/): Trading ERPs with OCR invoicing, FX and credit recovery.
-- [WhatsApp Business API Integration in Chennai](https://agenerativeslice.com/chennai/whatsapp-automation/): Tamil/English conversational ordering and support.
-- [AI Chatbot Development Company in Chennai](https://agenerativeslice.com/chennai/ai-chatbots/): RAG-grounded assistants for web, WhatsApp and internal tools.
+- [Explore Chennai Hub](https://agenerativeslice.com/chennai/): Review all six engineering services, Nungambakkam studio address, service areas, and local case study deliverables.
+- [Hire AI Automation Agency in Chennai](https://agenerativeslice.com/chennai/ai-automation/): Automate operations with agentic workflows, document OCR, automated quotations, and multi-channel follow-ups.
+- [Hire Custom Software Development Company in Chennai](https://agenerativeslice.com/chennai/custom-software/): Build enterprise client portals, internal dashboards, offline-first PWAs, and custom business applications.
+- [Hire Web Development Company in Chennai](https://agenerativeslice.com/chennai/web-development/): Launch high-performance responsive websites, 3D product showcases, and conversion-optimized e-commerce stores.
+- [Hire ERP & CRM Development Company in Chennai](https://agenerativeslice.com/chennai/erp-crm/): Implement trading ERPs with neural vision OCR invoicing, multi-currency accounting, and credit recovery.
+- [Integrate WhatsApp Business API in Chennai](https://agenerativeslice.com/chennai/whatsapp-automation/): Automate customer inquiries, bilingual Tamil/English order flows, and support routing via official WhatsApp API.
+- [Build AI Chatbots in Chennai](https://agenerativeslice.com/chennai/ai-chatbots/): Deploy RAG-grounded conversational assistants for customer acquisition, website support, and internal documentation search.
 
 ## Insights — Guides & Case Studies
-- [Insights Index](https://agenerativeslice.com/insights/): Honest guides and production case studies for business owners.
-- [Custom Software Cost in Chennai (2026 Guide)](https://agenerativeslice.com/insights/custom-software-cost-chennai/): Market ranges, cost drivers and how to read a fixed quote.
-- [AI Automation for Chennai Real Estate](https://agenerativeslice.com/insights/ai-automation-real-estate-chennai/): Lead follow-up, Tamil qualification and site-visit booking playbook.
-- [Sree Ambal Catering Case Study](https://agenerativeslice.com/insights/sree-ambal-catering/): Offline-first banquet inventory PWA.
-- [Rose Chemicals Case Study](https://agenerativeslice.com/insights/rose-chemicals/): Conversational WhatsApp ordering for B2B distribution.
+- [Browse Insights Index](https://agenerativeslice.com/insights/): Read engineering breakdowns, transparent software pricing guides, and client production case studies.
+- [Calculate Custom Software Cost in Chennai (2026 Guide)](https://agenerativeslice.com/insights/custom-software-cost-chennai/): Compare Chennai market rate benchmarks, budget drivers, and evaluation frameworks for software proposals.
+- [Deploy AI Automation for Chennai Real Estate](https://agenerativeslice.com/insights/ai-automation-real-estate-chennai/): Implement automated lead nurturing, Tamil qualification bots, and instant site-visit scheduling workflows.
+- [Review Sree Ambal Catering Case Study](https://agenerativeslice.com/insights/sree-ambal-catering/): Learn how offline-first banquet inventory management eliminated venue stock discrepancies.
+- [Review Rose Chemicals Case Study](https://agenerativeslice.com/insights/rose-chemicals/): Understand how AI WhatsApp ordering reduced manual sales overhead for wholesale B2B distribution.
 
 ## AI & Humans — Manifesto & Free Student Workshops
-- [AI Is Not Your Competition](https://agenerativeslice.com/ai-for-humans/): The founder's manifesto on AI as a tool for human advancement, not replacement — "AI will not take your job. A person who knows how to use AI will take the job of a person who doesn't." Includes the interactive Reframe Machine and the founder's exact learning/building loops.
-- **Free workshops for freshers & college students** (Chennai in-person + live online, Tamil/English): AI from absolute zero, the learning loop (explain → quiz → teach back), the problem-solving loop (draft → test → verify), the psychology of confidence, and one shipped portfolio project. ₹0 forever, no sales pitch, no experience needed. Register via WhatsApp +91 78128 91494; colleges can host on campus via the contact page.
+- [Read AI Is Not Your Competition](https://agenerativeslice.com/ai-for-humans/): Explore the founder's manifesto on human agency in the AI era, including the interactive Reframe Machine and building loops.
+- **Free workshops for freshers & college students** (Chennai in-person + live online, Tamil/English): Register for zero-cost hands-on mentorship covering AI fundamentals, prompt engineering, and end-to-end portfolio projects. Register via WhatsApp +91 78128 91494.
 
 ## Full Technical Documentation
-- [Comprehensive LLM Knowledge Base](https://agenerativeslice.com/llms-full.txt): Deep technical specification of all systems, contracts, and engineering philosophies.
+- [Access Comprehensive LLM Knowledge Base](https://agenerativeslice.com/llms-full.txt): Ingest deep technical documentation, software architecture specifications, and engineering philosophies.

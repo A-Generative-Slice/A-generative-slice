@@ -5,7 +5,7 @@
  * Keep titles/descriptions in sync with src/App.tsx ROUTE_SEO + src/data/routeMeta.ts.
  */
 export const SITE = 'https://agenerativeslice.com';
-export const LASTMOD = '2026-11-08';
+export const LASTMOD = '2026-11-16';
 
 export const ROUTES = [
   {
