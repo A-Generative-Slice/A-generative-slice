@@ -2,12 +2,16 @@ import { formConfig } from '../data/config';
 import { uploadAttachmentToSupabase, insertProjectInquiry, insertCareerApplication } from './supabaseClient';
 
 export interface LeadFormData {
-    fullName: string;
-    email: string;
-    phone: string;
-    company: string;
-    category: 'Hospitality & F&B' | '3D & Architecture' | 'Enterprise Systems' | 'AI & Automation' | string;
-    message: string;
+    fullName?: string;
+    name?: string;
+    email?: string;
+    phone?: string;
+    contact?: string;
+    company?: string;
+    category?: string;
+    budget?: string;
+    message?: string;
+    projectIdea?: string;
     attachment?: File | null;
     formType?: string;
     submittedAt?: string;
@@ -16,6 +20,7 @@ export interface LeadFormData {
     landline?: string;
     linkedIn?: string;
     instagram?: string;
+    [key: string]: unknown;
 }
 
 export interface SubmitOptions {
@@ -24,7 +29,7 @@ export interface SubmitOptions {
 }
 
 export const submitForm = async (
-    data: LeadFormData | FormData | Record<string, any>,
+    data: LeadFormData | FormData | Record<string, unknown>,
     options?: SubmitOptions
 ): Promise<{ success: boolean; error?: string }> => {
     const provider = formConfig.provider;
@@ -33,7 +38,7 @@ export const submitForm = async (
         // Master local backup for all form submissions
         try {
             if (typeof window !== 'undefined' && window.localStorage) {
-                const existing = JSON.parse(localStorage.getItem('ags_master_leads') || '[]');
+                const existing = JSON.parse(localStorage.getItem('ags_master_leads') || '[]') as unknown[];
                 existing.push({
                     data: data instanceof FormData ? 'multipart_form_data' : data,
                     formType: options?.formType || 'Lead Inquiry',
@@ -46,8 +51,7 @@ export const submitForm = async (
             console.warn('Master local backup notice:', e);
         }
 
-        // Normalize payload into standard CRM/Supabase structure
-        let payload: FormData | Record<string, any>;
+        let payload: FormData | Record<string, unknown>;
         const metadata = {
             formType: options?.formType || 'Lead Inquiry',
             subject: options?.subject || 'New Client Brief',
@@ -57,12 +61,11 @@ export const submitForm = async (
 
         if (data instanceof FormData) {
             payload = data;
-            if (options?.subject) payload.append('subject', options.subject);
-            if (options?.formType) payload.append('formType', options.formType);
+            if (options?.subject && !payload.has('subject')) payload.append('subject', options.subject);
+            if (options?.formType && !payload.has('formType')) payload.append('formType', options.formType);
             payload.append('submittedAt', metadata.submittedAt);
             payload.append('sourceUrl', metadata.sourceUrl);
         } else {
-            // Check if there is an attachment file
             const hasFile = data.attachment instanceof File;
             if (hasFile) {
                 const fd = new FormData();
@@ -81,7 +84,7 @@ export const submitForm = async (
 
         // 1. Supabase Provider
         if (provider === 'supabase') {
-            let fields: Record<string, any> = {};
+            let fields: Record<string, string> = {};
             let fileAttachment: File | null = null;
 
             if (data instanceof FormData) {
@@ -93,13 +96,17 @@ export const submitForm = async (
                     }
                 });
             } else {
-                fields = { ...data };
+                fields = Object.fromEntries(
+                    Object.entries(data)
+                        .filter(([, v]) => typeof v === 'string')
+                        .map(([k, v]) => [k, v as string])
+                );
                 if (data.attachment instanceof File) {
                     fileAttachment = data.attachment;
                 }
             }
 
-            let attachmentUrl: string | undefined = undefined;
+            let attachmentUrl: string | undefined;
             if (fileAttachment) {
                 const uploadRes = await uploadAttachmentToSupabase(fileAttachment);
                 if (uploadRes.success) {
@@ -112,8 +119,8 @@ export const submitForm = async (
                     name: fields.name || fields.fullName || 'Candidate',
                     email: fields.email || '',
                     phone: fields.phone || fields.contact,
-                    role: fields.role || fields.position,
-                    portfolioUrl: fields.portfolioUrl || fields.portfolio,
+                    role: fields.role || fields.position || fields.post,
+                    portfolioUrl: fields.portfolioUrl || fields.portfolio || fields.linkedIn,
                     resumeUrl: attachmentUrl || fields.resumeUrl,
                     notes: fields.message || fields.notes || fields.coverNote
                 });
@@ -124,16 +131,17 @@ export const submitForm = async (
                 fields.website ? `Website: ${fields.website}` : '',
                 fields.landline ? `Landline: ${fields.landline}` : '',
                 fields.linkedIn ? `LinkedIn: ${fields.linkedIn}` : '',
-                fields.instagram ? `Instagram: ${fields.instagram}` : '',
-            ].filter(Boolean).join('\n');
+                fields.instagram ? `Instagram: ${fields.instagram}` : ''
+            ]
+                .filter(Boolean)
+                .join('\n');
 
-            // Default to Project Inquiry
             return await insertProjectInquiry({
                 name: fields.name || fields.fullName || 'Prospective Client',
                 email: fields.email || '',
                 phone: fields.phone || fields.contact,
                 company: fields.company,
-                category: fields.category || options?.formType || 'Web Development & AI',
+                category: fields.category || options?.formType || 'Dedicated AI Wing',
                 budget: fields.budget,
                 message: fullMessageNotes,
                 attachmentUrl
@@ -161,7 +169,7 @@ export const submitForm = async (
             await fetch(zohoUrl, {
                 method: 'POST',
                 body: formDataToSend,
-                mode: 'no-cors' // Web-to-lead forms are cross-origin opaque
+                mode: 'no-cors'
             });
             return { success: true };
         }
@@ -170,9 +178,7 @@ export const submitForm = async (
         if (provider === 'formspree') {
             const url = `https://formspree.io/f/${formConfig.formspreeId}`;
             let body: BodyInit;
-            const headers: HeadersInit = {
-                'Accept': 'application/json'
-            };
+            const headers: HeadersInit = { Accept: 'application/json' };
 
             if (payload instanceof FormData) {
                 body = payload;
@@ -181,22 +187,18 @@ export const submitForm = async (
                 headers['Content-Type'] = 'application/json';
             }
 
-            const res = await fetch(url, {
-                method: 'POST',
-                body,
-                headers
-            });
-            
-            return { success: res.ok };
-        } 
-        
-        // 2. Web3Forms Provider
+            const res = await fetch(url, { method: 'POST', body, headers });
+            return {
+                success: res.ok,
+                error: res.ok ? undefined : 'Form delivery service returned an error.'
+            };
+        }
+
+        // 4. Web3Forms Provider
         if (provider === 'web3forms') {
             const url = 'https://api.web3forms.com/submit';
             let body: BodyInit;
-            const headers: HeadersInit = {
-                'Accept': 'application/json'
-            };
+            const headers: HeadersInit = { Accept: 'application/json' };
 
             if (payload instanceof FormData) {
                 payload.append('access_key', formConfig.web3formsAccessKey);
@@ -213,20 +215,21 @@ export const submitForm = async (
                 headers['Content-Type'] = 'application/json';
             }
 
-            const res = await fetch(url, {
-                method: 'POST',
-                body,
-                headers
-            });
+            const res = await fetch(url, { method: 'POST', body, headers });
+            const json = (await res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+            const ok = res.ok && json?.success !== false;
 
-            return { success: res.ok };
+            return {
+                success: ok,
+                error: ok ? undefined : json?.message || 'Form delivery failed. Please message us on WhatsApp.'
+            };
         }
 
-        // 3. EmailJS Provider (SMTP auto-responder support)
+        // 5. EmailJS Provider
         if (provider === 'emailjs') {
             const url = 'https://api.emailjs.com/api/v1.0/email/send';
-            
-            let templateParams: Record<string, any> = {};
+            let templateParams: Record<string, unknown> = {};
+
             if (payload instanceof FormData) {
                 payload.forEach((value, key) => {
                     if (typeof value === 'string') {
@@ -247,16 +250,18 @@ export const submitForm = async (
                     user_id: formConfig.emailjs.publicKey,
                     template_params: templateParams
                 }),
-                headers: {
-                    'Content-Type': 'application/json'
-                }
+                headers: { 'Content-Type': 'application/json' }
             });
 
-            return { success: res.ok };
+            return {
+                success: res.ok,
+                error: res.ok ? undefined : 'Email delivery service returned an error.'
+            };
         }
 
         return { success: false, error: 'Invalid form submission provider configured.' };
-    } catch (err: any) {
-        return { success: false, error: err?.message || 'Network request failed' };
+    } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Network request failed';
+        return { success: false, error: message };
     }
 };

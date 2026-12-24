@@ -157,11 +157,11 @@ export const PrivacyPage = () => {
                 <p>
                     Deletion requests are processed within <strong className="font-semibold text-black dark:text-white">48 hours</strong>.
                     Start here:{' '}
-                    <Link to="/data-deletion" className="font-semibold text-black dark:text-white underline decoration-black/20 dark:decoration-white/30 underline-offset-4 hover:decoration-black dark:hover:decoration-white transition-all">
+                    <Link to="/data-deletion/" className="font-semibold text-black dark:text-white underline decoration-black/20 dark:decoration-white/30 underline-offset-4 hover:decoration-black dark:hover:decoration-white transition-all">
                         Data Deletion Instructions
                     </Link>, or email{' '}
-                    <a href="mailto:agenerativeslice@gmail.com" className="font-semibold text-black dark:text-white underline decoration-black/20 dark:decoration-white/30 underline-offset-4 hover:decoration-black dark:hover:decoration-white transition-all">
-                        agenerativeslice@gmail.com
+                    <a href="mailto:smdhussain@agenerativeslice.com" className="font-semibold text-black dark:text-white underline decoration-black/20 dark:decoration-white/30 underline-offset-4 hover:decoration-black dark:hover:decoration-white transition-all">
+                        smdhussain@agenerativeslice.com
                     </a>.
                 </p>
             </LegalSection>

@@ -4,7 +4,7 @@ import App from './App.tsx'
 import ErrorBoundary from './components/ErrorBoundary.tsx'
 import './index.css'
 
-// GA4 loads only when VITE_GA4_MEASUREMENT_ID is set (no-op otherwise)
+// Google Analytics 4 — loads automatically when VITE_GA4_MEASUREMENT_ID is set
 const gaId = import.meta.env.VITE_GA4_MEASUREMENT_ID
 if (gaId) {
   const script = document.createElement('script')
@@ -18,6 +18,20 @@ if (gaId) {
   }
   w.gtag('js', new Date())
   w.gtag('config', gaId)
+}
+
+// Microsoft Clarity — free session heatmaps & click tracking when VITE_CLARITY_PROJECT_ID is set
+const clarityId = import.meta.env.VITE_CLARITY_PROJECT_ID
+if (clarityId) {
+  const w = window as unknown as Record<string, unknown>
+  const fn = (...args: unknown[]) => {
+    ((fn as unknown as { q: unknown[][] }).q = (fn as unknown as { q: unknown[][] }).q || []).push(args)
+  }
+  w.clarity = w.clarity || fn
+  const script = document.createElement('script')
+  script.async = true
+  script.src = `https://www.clarity.ms/tag/${clarityId}`
+  document.head.appendChild(script)
 }
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

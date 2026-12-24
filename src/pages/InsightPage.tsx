@@ -46,8 +46,13 @@ export const InsightPage = () => {
                 description: data.description,
                 image: `${SITE}/og-card.png`,
                 datePublished: data.date,
-                dateModified: data.date,
-                author: { '@type': 'Organization', name: 'A Generative Slice', url: SITE },
+                dateModified: '2026-12-24',
+                author: {
+                    '@type': 'Person',
+                    name: 'Mohammed Hussain',
+                    jobTitle: 'Founder & AI Systems Director',
+                    url: 'https://github.com/smdhussain06'
+                },
                 publisher: {
                     '@type': 'Organization',
                     name: 'A Generative Slice',
@@ -134,7 +139,7 @@ export const InsightPage = () => {
                         >
                             <span className="inline-flex items-center gap-1.5"><CalendarDays className="w-3.5 h-3.5" /> {formatDate(data.date)}</span>
                             <span className="inline-flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" /> {data.readMins} min read</span>
-                            <span>By A Generative Slice, Chennai</span>
+                            <span>By Mohammed Hussain · A Generative Slice, Chennai</span>
                             {cs && <span className="inline-flex items-center gap-1.5"><Layers className="w-3.5 h-3.5" /> {cs.industry}</span>}
                         </motion.div>
                         <motion.div

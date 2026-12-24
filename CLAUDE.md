@@ -10,7 +10,8 @@ This file serves as the persistent memory and technical specification for Claude
 - **Entity**: **A Generative Slice (AGS)**
 - **Domain**: [https://agenerativeslice.com](https://agenerativeslice.com)
 - **CEO & Managing Director**: **Mohammed Hussain** (`smdhussain06`, `smdhussain@agenerativeslice.com`)
-- **Core Offering**: **Customized AI Development** — building custom generative AI pipelines, automated CAD/BIM drafting integrations, architectural BOQ generators, and closed-loop data tools for enterprises.
+- **Core Offering**: **Dedicated Embedded AI & Tech Wing (Monthly Partnership)** — auditing client companies end-to-end and operating their full technical & growth side under three divisions: Brand/Web/Daily AI Content (**Rio**), Lead Gen/Client Pitching/Conversion (**Jax**), and Multi-Team Process Automation & Deep Tech (**Arlo**). **Strict Policy: NEVER display public budgets or pricing tiers on the website.**
+- **Active Monthly Partners**: LiteLab Design Consultants LLP (6+ months, 35-person multi-division practice), NAS Design & Construction (web + daily AI video content pipeline), Your Huckleberry (`yourhuckleberry.in`, web + SEO + automated pitching + Meta Ads).
 - **MSME Registration**: `UDYAM-TN-02-0471493` (Micro-Enterprise, Govt. of India).
 - **Brand Colors**:
   - Primary Orange: `#FF8C1A`

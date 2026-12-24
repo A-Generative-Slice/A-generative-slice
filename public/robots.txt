@@ -4,9 +4,16 @@
 User-agent: *
 Allow: /
 Disallow: /assets/*.map$
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-# Explicitly enable and welcome AI Search Engines & LLM Web Crawlers (GEO)
-User-agent: GPTBot
+# Search & AI Search Citability Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -18,10 +25,17 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: Claude-SearchBot
 Allow: /
 
-User-agent: Claude-Web
+User-agent: Claude-User
+Allow: /
+
+# AI Training & Ecosystem Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
 Allow: /
 
 User-agent: Google-Extended
@@ -42,7 +56,5 @@ Allow: /
 User-agent: DeepSeekBot
 Allow: /
 
-# Canonical XML Sitemap & LLM Knowledge Specification
+# Canonical XML Sitemap
 Sitemap: https://agenerativeslice.com/sitemap.xml
-LLMs-Txt: https://agenerativeslice.com/llms.txt
-LLMs-Full-Txt: https://agenerativeslice.com/llms-full.txt

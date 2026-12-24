@@ -1,311 +1,359 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Code, Bot, Workflow, Cloud, ShoppingCart, GraduationCap, LineChart, Lightbulb, Users, Sparkles, Calendar, Phone, MailOpen, Send } from 'lucide-react';
+import {
+    Check,
+    CheckCircle2,
+    Send,
+    MessageCircle,
+    AlertTriangle,
+    Video,
+    Target,
+    Workflow,
+    Globe,
+    Search,
+    Megaphone
+} from 'lucide-react';
+import { AI_WING_DIVISIONS } from '../data/aiWingData';
+import { companyContacts, buildWhatsAppFallbackUrl } from '../data/config';
 import { submitForm } from '../utils/formSubmit';
 
+const CORE_CAPABILITIES = [
+    {
+        title: 'Daily AI Video & Social Content',
+        description:
+            'Automated AI-assisted video and social content pipelines built around your brand so you stay visible every single day without an in-house media crew.',
+        icon: Video
+    },
+    {
+        title: 'Automated Client Pitching & Outreach',
+        description:
+            'Targeted lead discovery, personalized outreach, and consistent follow-up sequences that keep fresh client conversations landing in your inbox.',
+        icon: Target
+    },
+    {
+        title: 'Multi-Team Process Automation',
+        description:
+            'We audit Planning, Design, BOQ, Accounts, HR, and Operations to eliminate manual copy-pasting, spreadsheet chaos, and repetitive reporting.',
+        icon: Workflow
+    },
+    {
+        title: 'Conversion Websites & Portals',
+        description:
+            'Fast, modern websites, customer ordering hubs, and internal dashboards engineered around how your real buyers and staff actually work.',
+        icon: Globe
+    },
+    {
+        title: 'Search Visibility (SEO & AI Search)',
+        description:
+            'Clean technical structure, local Chennai visibility, and answer-ready content so both Google and AI search tools can discover and recommend you.',
+        icon: Search
+    },
+    {
+        title: 'Meta Ads & Conversion Funnels',
+        description:
+            'Paid social acquisition paired with fast landing pages and WhatsApp Business API follow-ups so ad clicks turn into real booked inquiries.',
+        icon: Megaphone
+    }
+];
+
 export const ServicesListSection = () => {
-    const [consultFormData, setConsultFormData] = useState({
+    const [formData, setFormData] = useState({
         name: '',
         email: '',
         contact: '',
         projectIdea: '',
-        contactPref: 'email'
+        contactPref: 'whatsapp'
     });
-    const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+    const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const [errorText, setErrorText] = useState('');
 
     const handleConsultSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setStatus('sending');
+        setErrorText('');
 
-        // Save backup to localStorage
-        try {
-            const existing = JSON.parse(localStorage.getItem('ags_consult_leads') || '[]');
-            existing.push({
-                ...consultFormData,
-                submittedAt: new Date().toISOString()
-            });
-            localStorage.setItem('ags_consult_leads', JSON.stringify(existing));
-        } catch (err) {
-            console.error('Local backup error:', err);
-        }
-
-        try {
-            await submitForm(consultFormData, {
-                subject: `Free Strategy Consultation Request - ${consultFormData.name}`,
-                formType: 'Free Strategy Consultation Request'
-            });
-        } catch (err) {
-            console.warn('Remote submission notice:', err);
-        }
-
-        setStatus('sent');
-        setConsultFormData({
-            name: '',
-            email: '',
-            contact: '',
-            projectIdea: '',
-            contactPref: 'email'
+        const result = await submitForm(formData, {
+            subject: `AI Wing Audit Request — ${formData.name}`,
+            formType: 'AI Wing Strategy Audit'
         });
-        setTimeout(() => setStatus('idle'), 5000);
+
+        if (result.success) {
+            setStatus('sent');
+            setFormData({
+                name: '',
+                email: '',
+                contact: '',
+                projectIdea: '',
+                contactPref: 'whatsapp'
+            });
+        } else {
+            setStatus('error');
+            setErrorText(result.error || 'Could not reach our form server right now.');
+        }
     };
 
-    const services = [
-        {
-            title: "Websites & Portals That Sell",
-            description: "Fast, beautiful, handcrafted websites and web apps that make your business look like a Fortune 500 company without the Fortune 500 price tag.",
-            icon: <Code className="w-8 h-8" />,
-            accent: "from-blue-500/20 to-indigo-500/20"
-        },
-        {
-            title: "Smart AI Helpers & Chatbots",
-            description: "Friendly AI chatbots and assistants that answer customer questions 24/7, take bookings, and never call in sick on Mondays.",
-            icon: <Bot className="w-8 h-8" />,
-            accent: "from-purple-500/20 to-pink-500/20"
-        },
-        {
-            title: "Everyday Business Automation",
-            description: "Get rid of boring repetitive chores. We connect your tools so emails send, spreadsheets update, and invoices generate themselves while you sleep.",
-            icon: <Workflow className="w-8 h-8" />,
-            accent: "from-orange-500/20 to-red-500/20"
-        },
-        {
-            title: "Rock-Solid Hosting & Cloud",
-            description: "No 3 AM server crashes or confusing cloud bills. We keep your apps fast, secure, and always online so you never lose a customer.",
-            icon: <Cloud className="w-8 h-8" />,
-            accent: "from-sky-500/20 to-blue-500/20"
-        },
-        {
-            title: "Online Stores & Easy Checkout",
-            description: "Clean online stores where customers can actually find what they want and pay in seconds via UPI, card, or WhatsApp.",
-            icon: <ShoppingCart className="w-8 h-8" />,
-            accent: "from-green-500/20 to-emerald-500/20"
-        },
-        {
-            title: "Online Academies & Course Portals",
-            description: "Everything you need to sell your knowledge online—smooth video streaming, simple student logins, and quizzes without clunky plugins.",
-            icon: <GraduationCap className="w-8 h-8" />,
-            accent: "from-yellow-500/20 to-amber-500/20"
-        },
-        {
-            title: "Getting Found on Google & Socials",
-            description: "Honest search engine optimization and targeted campaigns so local customers find you first instead of your competitors.",
-            icon: <LineChart className="w-8 h-8" />,
-            accent: "from-rose-500/20 to-red-500/20"
-        },
-        {
-            title: "Friendly Tech Advice (100% Free)",
-            description: "Got an idea but don't know where to start or how much it should cost? We sit down for a friendly chat, map out your options, and save you from overpaying.",
-            icon: <Lightbulb className="w-8 h-8" />,
-            accent: "from-amber-500/20 to-orange-500/20"
-        },
-        {
-            title: "Real-World Student Mentorship",
-            description: "We help passionate students skip outdated college theory and build real, working software so they can actually get hired.",
-            icon: <Users className="w-8 h-8" />,
-            accent: "from-teal-500/20 to-emerald-500/20"
-        }
-    ];
+    const whatsappFallback = buildWhatsAppFallbackUrl(
+        `Hi A Generative Slice! My name is ${formData.name || '[Name]'} (${formData.contact || formData.email || '[Contact]'}). Preferred channel: ${formData.contactPref}. Pain point: ${formData.projectIdea || '[Details]'}`
+    );
 
     return (
-        <section className="py-32 px-6 relative z-10 bg-[#fafafa] dark:bg-[#050505]">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
-
+        <section className="pt-28 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-[#fafafa] dark:bg-[#0a0a0a]">
             <div className="max-w-7xl mx-auto">
-                {/* Header */}
-                <div className="text-center mb-20 max-w-3xl mx-auto">
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 text-orange-500 font-bold tracking-widest uppercase text-sm mb-4"
-                    >
-                        <Sparkles className="w-4 h-4" />
-                        What We Can Build For You
-                    </motion.div>
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 tracking-tight"
-                    >
-                        AI Automation & Custom Software Services in Chennai, <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Zero Complications</span>
-                    </motion.h1>
-                    <motion.p 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
-                        className="text-black/60 dark:text-white/60 text-lg"
-                    >
-                        Whether you need a brand-new website, an automated business workflow, or a friendly AI chatbot, we craft solutions that just work.
-                    </motion.p>
+                {/* Page Header */}
+                <div className="max-w-3xl mb-16">
+                    <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 border-l-4 border-[#FF5C00] pl-3 mb-4">
+                        Dedicated Monthly AI &amp; Tech Wing
+                    </p>
+                    <h1 className="text-4xl sm:text-5xl font-black text-[#0F172A] dark:text-white tracking-tight leading-tight mb-5">
+                        One Dedicated AI Wing Covering Your{' '}
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5C00] to-[#EA580C]">
+                            Entire Technical Side
+                        </span>
+                    </h1>
+                    <p className="text-base sm:text-lg text-slate-600 dark:text-white/70 leading-relaxed">
+                        We don’t just build one isolated project and walk away. We audit your entire company, plug in as your outsourced AI &amp; Tech Wing on a stable monthly engagement, and continuously run everything from content creation and client pitching to multi-department automation.
+                    </p>
                 </div>
 
-                {/* Services Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32">
-                    {services.map((service, i) => (
-                        <motion.div
-                            key={i}
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: i * 0.1 }}
-                            className="group relative rounded-[2rem] p-8 bg-white dark:bg-[#111111]/80 backdrop-blur-xl border border-black/5 dark:border-white/10 hover:border-orange-500/30 transition-all duration-300 shadow-xl shadow-black/5 dark:shadow-none hover:-translate-y-1"
-                        >
-                            <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl ${service.accent} rounded-tr-[2rem] rounded-bl-[4rem] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-                            
-                            <div className="w-16 h-16 rounded-2xl bg-orange-500/5 text-orange-500 border border-orange-500/10 flex items-center justify-center mb-6 shadow-inner group-hover:scale-115 transition-transform duration-300">
-                                {service.icon}
-                            </div>
-                            
-                            <h3 className="text-2xl font-bold text-black dark:text-white mb-4 relative z-10">{service.title}</h3>
-                            <p className="text-black/60 dark:text-white/60 leading-relaxed text-sm relative z-10">{service.description}</p>
-                        </motion.div>
-                    ))}
+                {/* 3 Specialist Wings */}
+                <div className="mb-20">
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight mb-8">
+                        Three Coordinated Divisions Under One Roof
+                    </h2>
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        {AI_WING_DIVISIONS.map((wing) => (
+                            <article
+                                key={wing.id}
+                                className="rounded-3xl bg-white dark:bg-[#131313] border-2 border-[#FF5C00]/20 hover:border-[#FF5C00] p-6 flex flex-col transition-all shadow-sm"
+                            >
+                                <div className="flex items-center gap-4 mb-5">
+                                    <picture className="shrink-0">
+                                        <source srcSet={wing.webp} type="image/webp" />
+                                        <img
+                                            src={wing.png}
+                                            alt={wing.alt}
+                                            width={96}
+                                            height={120}
+                                            loading="lazy"
+                                            className="w-20 h-24 object-contain"
+                                        />
+                                    </picture>
+                                    <div>
+                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C] dark:text-orange-400 block mb-1">
+                                            {wing.name} · {wing.role}
+                                        </span>
+                                        <h3 className="text-lg font-black text-[#0F172A] dark:text-white leading-snug">
+                                            {wing.wingTitle}
+                                        </h3>
+                                    </div>
+                                </div>
+                                <p className="text-sm text-slate-600 dark:text-white/70 leading-relaxed mb-5">
+                                    {wing.description}
+                                </p>
+                                <ul className="space-y-2 text-sm text-slate-700 dark:text-white/80 flex-grow">
+                                    {wing.capabilities.map((cap) => (
+                                        <li key={cap} className="flex items-start gap-2">
+                                            <Check className="w-4 h-4 text-[#FF5C00] shrink-0 mt-0.5" aria-hidden="true" />
+                                            <span>{cap}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </article>
+                        ))}
+                    </div>
                 </div>
 
-                {/* Strategy Free Consultation Session Section */}
-                <div className="max-w-6xl mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center bg-white dark:bg-[#111] border border-black/5 dark:border-white/5 rounded-[3rem] p-8 md:p-14 lg:p-16 shadow-2xl relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-80 h-80 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
-                        
-                        <div>
-                            <motion.div 
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                className="inline-flex items-center gap-2 text-orange-500 font-bold tracking-widest uppercase text-sm mb-4"
-                            >
-                                <Calendar className="w-4 h-4" />
-                                No Jargon, Just Honest Help
-                            </motion.div>
-                            <motion.h2 
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: 0.1 }}
-                                className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 tracking-tight leading-tight"
-                            >
-                                Grab a Free <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Strategy Chat</span>
-                            </motion.h2>
-                            
-                            <p className="text-black/70 dark:text-white/60 text-lg mb-8 leading-relaxed">
-                                You know your business better than anyone. You know what's eating up your time or what you want to achieve, even if you don't know the technical jargon.
-                            </p>
-                            
-                            <p className="text-black/60 dark:text-white/50 text-md mb-8 leading-relaxed">
-                                That's where we help. We sit down with you, listen carefully, and draw out a clear, step-by-step game plan—completely free of charge, with zero sales pressure.
-                            </p>
-                            
-                            <div className="space-y-4">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-500">
-                                        <Phone className="w-5 h-5" />
+                {/* 6 Everyday Capabilities */}
+                <div className="mb-20">
+                    <h2 className="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight mb-3">
+                        Everything Your Monthly Wing Can Run
+                    </h2>
+                    <p className="text-sm sm:text-base text-slate-600 dark:text-white/70 mb-8 max-w-2xl">
+                        Start with your single highest-pain bottleneck and expand into additional capabilities as your business grows.
+                    </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        {CORE_CAPABILITIES.map((service) => {
+                            const Icon = service.icon;
+                            return (
+                                <div
+                                    key={service.title}
+                                    className="rounded-2xl bg-white dark:bg-[#131313] border border-slate-200 dark:border-white/10 p-6 shadow-sm"
+                                >
+                                    <div className="w-11 h-11 rounded-xl bg-orange-500/10 text-[#EA580C] flex items-center justify-center mb-4">
+                                        <Icon className="w-5 h-5" aria-hidden="true" />
                                     </div>
-                                    <span className="text-sm font-semibold text-black/80 dark:text-white/80">Friendly Phone or WhatsApp Call</span>
+                                    <h3 className="text-lg font-black text-[#0F172A] dark:text-white mb-2">
+                                        {service.title}
+                                    </h3>
+                                    <p className="text-sm text-slate-600 dark:text-white/70 leading-relaxed">
+                                        {service.description}
+                                    </p>
                                 </div>
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-500">
-                                        <MailOpen className="w-5 h-5" />
-                                    </div>
-                                    <span className="text-sm font-semibold text-black/80 dark:text-white/80">Simple, Clear Action Plan</span>
-                                </div>
-                            </div>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* Free Business AI Audit Intake */}
+                <div className="rounded-3xl bg-white dark:bg-[#131313] border-2 border-[#FF5C00]/25 p-7 sm:p-12 shadow-xl">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                        <div className="lg:col-span-5">
+                            <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 mb-3">
+                                Step 01 · Free Consultation
+                            </p>
+                            <h2 className="text-3xl font-black text-[#0F172A] dark:text-white tracking-tight mb-4">
+                                Book Your Free Business AI Audit
+                            </h2>
+                            <p className="text-sm sm:text-base text-slate-600 dark:text-white/70 leading-relaxed mb-6">
+                                Every company has different teams and pain points — so we never force you into cookie-cutter tiers. We sit down, map where time and leads are slipping, and craft a tailored monthly partnership plan privately.
+                            </p>
+                            <a
+                                href={companyContacts.whatsappAuditUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition-colors"
+                            >
+                                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                                Or Message Us on WhatsApp ({companyContacts.phones.primary})
+                            </a>
                         </div>
 
-                        {/* Consultation Intake Form */}
-                        <motion.form 
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
-                            viewport={{ once: true }}
-                            onSubmit={handleConsultSubmit}
-                            className="bg-[#fafafa] dark:bg-[#0a0a0a] border border-black/5 dark:border-white/5 rounded-[2.5rem] p-8 md:p-10 shadow-inner relative z-10"
-                        >
-                            <h3 className="text-xl font-bold text-black dark:text-white mb-6">Request Your Free Chat</h3>
-                            
-                            <div className="space-y-4">
-                                <div>
-                                    <label className="text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider mb-2 block">Name</label>
-                                    <input
-                                        type="text"
-                                        required
-                                        value={consultFormData.name}
-                                        onChange={(e) => setConsultFormData({ ...consultFormData, name: e.target.value })}
-                                        className="w-full bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-2xl px-5 py-4 text-black dark:text-white placeholder-black/30 dark:placeholder-white/30 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/50 transition-all"
-                                        placeholder="Your full name"
-                                    />
+                        <div className="lg:col-span-7">
+                            {status === 'sent' ? (
+                                <div role="status" className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-500/40 p-6 text-center">
+                                    <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-3" aria-hidden="true" />
+                                    <h3 className="text-lg font-black text-slate-900 dark:text-white mb-1">Audit Request Received</h3>
+                                    <p className="text-sm text-slate-600 dark:text-white/70 mb-4">
+                                        We’ll reach out via your preferred channel within 24 hours.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={() => setStatus('idle')}
+                                        className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                                    >
+                                        Submit Another Request
+                                    </button>
                                 </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ) : (
+                                <form onSubmit={handleConsultSubmit} className="space-y-4">
                                     <div>
-                                        <label className="text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider mb-2 block">Email</label>
+                                        <label htmlFor="svc-name" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                            Your Name *
+                                        </label>
                                         <input
-                                            type="email"
+                                            id="svc-name"
+                                            name="name"
+                                            type="text"
                                             required
-                                            value={consultFormData.email}
-                                            onChange={(e) => setConsultFormData({ ...consultFormData, email: e.target.value })}
-                                            className="w-full bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-2xl px-5 py-4 text-black dark:text-white placeholder-black/30 dark:placeholder-white/30 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/50 transition-all"
-                                            placeholder="john@example.com"
+                                            autoComplete="name"
+                                            value={formData.name}
+                                            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                            placeholder="Your full name"
+                                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00]"
                                         />
                                     </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label htmlFor="svc-email" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                                Work Email *
+                                            </label>
+                                            <input
+                                                id="svc-email"
+                                                name="email"
+                                                type="email"
+                                                required
+                                                autoComplete="email"
+                                                value={formData.email}
+                                                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                                placeholder="you@company.com"
+                                                className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00]"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label htmlFor="svc-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                                Phone / WhatsApp *
+                                            </label>
+                                            <input
+                                                id="svc-phone"
+                                                name="contact"
+                                                type="tel"
+                                                required
+                                                autoComplete="tel"
+                                                value={formData.contact}
+                                                onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
+                                                placeholder="+91 98..."
+                                                className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00]"
+                                            />
+                                        </div>
+                                    </div>
+
                                     <div>
-                                        <label className="text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider mb-2 block">Contact / WhatsApp</label>
-                                        <input
-                                            type="tel"
+                                        <label htmlFor="svc-idea" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                            What Processes or Growth Areas Do You Want Us to Audit? *
+                                        </label>
+                                        <textarea
+                                            id="svc-idea"
+                                            name="projectIdea"
                                             required
-                                            value={consultFormData.contact}
-                                            onChange={(e) => setConsultFormData({ ...consultFormData, contact: e.target.value })}
-                                            className="w-full bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-2xl px-5 py-4 text-black dark:text-white placeholder-black/30 dark:placeholder-white/30 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/50 transition-all"
-                                            placeholder="Phone or WhatsApp"
+                                            rows={3}
+                                            value={formData.projectIdea}
+                                            onChange={(e) => setFormData({ ...formData, projectIdea: e.target.value })}
+                                            placeholder="Tell us about your team size, daily manual work, content needs, or lead follow-up challenges..."
+                                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00] resize-none"
                                         />
                                     </div>
-                                </div>
 
-                                <div>
-                                    <label className="text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider mb-2 block">Tell Us About Your Idea or Goal</label>
-                                    <textarea
-                                        required
-                                        rows={4}
-                                        value={consultFormData.projectIdea}
-                                        onChange={(e) => setConsultFormData({ ...consultFormData, projectIdea: e.target.value })}
-                                        className="w-full bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-2xl px-5 py-4 text-black dark:text-white placeholder-black/30 dark:placeholder-white/30 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/50 transition-all resize-none"
-                                        placeholder="What are you trying to build? What challenges are you facing?"
-                                    />
-                                </div>
+                                    <fieldset>
+                                        <legend className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-2">
+                                            Preferred Contact Channel
+                                        </legend>
+                                        <div className="grid grid-cols-3 gap-2">
+                                            {['whatsapp', 'call', 'email'].map((channel) => (
+                                                <button
+                                                    key={channel}
+                                                    type="button"
+                                                    onClick={() => setFormData({ ...formData, contactPref: channel })}
+                                                    aria-pressed={formData.contactPref === channel}
+                                                    className={`py-2.5 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                                                        formData.contactPref === channel
+                                                            ? 'bg-[#EA580C] text-white border-[#EA580C]'
+                                                            : 'bg-[#F8FAFC] dark:bg-[#0a0a0a] border-slate-300 dark:border-white/15 text-slate-700 dark:text-white/70'
+                                                    }`}
+                                                >
+                                                    {channel}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </fieldset>
 
-                                <div>
-                                    <label className="text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider mb-2 block">Preferred Contact Channel</label>
-                                    <div className="grid grid-cols-3 gap-2">
-                                        {['email', 'whatsapp', 'call'].map((channel) => (
-                                            <button
-                                                key={channel}
-                                                type="button"
-                                                onClick={() => setConsultFormData({ ...consultFormData, contactPref: channel })}
-                                                className={`py-3 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all
-                                                    ${consultFormData.contactPref === channel 
-                                                        ? 'bg-orange-500 text-white border-orange-500 shadow-md shadow-orange-500/20' 
-                                                        : 'bg-white dark:bg-[#111] border-black/10 dark:border-white/10 text-black/60 dark:text-white/60 hover:border-orange-500/30'
-                                                    }
-                                                `}
+                                    {status === 'error' && (
+                                        <div role="alert" className="rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-400/50 p-4 text-sm text-red-800 dark:text-red-300">
+                                            <p className="font-bold flex items-center gap-2 mb-2">
+                                                <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                                {errorText}
+                                            </p>
+                                            <a
+                                                href={whatsappFallback}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold"
                                             >
-                                                {channel}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
+                                                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                                                Send via WhatsApp Instead
+                                            </a>
+                                        </div>
+                                    )}
 
-                                <button
-                                    type="submit"
-                                    disabled={status !== 'idle'}
-                                    className={`w-full py-4 rounded-2xl font-black uppercase tracking-widest text-xs text-white flex items-center justify-center gap-3 transition-all duration-300 mt-2
-                                        ${status === 'sent' ? 'bg-green-500' : 'bg-orange-500 hover:bg-orange-600 shadow-xl shadow-orange-500/20'}
-                                    `}
-                                >
-                                    {status === 'sent' ? 'Request Received! We\'ll Talk Soon ✓' : status === 'sending' ? 'Sending Request...' : <>Book My Free Strategy Chat <Send className="w-4 h-4" /></>}
-                                </button>
-                            </div>
-                        </motion.form>
+                                    <button
+                                        type="submit"
+                                        disabled={status === 'sending'}
+                                        className="w-full py-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition-all cursor-pointer disabled:opacity-60"
+                                    >
+                                        {status === 'sending' ? 'Sending Request...' : <>Book My Free Business AI Audit <Send className="w-4 h-4" aria-hidden="true" /></>}
+                                    </button>
+                                </form>
+                            )}
+                        </div>
                     </div>
                 </div>
             </div>

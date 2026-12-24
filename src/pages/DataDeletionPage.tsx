@@ -5,7 +5,7 @@ import { LegalLayout, LegalSection, LegalList } from '../components/LegalLayout'
 const requestSteps = [
     {
         title: 'Send the request from your registered email',
-        body: 'Email agenerativeslice@gmail.com with the subject “Data Deletion Request” — the button below pre-fills it for you. Include your full name, the email or account handle you used, the platform(s) involved (Meta, LinkedIn, X, Reddit, Google), and whether you want full deletion or only OAuth disconnection.'
+        body: 'Email smdhussain@agenerativeslice.com with the subject “Data Deletion Request” — the button below pre-fills it for you. Include your full name, the email or account handle you used, the platform(s) involved (Meta, LinkedIn, X, Reddit, Google), and whether you want full deletion or only OAuth disconnection.'
     },
     {
         title: 'We verify and act immediately',
@@ -91,14 +91,14 @@ export const DataDeletionPage = () => {
 
                 <div className="pt-6 flex flex-col items-start gap-3">
                     <a
-                        href="mailto:agenerativeslice@gmail.com?subject=Data%20Deletion%20Request"
+                        href="mailto:smdhussain@agenerativeslice.com?subject=Data%20Deletion%20Request"
                         className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-black dark:bg-white text-white dark:text-black font-bold text-sm uppercase tracking-widest hover:opacity-80 hover:-translate-y-0.5 transition-all duration-300 shadow-xl"
                     >
                         <Mail className="w-4 h-4" />
                         Request Data Deletion
                     </a>
                     <p className="text-xs text-black/40 dark:text-white/40 font-mono">
-                        Opens your email app · To: agenerativeslice@gmail.com · Subject: Data Deletion Request
+                        Opens your email app · To: smdhussain@agenerativeslice.com · Subject: Data Deletion Request
                     </p>
                 </div>
             </LegalSection>

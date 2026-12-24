@@ -5,7 +5,8 @@ const getEnv = (key: string): string => {
         const local = localStorage.getItem(key);
         if (local) return local;
     }
-    return (import.meta as any).env?.[key] || '';
+    const env = import.meta.env as Record<string, string | undefined>;
+    return env[key] || '';
 };
 
 let clientInstance: SupabaseClient | null = null;
@@ -40,7 +41,6 @@ export const saveSupabaseCredentials = (url: string, anonKey: string): boolean =
 
 /**
  * Uploads a file (resume PDF or project brief) to a Supabase storage bucket.
- * Bucket name defaults to 'resumes-and-briefs'.
  */
 export const uploadAttachmentToSupabase = async (
     file: File,
@@ -48,7 +48,6 @@ export const uploadAttachmentToSupabase = async (
 ): Promise<{ success: boolean; url?: string; error?: string }> => {
     const supabase = getSupabaseClient();
     if (!supabase) {
-        // Fallback gracefully to object URL preview
         const localUrl = URL.createObjectURL(file);
         return { success: true, url: localUrl };
     }
@@ -75,7 +74,7 @@ export const uploadAttachmentToSupabase = async (
             .getPublicUrl(data.path);
 
         return { success: true, url: publicUrlData.publicUrl };
-    } catch (err: any) {
+    } catch (err: unknown) {
         console.warn('Storage upload error, using local fallback:', err);
         return { success: true, url: URL.createObjectURL(file) };
     }
@@ -94,10 +93,9 @@ export const insertProjectInquiry = async (inquiry: {
     message: string;
     attachmentUrl?: string;
 }): Promise<{ success: boolean; error?: string }> => {
-    // 1. Always record in local storage backup
     try {
         if (typeof window !== 'undefined' && window.localStorage) {
-            const existing = JSON.parse(localStorage.getItem('ags_supabase_inquiries') || '[]');
+            const existing = JSON.parse(localStorage.getItem('ags_supabase_inquiries') || '[]') as unknown[];
             existing.push({
                 ...inquiry,
                 submittedAt: new Date().toISOString()
@@ -110,7 +108,6 @@ export const insertProjectInquiry = async (inquiry: {
 
     const supabase = getSupabaseClient();
     if (!supabase) {
-        // Safe success: lead is captured in local storage
         return { success: true };
     }
 
@@ -131,11 +128,13 @@ export const insertProjectInquiry = async (inquiry: {
 
         if (error) {
             console.warn('Supabase inquiry insert warning:', error.message);
+            return { success: false, error: error.message };
         }
         return { success: true };
-    } catch (err: any) {
-        console.warn('Supabase inquiry network warning:', err?.message);
-        return { success: true };
+    } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Network error';
+        console.warn('Supabase inquiry network warning:', message);
+        return { success: false, error: message };
     }
 };
 
@@ -151,10 +150,9 @@ export const insertCareerApplication = async (application: {
     resumeUrl?: string;
     notes?: string;
 }): Promise<{ success: boolean; error?: string }> => {
-    // 1. Always record in local storage backup
     try {
         if (typeof window !== 'undefined' && window.localStorage) {
-            const existing = JSON.parse(localStorage.getItem('ags_supabase_applications') || '[]');
+            const existing = JSON.parse(localStorage.getItem('ags_supabase_applications') || '[]') as unknown[];
             existing.push({
                 ...application,
                 submittedAt: new Date().toISOString()
@@ -187,10 +185,12 @@ export const insertCareerApplication = async (application: {
 
         if (error) {
             console.warn('Supabase career application insert warning:', error.message);
+            return { success: false, error: error.message };
         }
         return { success: true };
-    } catch (err: any) {
-        console.warn('Supabase career application network warning:', err?.message);
-        return { success: true };
+    } catch (err: unknown) {
+        const message = err instanceof Error ? err.message : 'Network error';
+        console.warn('Supabase career application network warning:', message);
+        return { success: false, error: message };
     }
 };

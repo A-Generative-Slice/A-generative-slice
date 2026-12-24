@@ -24,32 +24,32 @@ const AiForHumansPage = lazy(() => import('./pages/AiForHumansPage').then((m) =>
 
 const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'AI Automation & Bespoke Web Systems Studio in Chennai | A Generative Slice',
-    description: 'A Generative Slice is an AI automation and bespoke web systems studio in Chennai, India. We engineer agentic AI, enterprise ERPs, 3D web apps, and automated client workflows.'
+    title: 'Dedicated AI & Tech Wing for Businesses | A Generative Slice',
+    description: 'A Generative Slice plugs into your company as your dedicated monthly AI & Tech Wing in Chennai — handling AI content, client pitching, lead conversion, and multi-team automation.'
   },
   '/products': {
-    title: 'ProdX & Slice Suite — A Generative Slice',
-    description: 'Explore the Slice Suite: open-core autonomous AI products and enterprise tools including Slice3D, SliceLeads, SliceMail, SliceInbox, SlicePPT, SliceDAM, and SliceClass.'
+    title: 'Slice Suite In-House AI Engines — A Generative Slice',
+    description: 'Explore the seven proprietary automation engines powering our clients’ AI Wings: Slice3D, SliceLeads, SliceMail, SliceInbox, SlicePPT, SliceDAM, and SliceClass.'
   },
   '/projects': {
-    title: 'Client Deliverables & Case Studies — A Generative Slice',
-    description: 'Explore real-world client deliverables across hospitality, industrial manufacturing, luxury e-commerce, architecture, and couture.'
+    title: 'Active AI Wing Partners & Client Work — A Generative Slice',
+    description: 'See our active monthly AI Wing partners — LiteLab Design Consultants, NAS Design & Construction, and Your Huckleberry — plus production systems built in Chennai.'
   },
   '/services': {
-    title: 'Bespoke AI Engineering Services — A Generative Slice',
-    description: 'Full-cycle AI architecture, custom enterprise ERPs, RAG pipelines, high-conversion web platforms, and automated workflow integrations.'
+    title: 'Dedicated Monthly AI Wing Services — A Generative Slice',
+    description: 'Your outsourced AI & Tech Wing covering daily AI video content, client pitching, WhatsApp lead conversion, websites, SEO, Meta Ads, and multi-team internal automation.'
   },
   '/about': {
-    title: 'Our Story & Chennai Headquarters — A Generative Slice',
-    description: 'Learn about A Generative Slice, our founding mission by Mohammed Hussain, student mentorship initiatives, and our Chennai AI laboratory.'
+    title: 'About Our Chennai AI Wing Studio — A Generative Slice',
+    description: 'Led by Mohammed Hussain in Nungambakkam, Chennai — MSME-registered studio operating as an embedded AI & Tech Wing for growing businesses.'
   },
   '/contact': {
-    title: 'Schedule a Free Strategic Consultation — A Generative Slice',
-    description: 'Get in touch with A Generative Slice for 100% free initial project scoping, NDA-backed consultations, and custom architecture blueprints.'
+    title: 'Book a Free Business AI Audit — A Generative Slice',
+    description: 'Schedule a free Business AI Audit with our Chennai studio. We map your company’s bottlenecks and propose a tailored monthly AI Wing partnership.'
   },
   '/careers': {
-    title: 'Careers & Engineering Openings — A Generative Slice',
-    description: 'Join our high-agency team of AI engineers, full-stack builders, and creative problem solvers building the future of software.'
+    title: 'Careers at Our Chennai AI Studio — A Generative Slice',
+    description: 'Join our high-agency team of AI automation engineers, full-stack builders, and creative technologists embedded inside real client companies.'
   },
   '/privacy': {
     title: 'Privacy Policy — A Generative Slice',

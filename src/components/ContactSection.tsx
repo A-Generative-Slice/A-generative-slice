@@ -1,268 +1,322 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Send, MessageSquare, MapPin, Clock, Mail, Phone } from 'lucide-react';
+import { Send, MapPin, Clock, Mail, Phone, CheckCircle2, AlertTriangle, MessageCircle } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa';
 import { submitForm } from '../utils/formSubmit';
+import { companyContacts, buildWhatsAppFallbackUrl } from '../data/config';
 
 export const ContactSection = () => {
-    const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-    const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+    const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+    const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const [errorText, setErrorText] = useState('');
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setStatus('sending');
+        setErrorText('');
 
-        // Save backup to localStorage
-        try {
-            const existing = JSON.parse(localStorage.getItem('ags_contact_leads') || '[]');
-            existing.push({
-                ...formData,
-                submittedAt: new Date().toISOString()
-            });
-            localStorage.setItem('ags_contact_leads', JSON.stringify(existing));
-        } catch (err) {
-            console.error('Local backup error:', err);
+        const result = await submitForm(formData, {
+            subject: `Free Business AI Audit Enquiry — ${formData.name}`,
+            formType: 'Contact Enquiry'
+        });
+
+        if (result.success) {
+            setStatus('sent');
+            setFormData({ name: '', email: '', phone: '', message: '' });
+        } else {
+            setStatus('error');
+            setErrorText(result.error || 'Could not reach our form server right now.');
         }
-
-        try {
-            await submitForm(formData, {
-                subject: `New Enquiry from ${formData.name}`,
-                formType: 'Contact Enquiry'
-            });
-        } catch (err) {
-            console.warn('Remote submission notice:', err);
-        }
-
-        setStatus('sent');
-        setFormData({ name: '', email: '', message: '' });
-        setTimeout(() => setStatus('idle'), 5000);
     };
 
-    return (
-        <section id="contact" className="pt-28 pb-20 sm:pt-36 sm:pb-28 px-4 sm:px-6 relative bg-white dark:bg-[#0a0a0a]">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
+    const whatsappFallback = buildWhatsAppFallbackUrl(
+        `Hi A Generative Slice! My name is ${formData.name || '[Name]'} (${formData.phone || formData.email || '[Contact]'}). ${formData.message || "I'd like to book a free Business AI Audit."}`
+    );
 
+    return (
+        <section id="contact" className="pt-28 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-[#fafafa] dark:bg-[#0a0a0a]">
             <div className="max-w-6xl mx-auto">
-                <div className="text-center mb-16">
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 text-orange-500 font-bold tracking-widest uppercase text-sm mb-4"
-                    >
-                        <MessageSquare className="w-4 h-4" />
-                        Get in Touch
-                    </motion.div>
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 tracking-tight"
-                    >
-                        Let's Have a <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Friendly Chat</span> with Our Chennai Studio
-                    </motion.h1>
-                    <motion.p 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 }}
-                        className="text-black/60 dark:text-white/60 text-lg max-w-xl mx-auto"
-                    >
-                        Have a question, a project idea, or a manual headache you want automated? Send us a note, drop by for chai at our Chennai office, or message us directly on WhatsApp.
-                    </motion.p>
+                <div className="max-w-3xl mb-14">
+                    <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 border-l-4 border-[#FF5C00] pl-3 mb-4">
+                        Free Business AI Audit · Chennai Studio
+                    </p>
+                    <h1 className="text-4xl sm:text-5xl font-black text-[#0F172A] dark:text-white tracking-tight leading-tight mb-5">
+                        Book a Free{' '}
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5C00] to-[#EA580C]">
+                            Business AI Audit
+                        </span>{' '}
+                        With Our Chennai Team
+                    </h1>
+                    <p className="text-base sm:text-lg text-slate-600 dark:text-white/70 leading-relaxed">
+                        Tell us what slows your company down — content creation, client pitching, lead follow-ups, or multi-team manual work. Call, message us on WhatsApp, or drop a note below.
+                    </p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-stretch mb-12 sm:mb-16">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch mb-12">
                     {/* Direct Contact Details & Map */}
-                    <motion.div 
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="flex flex-col space-y-6 h-full"
-                    >
-                        <div className="bg-gray-50 dark:bg-[#111111]/80 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-2xl h-full flex flex-col justify-between">
-                            <div>
-                                <h3 className="text-2xl font-black text-black dark:text-white mb-6">Direct Communication</h3>
-                                
-                                <div className="space-y-4 mb-6">
-                                    {/* Zoho Business Email */}
-                                    <div className="flex items-start gap-3.5 sm:gap-4 p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-black/5 dark:border-white/5 transition-colors">
-                                        <div className="w-10 h-10 rounded-xl bg-orange-500/10 dark:bg-orange-500/20 flex items-center justify-center shrink-0 text-orange-500 mt-0.5">
-                                            <Mail className="w-5 h-5" />
-                                        </div>
-                                        <div className="min-w-0 flex-1">
-                                            <h4 className="text-xs font-bold uppercase tracking-wider text-black/50 dark:text-white/50">Email Us Directly</h4>
-                                            <a 
-                                                href="mailto:smdhussain@agenerativeslice.com" 
-                                                className="text-sm sm:text-base font-bold text-orange-500 hover:text-orange-600 dark:hover:text-orange-400 break-all transition-colors block mt-1"
+                    <div className="rounded-3xl bg-white dark:bg-[#131313] border border-slate-200 dark:border-white/10 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <h2 className="text-2xl font-black text-[#0F172A] dark:text-white mb-6">
+                                Direct Communication
+                            </h2>
+
+                            <div className="space-y-3.5 mb-6">
+                                <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-200/70 dark:border-white/10">
+                                    <div className="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center shrink-0 text-[#EA580C]">
+                                        <Mail className="w-5 h-5" aria-hidden="true" />
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-white/50">
+                                            Official Email
+                                        </h3>
+                                        <a
+                                            href={`mailto:${companyContacts.emails.primary}`}
+                                            className="text-sm sm:text-base font-bold text-[#EA580C] dark:text-orange-400 hover:underline break-all block mt-0.5"
+                                        >
+                                            {companyContacts.emails.primary}
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-200/70 dark:border-white/10">
+                                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center shrink-0 text-emerald-600">
+                                        <Phone className="w-5 h-5" aria-hidden="true" />
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-white/50">
+                                            Phone &amp; WhatsApp
+                                        </h3>
+                                        <div className="flex flex-wrap items-center gap-3 mt-0.5">
+                                            <a
+                                                href={companyContacts.phones.telHref}
+                                                className="text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:text-[#EA580C]"
                                             >
-                                                smdhussain@agenerativeslice.com
+                                                {companyContacts.phones.primary}
                                             </a>
-                                        </div>
-                                    </div>
-
-                                    {/* Direct Phone & WhatsApp */}
-                                    <div className="flex items-start gap-3.5 sm:gap-4 p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-black/5 dark:border-white/5 transition-colors">
-                                        <div className="w-10 h-10 rounded-xl bg-green-500/10 dark:bg-green-500/20 flex items-center justify-center shrink-0 text-green-500 mt-0.5">
-                                            <Phone className="w-5 h-5" />
-                                        </div>
-                                        <div className="min-w-0 flex-1">
-                                            <h4 className="text-xs font-bold uppercase tracking-wider text-black/50 dark:text-white/50">Phone & WhatsApp</h4>
-                                            <a 
-                                                href="https://wa.me/917812891494" 
-                                                target="_blank" 
-                                                rel="noopener noreferrer" 
-                                                className="text-sm sm:text-base font-bold text-green-600 dark:text-green-400 hover:underline block mt-1"
+                                            <a
+                                                href={companyContacts.whatsappAuditUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="text-xs font-bold text-emerald-700 dark:text-emerald-400 underline"
                                             >
-                                                +91 78128 91494
+                                                Open WhatsApp →
                                             </a>
-                                        </div>
-                                    </div>
-
-                                    {/* Chennai Office */}
-                                    <div className="flex items-start gap-3.5 sm:gap-4 p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-black/5 dark:border-white/5 transition-colors">
-                                        <div className="w-10 h-10 rounded-xl bg-orange-500/10 dark:bg-orange-500/20 flex items-center justify-center shrink-0 text-orange-500 mt-0.5">
-                                            <MapPin className="w-5 h-5" />
-                                        </div>
-                                        <div className="min-w-0 flex-1">
-                                            <h4 className="text-xs font-bold uppercase tracking-wider text-black/50 dark:text-white/50">Chennai Office</h4>
-                                            <p className="text-xs sm:text-sm font-medium text-black/80 dark:text-white/80 leading-relaxed mt-1">
-                                                No: 144, Valluvar Kottam High Rd,<br />
-                                                Nungambakkam, Chennai,<br />
-                                                Tamil Nadu 600034
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    {/* Working Hours */}
-                                    <div className="flex items-start gap-3.5 sm:gap-4 p-3 sm:p-3.5 rounded-2xl bg-white dark:bg-[#0a0a0a] border border-black/5 dark:border-white/5 transition-colors">
-                                        <div className="w-10 h-10 rounded-xl bg-orange-500/10 dark:bg-orange-500/20 flex items-center justify-center shrink-0 text-orange-500 mt-0.5">
-                                            <Clock className="w-5 h-5" />
-                                        </div>
-                                        <div className="min-w-0 flex-1">
-                                            <h4 className="text-xs font-bold uppercase tracking-wider text-black/50 dark:text-white/50">Working Hours</h4>
-                                            <p className="text-xs sm:text-sm font-medium text-black/80 dark:text-white/80 leading-relaxed mt-1">
-                                                Monday to Friday, 9:00 AM to 7:00 PM IST
-                                            </p>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
 
-                            <div className="w-full h-[200px] sm:h-[220px] rounded-2xl overflow-hidden border border-black/5 dark:border-white/10 shadow-inner mt-2">
-                                <iframe 
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.6343516082496!2d80.24350107570494!3d13.058914612958431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526640c4a45a6d%3A0x6b4f707f18b14a60!2sValluvar%20Kottam%20High%20Rd%2C%20Nungambakkam%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1714809240321!5m2!1sen!2sin" 
-                                    width="100%" 
-                                    height="100%" 
-                                    style={{ border: 0 }} 
-                                    allowFullScreen={false} 
-                                    loading="lazy" 
-                                    referrerPolicy="no-referrer-when-downgrade"
-                                    title="A Generative Slice Office Location"
-                                ></iframe>
+                                <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-200/70 dark:border-white/10">
+                                    <div className="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center shrink-0 text-[#EA580C]">
+                                        <MapPin className="w-5 h-5" aria-hidden="true" />
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-white/50">
+                                            Chennai Studio
+                                        </h3>
+                                        <p className="text-sm font-medium text-slate-700 dark:text-white/80 leading-relaxed mt-0.5">
+                                            {companyContacts.address.line1},<br />
+                                            {companyContacts.address.area},<br />
+                                            {companyContacts.address.stateZip}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-200/70 dark:border-white/10">
+                                    <div className="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center shrink-0 text-[#EA580C]">
+                                        <Clock className="w-5 h-5" aria-hidden="true" />
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-white/50">
+                                            Studio Hours
+                                        </h3>
+                                        <p className="text-sm font-medium text-slate-700 dark:text-white/80 mt-0.5">
+                                            {companyContacts.address.hours}
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                    </motion.div>
+
+                        <div className="w-full h-[210px] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.6343516082496!2d80.24350107570494!3d13.058914612958431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526640c4a45a6d%3A0x6b4f707f18b14a60!2sValluvar%20Kottam%20High%20Rd%2C%20Nungambakkam%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1714809240321!5m2!1sen!2sin"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0 }}
+                                allowFullScreen={false}
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                title="A Generative Slice Studio Location in Nungambakkam, Chennai"
+                            />
+                        </div>
+                    </div>
 
                     {/* Contact Form */}
-                    <motion.form 
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5, delay: 0.3 }}
-                        onSubmit={handleSubmit} 
-                        className="bg-gray-50 dark:bg-[#111111]/80 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-3xl p-6 sm:p-8 md:p-10 shadow-2xl relative overflow-hidden h-full flex flex-col justify-between"
-                    >
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
+                    <div className="rounded-3xl bg-white dark:bg-[#131313] border-2 border-[#FF5C00]/25 p-6 sm:p-8 md:p-10 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <h2 className="text-2xl font-black text-[#0F172A] dark:text-white mb-2">
+                                Send Your Audit Request
+                            </h2>
+                            <p className="text-sm text-slate-600 dark:text-white/70 mb-6">
+                                Every inquiry goes straight to {companyContacts.founder}. Expect a personal response within 24 hours.
+                            </p>
 
-                        <div className="relative z-10">
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-4 sm:mb-6">
-                                <div>
-                                    <label htmlFor="contact-name" className="text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider mb-2 block">Name</label>
-                                    <input
-                                        id="contact-name"
-                                        name="name"
-                                        type="text"
-                                        required
-                                        value={formData.name}
-                                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                        className="w-full bg-white dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 rounded-xl px-4 sm:px-5 py-3.5 sm:py-4 text-black dark:text-white placeholder-black/30 dark:placeholder-white/20 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/50 transition-all text-sm sm:text-base"
-                                        placeholder="John Doe"
-                                    />
+                            {status === 'sent' ? (
+                                <div role="status" className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-500/40 p-6 text-center">
+                                    <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-3" aria-hidden="true" />
+                                    <h3 className="text-lg font-black text-slate-900 dark:text-white mb-1">
+                                        Message Received
+                                    </h3>
+                                    <p className="text-sm text-slate-600 dark:text-white/70 mb-4">
+                                        Thank you for reaching out. We’ll get back to you personally within 24 hours.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={() => setStatus('idle')}
+                                        className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                                    >
+                                        Send Another Message
+                                    </button>
                                 </div>
-                                <div>
-                                    <label htmlFor="contact-email" className="text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider mb-2 block">Email</label>
-                                    <input
-                                        id="contact-email"
-                                        name="email"
-                                        type="email"
-                                        required
-                                        value={formData.email}
-                                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                                        className="w-full bg-white dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 rounded-xl px-4 sm:px-5 py-3.5 sm:py-4 text-black dark:text-white placeholder-black/30 dark:placeholder-white/20 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/50 transition-all text-sm sm:text-base"
-                                        placeholder="john@example.com"
-                                    />
-                                </div>
-                            </div>
-                            <div className="mb-6">
-                                <label htmlFor="contact-message" className="text-black/50 dark:text-white/50 text-xs font-bold uppercase tracking-wider mb-2 block">Message</label>
-                                <textarea
-                                    id="contact-message"
-                                    name="message"
-                                    required
-                                    rows={5}
-                                    value={formData.message}
-                                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                                    className="w-full bg-white dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 rounded-xl px-4 sm:px-5 py-3.5 sm:py-4 text-black dark:text-white placeholder-black/30 dark:placeholder-white/20 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/50 transition-all resize-none text-sm sm:text-base"
-                                    placeholder="Tell us about your project or idea..."
-                                />
-                            </div>
+                            ) : (
+                                <form onSubmit={handleSubmit} className="space-y-4">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div>
+                                            <label htmlFor="contact-name" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                                Name *
+                                            </label>
+                                            <input
+                                                id="contact-name"
+                                                name="name"
+                                                type="text"
+                                                required
+                                                autoComplete="name"
+                                                value={formData.name}
+                                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                                placeholder="Your full name"
+                                                className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00]"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label htmlFor="contact-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                                Phone / WhatsApp *
+                                            </label>
+                                            <input
+                                                id="contact-phone"
+                                                name="phone"
+                                                type="tel"
+                                                required
+                                                autoComplete="tel"
+                                                value={formData.phone}
+                                                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                                                placeholder="+91 98..."
+                                                className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00]"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label htmlFor="contact-email" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                            Email *
+                                        </label>
+                                        <input
+                                            id="contact-email"
+                                            name="email"
+                                            type="email"
+                                            required
+                                            autoComplete="email"
+                                            value={formData.email}
+                                            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                                            placeholder="you@company.com"
+                                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00]"
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label htmlFor="contact-message" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                            How Can Our AI Wing Help Your Company? *
+                                        </label>
+                                        <textarea
+                                            id="contact-message"
+                                            name="message"
+                                            required
+                                            rows={5}
+                                            value={formData.message}
+                                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                                            placeholder="Tell us about your team, daily manual processes, content goals, or lead generation needs..."
+                                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00] resize-none"
+                                        />
+                                    </div>
+
+                                    {status === 'error' && (
+                                        <div role="alert" className="rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-400/50 p-4 text-sm text-red-800 dark:text-red-300">
+                                            <p className="font-bold flex items-center gap-2 mb-2">
+                                                <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                                                {errorText}
+                                            </p>
+                                            <a
+                                                href={whatsappFallback}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold"
+                                            >
+                                                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                                                Send Directly via WhatsApp Instead
+                                            </a>
+                                        </div>
+                                    )}
+
+                                    <button
+                                        type="submit"
+                                        disabled={status === 'sending'}
+                                        className="w-full py-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition-all cursor-pointer disabled:opacity-60"
+                                    >
+                                        {status === 'sending' ? 'Sending Message...' : <>Book Free Business AI Audit <Send className="w-4 h-4" aria-hidden="true" /></>}
+                                    </button>
+                                </form>
+                            )}
                         </div>
-                        <button
-                            type="submit"
-                            disabled={status !== 'idle'}
-                            className={`w-full py-4 rounded-xl font-bold text-white flex items-center justify-center gap-2 transition-all duration-300 relative z-10
-                                ${status === 'sent' 
-                                    ? 'bg-green-500 hover:bg-green-600' 
-                                    : 'bg-orange-500 hover:bg-orange-600 shadow-[0_0_20px_rgba(255,106,0,0.3)] hover:shadow-[0_0_30px_rgba(255,106,0,0.5)] transform hover:-translate-y-0.5'
-                                } disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none`}
-                        >
-                            {status === 'sent' ? 'Message Sent! We\'ll Reply Soon ✓' : status === 'sending' ? 'Sending Message...' : <>Send Friendly Message <Send className="w-5 h-5" /></>}
-                        </button>
-                    </motion.form>
+                    </div>
                 </div>
 
-                {/* Social Links */}
-                <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.4 }}
-                    className="grid grid-cols-2 sm:grid-cols-4 gap-4"
-                >
-                    <a href="https://wa.me/917812891494" target="_blank" rel="noopener noreferrer" 
-                       className="group flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gray-50 dark:bg-[#111111] border border-black/5 dark:border-white/5 hover:border-green-500/50 hover:bg-green-500/5 transition-all">
-                        <FaWhatsapp className="w-6 h-6 text-green-500 group-hover:scale-110 transition-transform" />
-                        <span className="text-black/70 dark:text-white/70 text-sm font-medium">WhatsApp</span>
+                {/* Social Channels */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <a
+                        href={companyContacts.whatsappAuditUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white dark:bg-[#131313] border border-slate-200 dark:border-white/10 hover:border-emerald-500 transition-colors"
+                    >
+                        <FaWhatsapp className="w-6 h-6 text-emerald-600" aria-hidden="true" />
+                        <span className="text-sm font-bold text-slate-800 dark:text-white">WhatsApp</span>
                     </a>
-                    <a href="https://www.instagram.com/a_generative_slice/" target="_blank" rel="noopener noreferrer"
-                       className="group flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gray-50 dark:bg-[#111111] border border-black/5 dark:border-white/5 hover:border-pink-500/50 hover:bg-pink-500/5 transition-all">
-                        <FaInstagram className="w-6 h-6 text-pink-500 group-hover:scale-110 transition-transform" />
-                        <span className="text-black/70 dark:text-white/70 text-sm font-medium">Instagram</span>
+                    <a
+                        href={companyContacts.socials.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white dark:bg-[#131313] border border-slate-200 dark:border-white/10 hover:border-pink-500 transition-colors"
+                    >
+                        <FaInstagram className="w-6 h-6 text-pink-500" aria-hidden="true" />
+                        <span className="text-sm font-bold text-slate-800 dark:text-white">Instagram</span>
                     </a>
-                    <a href="https://github.com/A-Generative-Slice" target="_blank" rel="noopener noreferrer"
-                       className="group flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gray-50 dark:bg-[#111111] border border-black/5 dark:border-white/5 hover:border-black/50 dark:hover:border-white/50 hover:bg-black/5 dark:hover:bg-white/5 transition-all">
-                        <FaGithub className="w-6 h-6 text-black dark:text-white group-hover:scale-110 transition-transform" />
-                        <span className="text-black/70 dark:text-white/70 text-sm font-medium">GitHub</span>
+                    <a
+                        href={companyContacts.socials.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white dark:bg-[#131313] border border-slate-200 dark:border-white/10 hover:border-slate-900 dark:hover:border-white transition-colors"
+                    >
+                        <FaGithub className="w-6 h-6 text-slate-900 dark:text-white" aria-hidden="true" />
+                        <span className="text-sm font-bold text-slate-800 dark:text-white">GitHub</span>
                     </a>
-                    <a href="https://www.linkedin.com/company/107795425" target="_blank" rel="noopener noreferrer"
-                       className="group flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gray-50 dark:bg-[#111111] border border-black/5 dark:border-white/5 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all">
-                        <FaLinkedin className="w-6 h-6 text-blue-500 group-hover:scale-110 transition-transform" />
-                        <span className="text-black/70 dark:text-white/70 text-sm font-medium">LinkedIn</span>
+                    <a
+                        href={companyContacts.socials.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-white dark:bg-[#131313] border border-slate-200 dark:border-white/10 hover:border-blue-600 transition-colors"
+                    >
+                        <FaLinkedin className="w-6 h-6 text-blue-600" aria-hidden="true" />
+                        <span className="text-sm font-bold text-slate-800 dark:text-white">LinkedIn</span>
                     </a>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

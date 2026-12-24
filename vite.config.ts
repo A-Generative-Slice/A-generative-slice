@@ -15,7 +15,6 @@ export default defineConfig({
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
           'motion': ['framer-motion'],
-          'particles': ['@tsparticles/react', '@tsparticles/slim'],
           'icons': ['react-icons/fa', 'lucide-react']
         }
       }
@@ -30,4 +29,3 @@ export default defineConfig({
     allowedHosts: true
   }
 })
-

@@ -139,7 +139,7 @@ const MODULES = [
 const WORKSHOP_FAQS = [
     {
         q: 'Is the workshop really free? What’s the catch?',
-        a: 'Really free — ₹0, no fees later, no upsell, no “premium tier” waiting at the end. The studio wins when Chennai’s next generation builds with AI instead of fearing it, so teaching the loop properly is the mission, not a funnel. We don’t harvest your data either; you register with a simple WhatsApp message.'
+        a: 'Completely free — zero fees now or later, no upsell, no “premium tier” waiting at the end. The studio wins when Chennai’s next generation builds with AI instead of fearing it, so teaching the loop properly is the mission, not a funnel. We don’t harvest your data either; you register with a simple WhatsApp message.'
     },
     {
         q: 'I’m from a non-IT background. Can I still join?',
@@ -754,7 +754,7 @@ export const AiForHumansPage = () => {
                     </motion.div>
 
                     <motion.div {...reveal} className="flex flex-wrap items-center justify-center gap-2 mb-12">
-                        {['₹0 — free, forever', 'No sales pitch', 'No experience needed', 'Hands-on, not lectures', 'Tamil + English'].map((chip) => (
+                        {['100% free, forever', 'No sales pitch', 'No experience needed', 'Hands-on, not lectures', 'Tamil + English'].map((chip) => (
                             <span key={chip} className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500/[0.07] dark:bg-emerald-500/10 border border-emerald-500/25 text-xs md:text-sm font-bold text-emerald-700 dark:text-emerald-400">
                                 <Check className="w-3.5 h-3.5" /> {chip}
                             </span>

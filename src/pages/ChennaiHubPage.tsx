@@ -31,8 +31,8 @@ const SERVICE_BLURBS: Record<string, string> = {
 
 const HUB_FAQS = [
     {
-        q: 'How much does a project cost with your Chennai studio?',
-        a: 'Every engagement starts with a free consultation, after which you receive a fixed written quote before any code is written. Websites, automations, ERPs and chatbots are priced by scope, not by the hour, so the number you approve is the number you pay. Our Chennai pricing guide publishes honest market ranges to help you sanity-check any proposal, including ours.'
+        q: 'How do monthly AI Wing engagements work with your Chennai studio?',
+        a: 'Every engagement starts with a free Business AI Audit where we study your divisions, manual workflows, content needs, and lead bottlenecks. Because every company’s size and pain points differ, we never publish rigid public price tags — we share a clear, tailored monthly partnership plan privately before any work begins.'
     },
     {
         q: 'How long does it take to launch?',
@@ -55,10 +55,10 @@ const HUB_FAQS = [
 const AREAS = ['Nungambakkam', 'T. Nagar', 'Adyar', 'Velachery', 'Anna Nagar', 'OMR IT Corridor', 'Perungudi', 'Sholinganallur', 'Guindy', 'Ambattur', 'Porur', 'Koyambedu', 'Parrys Corner', 'ECR'];
 
 const STATS = [
-    { value: '8', label: 'client systems in production' },
-    { value: '7', label: 'products in the Slice Suite' },
-    { value: '6', label: 'dedicated Chennai services' },
-    { value: 'Free', label: 'first consultation & quote' }
+    { value: '3', label: 'active monthly AI Wing partners' },
+    { value: '7', label: 'in-house Slice automation engines' },
+    { value: '6', label: 'core Chennai capabilities' },
+    { value: 'Free', label: 'initial Business AI Audit' }
 ];
 
 export const ChennaiHubPage = () => {
@@ -373,9 +373,9 @@ export const ChennaiHubPage = () => {
                                     <BookOpen className="w-3 h-3" /> Pricing guide · 10 min
                                 </span>
                                 <p className="font-black text-black dark:text-white leading-snug mb-2 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                                    How much does custom software cost in Chennai? (2026)
+                                    How to scope &amp; evaluate an AI or software partner in Chennai
                                 </p>
-                                <p className="text-xs text-black/50 dark:text-white/50 leading-relaxed">Honest market ranges, what drives cost, and how to read a fixed-quote proposal.</p>
+                                <p className="text-xs text-black/50 dark:text-white/50 leading-relaxed">What drives technical scope, how to read proposals, and why an embedded monthly AI Wing beats one-off builds.</p>
                             </Link>
                             <Link to="/insights/ai-automation-real-estate-chennai/" className="group bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-2xl p-6 shadow-sm hover:border-orange-500/40 hover:shadow-md transition-all duration-300">
                                 <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-orange-600 dark:text-orange-400 mb-3">

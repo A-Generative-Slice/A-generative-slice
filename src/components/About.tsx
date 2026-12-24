@@ -1,128 +1,133 @@
-import { motion } from 'framer-motion';
-import { Target, ShieldCheck, GraduationCap, MapPin, Building } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ShieldCheck, GraduationCap, MapPin, Building2, ArrowRight } from 'lucide-react';
+import { companyContacts } from '../data/config';
+import { CHARACTER_MEDIA } from '../data/aiWingData';
+import { ConversionCta } from './ConversionCta';
 
 export const About = () => {
     return (
-        <section id="about" className="py-32 px-6 relative z-10 bg-[#fafafa] dark:bg-[#0a0a0a]">
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
-
+        <section id="about" className="pt-28 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-[#fafafa] dark:bg-[#0a0a0a]">
             <div className="max-w-7xl mx-auto">
-                <div className="text-center mb-24 max-w-4xl mx-auto">
-                    <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 text-orange-500 font-bold tracking-widest uppercase text-sm mb-4"
-                    >
-                        <Target className="w-4 h-4" />
-                        Our Story & Mission
-                    </motion.div>
-                    <motion.h1 
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        className="text-4xl md:text-5xl font-black text-black dark:text-white mb-6 tracking-tight"
-                    >
-                        We built <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">A Generative Slice</span>, Chennai's AI & web studio, because the industry is broken.
-                    </motion.h1>
+                <div className="max-w-4xl mb-16">
+                    <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 border-l-4 border-[#FF5C00] pl-3 mb-4">
+                        Our Story &amp; Studio Philosophy
+                    </p>
+                    <h1 className="text-4xl sm:text-5xl font-black text-[#0F172A] dark:text-white tracking-tight leading-tight mb-6">
+                        Why We Stopped Doing One-Off Projects and Built Chennai’s{' '}
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5C00] to-[#EA580C]">
+                            Dedicated AI &amp; Tech Wing
+                        </span>
+                    </h1>
+                    <p className="text-base sm:text-lg text-slate-600 dark:text-white/70 leading-relaxed">
+                        Founded by {companyContacts.founder} in Nungambakkam, Chennai, A Generative Slice exists for one practical reason: real businesses don’t need another agency that drops a single website and disappears. They need an embedded technical partner who stays inside their workflows, spots real pain points across every department, and automates them continuously month after month.
+                    </p>
                 </div>
 
-                {/* Story Section */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-16 mb-32">
-                    <motion.div 
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="space-y-8"
-                    >
-                        <div className="bg-white dark:bg-[#111] p-8 rounded-3xl border border-black/5 dark:border-white/5 shadow-xl h-full">
-                            <div className="w-12 h-12 rounded-full bg-orange-500/10 flex items-center justify-center mb-6">
-                                <ShieldCheck className="w-6 h-6 text-orange-500" />
-                            </div>
-                            <h3 className="text-2xl font-black text-black dark:text-white mb-4">No Agency Tricks, Just Honest Work</h3>
-                            <p className="text-black/60 dark:text-white/60 leading-relaxed">
-                                We've seen too many businesses get overcharged with crazy bills for simple software that shouldn't cost a fortune. At A Generative Slice, we decided to do things differently. 
-                                We offer <strong>100% Free Initial Consultancy</strong>. We sit down with you like friends, figure out what actually needs fixing, build exactly what your business needs, and maintain it transparently. We ensure complete peace of mind by signing standard non-disclosure agreements (NDAs), clear contracts, and milestone agreements before touching a line of code.
-                            </p>
+                {/* Story Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                    <div className="rounded-3xl bg-white dark:bg-[#131313] border border-slate-200 dark:border-white/10 p-8 shadow-sm">
+                        <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-[#EA580C] flex items-center justify-center mb-5">
+                            <ShieldCheck className="w-6 h-6" aria-hidden="true" />
                         </div>
-                    </motion.div>
+                        <h2 className="text-2xl font-black text-[#0F172A] dark:text-white mb-4">
+                            Embedded Partners, Never Disappearing Vendors
+                        </h2>
+                        <p className="text-sm sm:text-base text-slate-600 dark:text-white/70 leading-relaxed mb-4">
+                            When we embed inside a company — whether a 35-person international lighting consultancy like LiteLab across Design, BOQ, Accounts &amp; HR, a construction studio running daily AI videos like NAS Design, or a growing patisserie brand like Your Huckleberry — we treat their operational bottlenecks as our own.
+                        </p>
+                        <p className="text-sm sm:text-base text-slate-600 dark:text-white/70 leading-relaxed">
+                            Every partnership starts with a <strong>100% Free Business AI Audit</strong>, protected by standard NDAs and transparent agreements before anything starts.
+                        </p>
+                    </div>
 
-                    <motion.div 
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        className="space-y-8"
-                    >
-                        <div className="bg-white dark:bg-[#111] p-8 rounded-3xl border border-black/5 dark:border-white/5 shadow-xl h-full">
-                            <div className="w-12 h-12 rounded-full bg-orange-500/10 flex items-center justify-center mb-6">
-                                <GraduationCap className="w-6 h-6 text-orange-500" />
+                    <div className="rounded-3xl bg-white dark:bg-[#131313] border border-slate-200 dark:border-white/10 p-8 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-[#EA580C] flex items-center justify-center mb-5">
+                                <GraduationCap className="w-6 h-6" aria-hidden="true" />
                             </div>
-                            <h3 className="text-2xl font-black text-black dark:text-white mb-4">Student Mentorship & AI Awareness</h3>
-                            <p className="text-black/60 dark:text-white/60 leading-relaxed">
-                                Thousands of brilliant students struggle to land jobs because the education system doesn't teach modern, deployable tech. 
-                                We are bridging this gap by actively providing 1-on-1 mentorship. We teach students how to build real products, identify their core strengths, and spread deep awareness of Artificial Intelligence to anyone passionate enough to learn.
+                            <h2 className="text-2xl font-black text-[#0F172A] dark:text-white mb-4">
+                                Community Commitment: Free Student AI Mentorship
+                            </h2>
+                            <p className="text-sm sm:text-base text-slate-600 dark:text-white/70 leading-relaxed mb-5">
+                                Outside our commercial AI Wing partnerships, we run zero-cost hands-on AI workshops for college students and freshers in Chennai — teaching practical problem solving so the next generation uses AI as a career lever rather than fearing it.
                             </p>
                         </div>
-                    </motion.div>
+                        <Link
+                            to="/ai-for-humans/"
+                            className="inline-flex items-center gap-2 text-sm font-bold text-[#EA580C] dark:text-orange-400 hover:underline"
+                        >
+                            Explore our AI &amp; Humans manifesto &amp; free workshops
+                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                    </div>
                 </div>
 
-                {/* Headquarters & Map */}
-                <motion.div 
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="bg-white dark:bg-[#111] rounded-[3rem] border border-black/5 dark:border-white/5 overflow-hidden shadow-2xl"
-                >
+                {/* Studio Headquarters & Trio */}
+                <div className="rounded-3xl bg-white dark:bg-[#131313] border border-slate-200 dark:border-white/10 overflow-hidden shadow-xl mb-16">
                     <div className="grid grid-cols-1 lg:grid-cols-2">
-                        {/* Studio Visual & Insignia */}
-                        <div className="h-[400px] lg:h-auto relative bg-gradient-to-br from-[#1c1c1c] via-[#121212] to-[#0a0a0a] flex items-center justify-center p-8 overflow-hidden min-h-[360px]">
-                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,92,0,0.18),transparent_70%)] pointer-events-none" />
-                            <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
-                            
-                            <div className="relative z-10 flex flex-col items-center text-center p-6">
-                                <div className="w-24 h-24 rounded-3xl overflow-hidden border-2 border-orange-500/40 shadow-2xl mb-6 shadow-orange-500/20 bg-black/40 backdrop-blur-md">
-                                    <img src="/logo.jpg" alt="A Generative Slice Insignia" className="w-full h-full object-cover" />
-                                </div>
-                                <div className="inline-flex items-center gap-2 bg-orange-500 text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
-                                    <Building className="w-3.5 h-3.5" /> Chennai Engineering Hub
-                                </div>
-                                <h3 className="text-white text-3xl font-black tracking-tight mb-2">A Generative Slice Labs</h3>
-                                <p className="text-white/60 text-sm max-w-xs font-mono">13.05692° N, 80.24248° E • Chennai, India</p>
+                        <div className="bg-[#0F172A] text-white p-8 sm:p-12 flex flex-col items-center justify-center text-center">
+                            <picture className="mb-6">
+                                <source srcSet={CHARACTER_MEDIA.trio.webp} type="image/webp" />
+                                <img
+                                    src={CHARACTER_MEDIA.trio.png}
+                                    alt={CHARACTER_MEDIA.trio.alt}
+                                    width={420}
+                                    height={432}
+                                    loading="lazy"
+                                    className="max-h-72 w-auto object-contain mx-auto"
+                                />
+                            </picture>
+                            <div className="inline-flex items-center gap-2 bg-[#EA580C] text-white px-4 py-1.5 rounded-lg text-xs font-extrabold uppercase tracking-wider mb-3">
+                                <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
+                                MSME Registered · {companyContacts.msmeUdyam}
                             </div>
+                            <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-2">
+                                A Generative Slice · Chennai HQ
+                            </h2>
+                            <p className="text-slate-300 text-xs sm:text-sm font-mono">
+                                13.05692° N, 80.24248° E · Nungambakkam, Chennai
+                            </p>
                         </div>
 
-                        {/* Location Info */}
-                        <div className="p-10 md:p-16 flex flex-col justify-center">
-                            <div className="inline-flex items-center gap-3 text-orange-500 font-bold mb-6 bg-orange-500/10 px-4 py-2 rounded-xl w-fit">
-                                <MapPin className="w-5 h-5" /> Visit Our Office
+                        <div className="p-8 sm:p-12 flex flex-col justify-center">
+                            <div className="inline-flex items-center gap-2 text-[#EA580C] font-bold text-xs uppercase tracking-widest mb-4">
+                                <MapPin className="w-4 h-4" aria-hidden="true" /> Visit Our Chennai Office
                             </div>
-                            <h3 className="text-3xl font-black text-black dark:text-white mb-6">Based in the heart of Chennai.</h3>
-                            
-                            <div className="bg-gray-50 dark:bg-[#0a0a0a] p-6 rounded-2xl border border-black/5 dark:border-white/5 mb-8">
-                                <p className="text-lg font-medium text-black dark:text-white leading-relaxed">
-                                    No: 144, Valluvar Kottam High Rd, <br />
-                                    Nungambakkam, Chennai,<br />
-                                    Tamil Nadu 600034
+                            <h2 className="text-3xl font-black text-[#0F172A] dark:text-white mb-5">
+                                Based in the heart of Nungambakkam.
+                            </h2>
+
+                            <div className="bg-[#F8FAFC] dark:bg-[#0a0a0a] p-5 rounded-2xl border border-slate-200 dark:border-white/10 mb-6">
+                                <p className="text-base font-semibold text-slate-900 dark:text-white leading-relaxed">
+                                    {companyContacts.address.line1},<br />
+                                    {companyContacts.address.area},<br />
+                                    {companyContacts.address.stateZip}
+                                </p>
+                                <p className="text-xs text-slate-500 dark:text-white/55 mt-2">
+                                    {companyContacts.address.hours} ·{' '}
+                                    <a href={companyContacts.phones.telHref} className="font-bold text-[#EA580C]">
+                                        {companyContacts.phones.primary}
+                                    </a>
                                 </p>
                             </div>
 
-                            {/* Embedded Map */}
-                            <div className="w-full h-[200px] rounded-2xl overflow-hidden border border-black/5 dark:border-white/10 shadow-inner">
-                                <iframe 
-                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.6343516082496!2d80.24350107570494!3d13.058914612958431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526640c4a45a6d%3A0x6b4f707f18b14a60!2sValluvar%20Kottam%20High%20Rd%2C%20Nungambakkam%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1714809240321!5m2!1sen!2sin" 
-                                    width="100%" 
-                                    height="100%" 
-                                    style={{ border: 0 }} 
-                                    allowFullScreen={false} 
-                                    loading="lazy" 
+                            <div className="w-full h-[210px] rounded-2xl overflow-hidden border border-slate-200 dark:border-white/10">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.6343516082496!2d80.24350107570494!3d13.058914612958431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a526640c4a45a6d%3A0x6b4f707f18b14a60!2sValluvar%20Kottam%20High%20Rd%2C%20Nungambakkam%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1714809240321!5m2!1sen!2sin"
+                                    width="100%"
+                                    height="100%"
+                                    style={{ border: 0 }}
+                                    allowFullScreen={false}
+                                    loading="lazy"
                                     referrerPolicy="no-referrer-when-downgrade"
-                                    title="A Generative Slice Office Location"
-                                ></iframe>
+                                    title="A Generative Slice Office Location in Chennai"
+                                />
                             </div>
                         </div>
                     </div>
-                </motion.div>
+                </div>
+
+                <ConversionCta />
             </div>
         </section>
     );

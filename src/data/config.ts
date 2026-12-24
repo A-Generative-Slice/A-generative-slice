@@ -1,45 +1,57 @@
 export const companyContacts = {
+    name: 'A Generative Slice',
+    founder: 'Mohammed Hussain',
+    founderRole: 'Founder & AI Systems Director',
+    msmeUdyam: 'UDYAM-TN-02-0471493',
     emails: {
         zoho: 'smdhussain@agenerativeslice.com',
-        primary: 'smdhussain@agenerativeslice.com',
-        founder: 's.m.d.hussainjoe@gmail.com'
+        primary: 'smdhussain@agenerativeslice.com'
     },
     phones: {
-        primary: '+91 78128 91494'
+        primary: '+91 78128 91494',
+        telHref: 'tel:+917812891494'
     },
     whatsappUrl: 'https://wa.me/917812891494',
+    whatsappAuditUrl:
+        'https://wa.me/917812891494?text=' +
+        encodeURIComponent(
+            "Hi A Generative Slice! I'd like to book a free Business AI Audit to see how your dedicated AI Wing can help our company."
+        ),
+    mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=' +
+        encodeURIComponent('No: 144, Valluvar Kottam High Rd, Nungambakkam, Chennai, Tamil Nadu 600034'),
     address: {
         line1: 'No: 144, Valluvar Kottam High Rd',
         area: 'Nungambakkam, Chennai',
         stateZip: 'Tamil Nadu 600034',
-        hours: 'Monday to Friday, 9:00 AM to 7:00 PM'
+        full: 'No: 144, Valluvar Kottam High Rd, Nungambakkam, Chennai, Tamil Nadu 600034, India',
+        hours: 'Monday to Friday, 9:00 AM to 7:00 PM IST'
+    },
+    socials: {
+        instagram: 'https://www.instagram.com/a_generative_slice/',
+        linkedin: 'https://www.linkedin.com/company/107795425',
+        github: 'https://github.com/A-Generative-Slice',
+        x: 'https://x.com/smdhussain06'
     }
 };
 
+export const buildWhatsAppFallbackUrl = (summary: string) =>
+    `${companyContacts.whatsappUrl}?text=${encodeURIComponent(summary)}`;
+
 export const formConfig = {
     /**
-     * The form submission provider to use.
-     * Options:
-     * - 'supabase' : Direct insert into PostgreSQL + storage uploads (Recommended, ₹0 free tier)
-     * - 'zoho_crm' : Push directly into Zoho CRM Leads pipeline (₹0 free tier)
-     * - 'formspree': Receive submissions on your email via formspree.io
-     * - 'web3forms': Receive submissions on your business mail via web3forms.com
-     * - 'emailjs'  : Connect to your custom SMTP server securely via EmailJS.com
+     * Active lead submission provider.
+     * Options: 'web3forms' | 'supabase' | 'zoho_crm' | 'formspree' | 'emailjs'
      */
     provider: 'web3forms' as 'supabase' | 'zoho_crm' | 'formspree' | 'web3forms' | 'emailjs',
 
-    // Primary business contact emails
-    businessEmail: companyContacts.emails.zoho,
-    founderEmail: companyContacts.emails.founder,
-    mediaEmail: companyContacts.emails.zoho,
+    businessEmail: companyContacts.emails.primary,
+    founderEmail: companyContacts.emails.primary,
+    mediaEmail: companyContacts.emails.primary,
 
-    // 1. Formspree Form ID
     formspreeId: import.meta.env.VITE_FORMSPREE_ID || 'xdkogvnp',
-
-    // 2. Web3Forms Access Key
     web3formsAccessKey: import.meta.env.VITE_WEB3FORMS_KEY || '562ef4ca-1ebd-4356-9173-fce4e646cc42',
 
-    // 3. EmailJS Credentials (For Custom SMTP)
     emailjs: {
         serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || '',
         templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '',

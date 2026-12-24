@@ -1,22 +1,17 @@
+import { useMemo } from 'react';
 import { Hero } from '../components/Hero';
-import { HowItWorks } from '../components/HowItWorks';
-import { TechStack } from '../components/TechStack';
-import { HomeDepth } from '../components/HomeDepth';
-import { FAQSection } from '../components/FAQSection';
-import { motion } from 'framer-motion';
+import { AiWingShowcase } from '../components/AiWingShowcase';
+import { HOME_FAQS } from '../data/aiWingData';
+import { useJsonLd, faqPage } from '../utils/seo';
 
 export const HomePage = () => {
+    const homeFaqSchema = useMemo(() => faqPage(HOME_FAQS), []);
+    useJsonLd('home-faq', homeFaqSchema);
+
     return (
-        <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-        >
+        <div>
             <Hero />
-            <HowItWorks />
-            <TechStack />
-            <HomeDepth />
-            <FAQSection />
-        </motion.div>
+            <AiWingShowcase />
+        </div>
     );
 };

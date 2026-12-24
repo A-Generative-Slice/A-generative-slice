@@ -5,139 +5,139 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://agenerativeslice.com/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://agenerativeslice.com/products/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <loc>https://agenerativeslice.com/services/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/projects/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://agenerativeslice.com/services/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <loc>https://agenerativeslice.com/products/</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/about/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/contact/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/careers/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/chennai/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/chennai/ai-automation/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/chennai/custom-software/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/chennai/web-development/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/chennai/erp-crm/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/chennai/whatsapp-automation/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/chennai/ai-chatbots/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/insights/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/insights/custom-software-cost-chennai/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/insights/ai-automation-real-estate-chennai/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/insights/sree-ambal-catering/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/insights/rose-chemicals/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/ai-for-humans/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/privacy/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/terms/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://agenerativeslice.com/data-deletion/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

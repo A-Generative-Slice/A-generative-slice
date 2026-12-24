@@ -4,10 +4,10 @@ export const INSIGHTS: InsightEntry[] = [
     {
         slug: 'custom-software-cost-chennai',
         kind: 'guide',
-        title: 'Custom Software Cost in Chennai: 2026 Pricing Guide',
-        h1: 'How Much Does Custom Software Cost in Chennai? (2026 Honest Guide)',
-        description: 'Typical Chennai market ranges for websites, web apps, ERPs and AI automation, what drives cost, and how to read a fixed-quote proposal before you sign.',
-        kicker: 'Insights · Pricing Guide',
+        title: 'How to Scope & Evaluate an AI or Software Partner in Chennai',
+        h1: 'How to Scope & Evaluate an AI or Software Partner in Chennai',
+        description: 'A practical framework for Chennai business owners: what drives software and AI automation scope, how to read proposals, and why embedded monthly AI Wings beat one-off builds.',
+        kicker: 'Insights · Scoping Guide',
         date: '2026-11-08',
         readMins: 10,
         intro: [
@@ -17,16 +17,16 @@ export const INSIGHTS: InsightEntry[] = [
         sections: [
             {
                 id: 'market-ranges',
-                title: 'What Chennai businesses typically pay',
+                title: 'Understanding Scope Tiers Before You Commit',
                 paragraphs: [
-                    'These are typical Chennai market ranges for 2026, offered as general guidance rather than a price list from any single studio. A brochure website with a handful of pages, a contact form and basic SEO setup usually falls between ₹15,000 and ₹60,000. A business web application with logins, dashboards and real workflows typically runs from ₹60,000 to ₹2.5 lakh. Custom ERP builds start around ₹1.5 lakh and can cross ₹6 lakh when modules and migration grow. AI automation workflows generally sit between ₹25,000 and ₹1.5 lakh.',
+                    'Every company in Chennai has a different operational reality, which is why serious studios scope from an audit rather than posting generic price tags. Broadly, technical engagements fall into four distinct scope tiers: a focused brand and conversion website, an interactive business web application with user roles, a custom multi-department ERP or inventory platform, or a continuous monthly AI Wing handling content, lead pitching, and internal automation together.',
                     'The spread inside each band is not padding. At the low end you are usually buying a focused scope: standard design patterns, one or two integrations, clean data and a single approval chain. At the high end you are buying custom interfaces, several user roles, connections to existing systems, migrated history and stricter reliability requirements. Two quotes can both be honest and still differ by a factor of three, because they are quietly pricing different products. The fix is to compare scope line by line, not totals.'
                 ],
                 bullets: [
-                    'Business website: ₹15,000 to ₹60,000 for responsive pages, contact forms and basic SEO setup.',
-                    'Business web application: ₹60,000 to ₹2.5 lakh for logins, dashboards, workflows, payments and admin panels.',
-                    'Custom ERP or inventory system: ₹1.5 lakh to ₹6 lakh and upward, depending on modules, roles and migration effort.',
-                    'AI automation workflow: ₹25,000 to ₹1.5 lakh for lead routing, document processing or WhatsApp assistants wired into existing tools.'
+                    'Brand & conversion website: responsive architecture, fast mobile loading, clear lead capture, and local SEO foundations.',
+                    'Business web application: user roles, custom dashboards, operational workflows, payment integrations, and admin controls.',
+                    'Custom ERP or multi-team system: inventory, BOQ/invoicing, credit tracking, offline support, and legacy spreadsheet migration.',
+                    'Embedded monthly AI Wing: continuous end-to-end ownership of AI content pipelines, automated client pitching, lead conversion, and internal team automation.'
                 ]
             },
             {
@@ -85,7 +85,7 @@ export const INSIGHTS: InsightEntry[] = [
                 id: 'how-we-quote',
                 title: 'How A Generative Slice quotes and delivers',
                 paragraphs: [
-                    'Our process is deliberately simple. You book a free initial consultation, by phone or WhatsApp on +91 78128 91494 or by email at agenerativeslice@gmail.com. We use that call to understand the workflow, the users and the constraints, and we tell you honestly if a cheaper off-the-shelf tool would serve you better. If custom work makes sense, you receive a fixed quote with milestones before any code is written. You approve the scope and the number; only then does development start.',
+                    'Our process is deliberately simple. You book a free initial consultation, by phone or WhatsApp on +91 78128 91494 or by email at smdhussain@agenerativeslice.com. We use that call to understand the workflow, the users and the constraints, and we tell you honestly if a cheaper off-the-shelf tool would serve you better. If custom work makes sense, you receive a fixed quote with milestones before any code is written. You approve the scope and the number; only then does development start.',
                     'We are a studio in Nungambakkam, Chennai 600034, founded by Mohammed Hussain, building AI products and bespoke web systems with React, TypeScript, FastAPI, Supabase and PostgreSQL. Most projects go live in one to three weeks because we scope tightly and deliver in milestones you can inspect. After launch we stay on for support, so the system keeps working as your business changes. You can see live client work, from catering inventory to chemical distribution, on our projects page.'
                 ]
             },
@@ -93,15 +93,15 @@ export const INSIGHTS: InsightEntry[] = [
                 id: 'budget-decisions',
                 title: 'Choosing a budget that matches the job',
                 paragraphs: [
-                    'Match the budget to the job, not to the ambition. If you need credibility and enquiries, a well-built website in the ₹15,000 to ₹60,000 band does that. If staff are losing hours to spreadsheets and phone calls, a business web app or an automation workflow usually pays for itself in recovered time, and the ₹60,000 to ₹2.5 lakh band is where that conversation starts. Full ERPs are for businesses with several departments and real process complexity; buying one too early is a common, expensive mistake.',
+                    'Match the scope to the bottleneck hurting your company today. If your first gap is online visibility and credibility, start with a high-conversion website and consistent AI content. If staff are losing hours daily to spreadsheets, BOQs, or manual WhatsApp follow-ups, start by automating that exact workflow. Full multi-department transformations work best when an embedded AI Wing tackles one pain point at a time and compounds results every month.',
                     'Phase the work. Start with the workflow that hurts most, launch it, see how it behaves in daily use, then extend. A fixed milestone quote makes this natural: each phase has its own scope and price, and you can stop or redirect after any of them. Bring one thing to the scoping call: a clear description of how the work happens today, including the spreadsheets, WhatsApp threads and phone calls. That picture is what turns a vague idea into an accurate quote.'
                 ]
             }
         ],
         faqs: [
             {
-                q: 'Is a ₹15,000 website actually any good?',
-                a: 'Yes, for the right job. At that end of the Chennai market you get a clean, responsive brochure site built on proven patterns, with a contact form and basic SEO. It will not include custom application logic, complex animations or deep integrations. If your goal is credibility and enquiries, it is a sensible purchase. If the site itself is the product, budget for the web application band instead.'
+                q: 'Why don’t you publish fixed public price tiers on your website?',
+                a: 'Because a 5-person boutique brand needing a website and daily content has completely different needs from a 35-person consultancy automating three divisions. Publishing generic price boxes either oversimplifies complex work or forces small teams to overpay. A free Business AI Audit lets us tailor an honest, transparent plan to your real operations.'
             },
             {
                 q: 'Why do quotes for the same idea vary so much?',
@@ -205,7 +205,7 @@ export const INSIGHTS: InsightEntry[] = [
                 title: 'Rolling it out in phases, with a showcase to match',
                 paragraphs: [
                     'Roll this out in phases, not as one big bang. Phase one is capture and instant WhatsApp follow-up, which alone changes your speed-to-lead. Phase two adds Tamil and English qualification and site-visit booking. Phase three brings broker lanes, nurture and document collection. Each phase is a fixed milestone with its own scope, so you can verify value before extending. The supporting stack is unexciting on purpose: a FastAPI service, a PostgreSQL or Supabase lead store, WhatsApp Business API messaging and language models for the conversation layer.',
-                    'Presentation matters as much as plumbing. A buyer who can explore the project before visiting arrives warmer, which is why we built the 3D architectural showcase for NAS Design & Construction: an immersive way to see the design rather than a flat brochure. Pair that kind of showcase with the follow-up system and your site visits start with informed buyers. If you want this built for your project, the initial consultation is free; call or WhatsApp +91 78128 91494, or write to agenerativeslice@gmail.com.'
+                    'Presentation matters as much as plumbing. A buyer who can explore the project before visiting arrives warmer, which is why we built the 3D architectural showcase for NAS Design & Construction: an immersive way to see the design rather than a flat brochure. Pair that kind of showcase with the follow-up system and your site visits start with informed buyers. If you want this built for your project, the initial consultation is free; call or WhatsApp +91 78128 91494, or write to smdhussain@agenerativeslice.com.'
                 ]
             }
         ],
@@ -366,7 +366,7 @@ export const INSIGHTS: InsightEntry[] = [
                 title: 'How other distributors can start',
                 paragraphs: [
                     'Start by mapping how orders arrive today: phone, WhatsApp, email, in person, and where each one gets written down. The goal of the first phase is capture, getting every order into one structured record with a confirmation step, before adding anything clever. A clean catalog is the prerequisite, because conversational ordering is only as good as the product names and details it can resolve against.',
-                    'We scope this kind of system in a free consultation and quote a fixed price before code, with delivery in milestones; most projects go live in one to three weeks. If you run a distribution business on phone orders and registers, call or WhatsApp +91 78128 91494 or email agenerativeslice@gmail.com. Bring your current order flow; we will show you where a single pipeline changes it.'
+                    'We scope this kind of system in a free consultation and quote a fixed price before code, with delivery in milestones; most projects go live in one to three weeks. If you run a distribution business on phone orders and registers, call or WhatsApp +91 78128 91494 or email smdhussain@agenerativeslice.com. Bring your current order flow; we will show you where a single pipeline changes it.'
                 ]
             }
         ],

@@ -36,7 +36,7 @@ export const TermsPage = () => {
                 <p>
                     By visiting https://agenerativeslice.com, engaging A Generative Slice for a project, or using any Slice Suite product,
                     you agree to these Terms of Service and to our{' '}
-                    <Link to="/privacy" className="font-semibold text-black dark:text-white underline decoration-black/20 dark:decoration-white/30 underline-offset-4 hover:decoration-black dark:hover:decoration-white transition-all">
+                    <Link to="/privacy/" className="font-semibold text-black dark:text-white underline decoration-black/20 dark:decoration-white/30 underline-offset-4 hover:decoration-black dark:hover:decoration-white transition-all">
                         Privacy Policy
                     </Link>. If you are accepting on behalf of a company, you confirm you have authority to bind that company.
                     If you do not agree, please do not use our services.
@@ -171,8 +171,8 @@ export const TermsPage = () => {
                 <p>
                     We may revise these terms as our services evolve. The “Last updated” date above always reflects the current version;
                     continued use after changes means you accept them. For any question about these terms, contact{' '}
-                    <a href="mailto:agenerativeslice@gmail.com" className="font-semibold text-black dark:text-white underline decoration-black/20 dark:decoration-white/30 underline-offset-4 hover:decoration-black dark:hover:decoration-white transition-all">
-                        agenerativeslice@gmail.com
+                    <a href="mailto:smdhussain@agenerativeslice.com" className="font-semibold text-black dark:text-white underline decoration-black/20 dark:decoration-white/30 underline-offset-4 hover:decoration-black dark:hover:decoration-white transition-all">
+                        smdhussain@agenerativeslice.com
                     </a>{' '}
                     or call{' '}
                     <a href="tel:+917812891494" className="font-semibold text-black dark:text-white underline decoration-black/20 dark:decoration-white/30 underline-offset-4 hover:decoration-black dark:hover:decoration-white transition-all">

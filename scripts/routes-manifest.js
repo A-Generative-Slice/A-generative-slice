@@ -5,115 +5,115 @@
  * Keep titles/descriptions in sync with src/App.tsx ROUTE_SEO + src/data/routeMeta.ts.
  */
 export const SITE = 'https://agenerativeslice.com';
-export const LASTMOD = '2026-11-16';
+export const LASTMOD = '2026-12-24';
 
 export const ROUTES = [
   {
     path: '/',
-    title: 'AI Automation & Bespoke Web Systems Studio in Chennai | A Generative Slice',
-    description: 'A Generative Slice is an AI automation and bespoke web systems studio in Chennai, India. We engineer agentic AI, enterprise ERPs, 3D web apps, and automated client workflows.',
+    title: 'Dedicated AI & Tech Wing for Businesses | A Generative Slice',
+    description: 'A Generative Slice plugs into your company as your dedicated monthly AI & Tech Wing in Chennai — handling AI content, client pitching, lead conversion, and multi-team automation.',
     priority: '1.0', changefreq: 'weekly', sitemap: true
   },
   {
-    path: '/products',
-    title: 'ProdX & Slice Suite — A Generative Slice',
-    description: 'Explore the Slice Suite: open-core autonomous AI products and enterprise tools including Slice3D, SliceLeads, SliceMail, SliceInbox, SlicePPT, SliceDAM, and SliceClass.',
+    path: '/services',
+    title: 'Dedicated Monthly AI Wing Services — A Generative Slice',
+    description: 'Your outsourced AI & Tech Wing covering daily AI video content, client pitching, WhatsApp lead conversion, websites, SEO, Meta Ads, and multi-team internal automation.',
     priority: '0.9', changefreq: 'weekly', sitemap: true
   },
   {
     path: '/projects',
-    title: 'Client Deliverables & Case Studies — A Generative Slice',
-    description: 'Explore real-world client deliverables across hospitality, industrial manufacturing, luxury e-commerce, architecture, and couture.',
+    title: 'Active AI Wing Partners & Client Work — A Generative Slice',
+    description: 'See our active monthly AI Wing partners — LiteLab Design Consultants, NAS Design & Construction, and Your Huckleberry — plus production systems built in Chennai.',
     priority: '0.9', changefreq: 'weekly', sitemap: true
   },
   {
-    path: '/services',
-    title: 'Bespoke AI Engineering Services — A Generative Slice',
-    description: 'Full-cycle AI architecture, custom enterprise ERPs, RAG pipelines, high-conversion web platforms, and automated workflow integrations.',
+    path: '/products',
+    title: 'Slice Suite In-House AI Engines — A Generative Slice',
+    description: 'Explore the seven proprietary automation engines powering our clients’ AI Wings: Slice3D, SliceLeads, SliceMail, SliceInbox, SlicePPT, SliceDAM, and SliceClass.',
     priority: '0.8', changefreq: 'monthly', sitemap: true
   },
   {
     path: '/about',
-    title: 'Our Story & Chennai Headquarters — A Generative Slice',
-    description: 'Learn about A Generative Slice, our founding mission by Mohammed Hussain, student mentorship initiatives, and our Chennai AI laboratory.',
+    title: 'About Our Chennai AI Wing Studio — A Generative Slice',
+    description: 'Led by Mohammed Hussain in Nungambakkam, Chennai — MSME-registered studio operating as an embedded AI & Tech Wing for growing businesses.',
     priority: '0.8', changefreq: 'monthly', sitemap: true
   },
   {
     path: '/contact',
-    title: 'Schedule a Free Strategic Consultation — A Generative Slice',
-    description: 'Get in touch with A Generative Slice for 100% free initial project scoping, NDA-backed consultations, and custom architecture blueprints.',
-    priority: '0.8', changefreq: 'monthly', sitemap: true
+    title: 'Book a Free Business AI Audit — A Generative Slice',
+    description: 'Schedule a free Business AI Audit with our Chennai studio. We map your company’s bottlenecks and propose a tailored monthly AI Wing partnership.',
+    priority: '0.9', changefreq: 'monthly', sitemap: true
   },
   {
     path: '/careers',
-    title: 'Careers & Engineering Openings — A Generative Slice',
-    description: 'Join our high-agency team of AI engineers, full-stack builders, and creative problem solvers building the future of software.',
+    title: 'Careers at Our Chennai AI Studio — A Generative Slice',
+    description: 'Join our high-agency team of AI automation engineers, full-stack builders, and creative technologists embedded inside real client companies.',
     priority: '0.7', changefreq: 'monthly', sitemap: true
   },
   {
     path: '/chennai',
-    title: 'AI Automation & Custom Software Company in Chennai | A Generative Slice',
-    description: 'A Generative Slice is Chennai\'s AI automation and custom software studio: six dedicated city services, eight production client systems, free first consultation.',
+    title: 'Dedicated AI Automation & Tech Wing in Chennai | A Generative Slice',
+    description: 'A Generative Slice is Chennai’s dedicated AI & Tech Wing: embedded monthly partners, six core engineering services, and a free initial Business AI Audit.',
     priority: '0.9', changefreq: 'weekly', sitemap: true
   },
   {
     path: '/chennai/ai-automation',
     title: 'AI Automation Agency in Chennai | A Generative Slice',
-    description: 'Chennai AI automation agency building agentic workflows, RAG pipelines and WhatsApp automation. Fixed quotes, 1-3 week launches, real client proof. Free consultation.',
+    description: 'Chennai AI automation studio building multi-team workflows, document OCR, daily AI content pipelines, and WhatsApp automation. Start with a free Business AI Audit.',
     priority: '0.9', changefreq: 'weekly', sitemap: true
   },
   {
     path: '/chennai/custom-software',
     title: 'Custom Software Development Company in Chennai | A Generative Slice',
-    description: 'Custom software development company in Chennai: ERPs, portals, PWAs and AI systems engineered end-to-end. Milestone delivery, fixed honest quotes, lasting support.',
+    description: 'Custom software development in Chennai: internal portals, dashboards, PWAs, and multi-team AI systems engineered end-to-end with ongoing embedded support.',
     priority: '0.9', changefreq: 'weekly', sitemap: true
   },
   {
     path: '/chennai/web-development',
     title: 'Web Development Company in Chennai | A Generative Slice',
-    description: 'Web development company in Chennai crafting fast, conversion-focused websites, 3D showcases and e-commerce. React, Vite and TypeScript. Free scoping call.',
+    description: 'Web development studio in Chennai crafting fast, conversion-focused websites, 3D showcases, and ordering stores powered by React, Vite, and TypeScript.',
     priority: '0.9', changefreq: 'weekly', sitemap: true
   },
   {
     path: '/chennai/erp-crm',
     title: 'ERP & CRM Development Company in Chennai | A Generative Slice',
-    description: 'Chennai ERP & CRM development: trading ERPs with OCR invoicing, multi-currency FX, inventory and credit recovery. Custom-built, not forced into a template.',
+    description: 'Chennai ERP & CRM development: trading ERPs with vision-OCR invoicing, multi-currency FX, inventory, and automated credit recovery tailored to your operations.',
     priority: '0.9', changefreq: 'weekly', sitemap: true
   },
   {
     path: '/chennai/whatsapp-automation',
     title: 'WhatsApp Business API Integration in Chennai | A Generative Slice',
-    description: 'WhatsApp Business API integration in Chennai: conversational ordering, lead follow-up and support bots in Tamil and English. Official API, compliant templates.',
+    description: 'WhatsApp Business API integration in Chennai: conversational ordering, automated lead follow-up, and support bots in Tamil and English.',
     priority: '0.9', changefreq: 'weekly', sitemap: true
   },
   {
     path: '/chennai/ai-chatbots',
     title: 'AI Chatbot Development Company in Chennai | A Generative Slice',
-    description: 'AI chatbot development company in Chennai: RAG-grounded assistants for websites, WhatsApp and internal tools. Gemini, LangChain and Ollama. Honest fixed quotes.',
+    description: 'AI chatbot development in Chennai: document-grounded assistants for websites, WhatsApp, and internal divisions built with Gemini, LangChain, and Ollama.',
     priority: '0.9', changefreq: 'weekly', sitemap: true
   },
   {
     path: '/insights',
-    title: 'Insights — Chennai Software Cost Guides & Case Studies | A Generative Slice',
-    description: 'Honest pricing guides, AI automation playbooks and production case studies from A Generative Slice, Chennai. Written for business owners, not developers.',
+    title: 'Insights — Chennai AI Playbooks & Case Studies | A Generative Slice',
+    description: 'Practical AI automation playbooks, scoping frameworks, and production case studies from A Generative Slice, Chennai.',
     priority: '0.8', changefreq: 'weekly', sitemap: true
   },
   {
     path: '/insights/custom-software-cost-chennai',
-    title: 'How Much Does Custom Software Cost in Chennai? (2026 Guide)',
-    description: 'Transparent 2026 Chennai market ranges for websites, business apps, ERPs and AI automation — what drives cost, hidden fees to ask about, and how fixed quotes work.',
+    title: 'How to Scope & Evaluate an AI or Software Partner in Chennai',
+    description: 'A practical framework for Chennai business owners: what drives software and AI automation scope, how to read proposals, and how embedded monthly AI Wings compare to one-off builds.',
     priority: '0.7', changefreq: 'monthly', sitemap: true
   },
   {
     path: '/insights/ai-automation-real-estate-chennai',
     title: 'AI Automation for Chennai Real Estate: Leads & Site Visits',
-    description: 'A practical playbook for Chennai real estate: stop portal lead leakage, instant WhatsApp follow-up, Tamil AI qualification and automated site-visit booking.',
+    description: 'A practical playbook for Chennai real estate: stop portal lead leakage, instant WhatsApp follow-up, Tamil AI qualification, and automated site-visit booking.',
     priority: '0.7', changefreq: 'monthly', sitemap: true
   },
   {
     path: '/insights/sree-ambal-catering',
     title: 'Case Study: Offline-First Banquet Inventory | Sree Ambal Catering',
-    description: 'How A Generative Slice built an offline-first PWA banquet inventory and Tamil/English catalog for Sree Ambal Catering\'s remote venues across Chennai.',
+    description: 'How A Generative Slice built an offline-first PWA banquet inventory and Tamil/English catalog for Sree Ambal Catering’s remote venues across Chennai.',
     priority: '0.7', changefreq: 'monthly', sitemap: true
   },
   {
@@ -126,30 +126,30 @@ export const ROUTES = [
     path: '/ai-for-humans',
     title: 'AI Is Not Your Competition — Free Student AI Workshops | A Generative Slice',
     description: 'Why AI is a tool for human advancement, not a replacement — plus free hands-on AI workshops in Chennai for freshers and college students, taught by our founder.',
-    priority: '0.8', changefreq: 'weekly', sitemap: true
+    priority: '0.7', changefreq: 'monthly', sitemap: true
   },
   {
     path: '/privacy',
     title: 'Privacy Policy — A Generative Slice',
-    description: 'How A Generative Slice collects, uses, and protects your data across contact forms, the Slice Suite, and authorized OAuth integrations with Meta, LinkedIn, X, Reddit, and Google.',
+    description: 'How A Generative Slice collects, uses, and protects your data across contact forms, active AI Wing partnerships, and authorized OAuth integrations.',
     priority: '0.3', changefreq: 'yearly', sitemap: true
   },
   {
     path: '/terms',
     title: 'Terms of Service — A Generative Slice',
-    description: 'The terms governing A Generative Slice studio services, the Slice Suite products, and API-driven automations. Governed by the laws of Chennai, Tamil Nadu, India.',
+    description: 'The terms governing A Generative Slice AI Wing engagements, Slice Suite engines, and API-driven automations under the laws of Chennai, Tamil Nadu, India.',
     priority: '0.3', changefreq: 'yearly', sitemap: true
   },
   {
     path: '/data-deletion',
     title: 'Data Deletion Instructions — A Generative Slice',
-    description: 'Request immediate deletion of your data or revoke OAuth app permissions from A Generative Slice. Step-by-step instructions with a 48-hour processing SLA.',
+    description: 'Request immediate deletion of your data or revoke OAuth app permissions from A Generative Slice within a 48-hour processing SLA.',
     priority: '0.3', changefreq: 'yearly', sitemap: true
   },
   {
     path: '/callback',
     title: 'OAuth 2.0 Redirect Endpoint — A Generative Slice',
-    description: 'Universal OAuth 2.0 redirect and webhook receiver endpoint for A Generative Slice integrations with Meta, X, LinkedIn, Reddit, and Google Cloud.',
+    description: 'Universal OAuth 2.0 redirect and webhook receiver endpoint for A Generative Slice integrations.',
     priority: '0.1', changefreq: 'yearly', sitemap: false
   }
 ];

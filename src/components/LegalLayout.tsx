@@ -15,7 +15,7 @@ interface LegalLayoutProps {
     children: ReactNode;
 }
 
-export const LegalLayout = ({ icon, eyebrow, title, intro, updated = 'November 7, 2026', badge, toc, children }: LegalLayoutProps) => {
+export const LegalLayout = ({ icon, eyebrow, title, intro, updated = 'December 24, 2026', badge, toc, children }: LegalLayoutProps) => {
     return (
         <motion.div
             initial={{ opacity: 0 }}
@@ -163,12 +163,12 @@ export const LegalContactCard = () => {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <a href="mailto:agenerativeslice@gmail.com"
+                    <a href="mailto:smdhussain@agenerativeslice.com"
                         className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/25 transition-all duration-300 group">
                         <Mail className="w-5 h-5 text-white/60 group-hover:text-white transition-colors shrink-0" />
                         <div className="min-w-0">
                             <p className="text-white/40 text-[10px] font-bold uppercase tracking-widest mb-0.5">Email</p>
-                            <p className="text-white text-sm font-semibold truncate">agenerativeslice@gmail.com</p>
+                            <p className="text-white text-sm font-semibold truncate">smdhussain@agenerativeslice.com</p>
                         </div>
                     </a>
                     <a href="tel:+917812891494"
