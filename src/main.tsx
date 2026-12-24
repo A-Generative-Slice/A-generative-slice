@@ -6,30 +6,40 @@ import './index.css'
 
 const isAutomatedPrerender = typeof navigator !== 'undefined' && Boolean(navigator.webdriver)
 
+// Always initialize Clarity queue stub safely so any cached/prerendered tag never throws
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] }
+const win = window as unknown as {
+  dataLayer?: unknown[]
+  gtag?: (...args: unknown[]) => void
+  clarity?: ClarityFn
+}
+
+if (!win.clarity) {
+  const clarityStub: ClarityFn = (...args: unknown[]) => {
+    clarityStub.q = clarityStub.q || []
+    clarityStub.q.push(args)
+  }
+  win.clarity = clarityStub
+}
+
 // Google Analytics 4 — skips build-time headless Chrome prerender to keep reports clean
 const gaId = import.meta.env.VITE_GA4_MEASUREMENT_ID || 'G-WRK303ZBMY'
-if (gaId && !isAutomatedPrerender) {
+if (gaId && !isAutomatedPrerender && !document.querySelector(`script[src*="googletagmanager.com/gtag/js"]`)) {
   const script = document.createElement('script')
   script.async = true
   script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`
   document.head.appendChild(script)
-  const w = window as unknown as { dataLayer: unknown[]; gtag: (...args: unknown[]) => void }
-  w.dataLayer = w.dataLayer || []
-  w.gtag = (...args: unknown[]) => {
-    w.dataLayer.push(args)
+  win.dataLayer = win.dataLayer || []
+  win.gtag = (...args: unknown[]) => {
+    win.dataLayer?.push(args)
   }
-  w.gtag('js', new Date())
-  w.gtag('config', gaId)
+  win.gtag('js', new Date())
+  win.gtag('config', gaId)
 }
 
 // Microsoft Clarity — free heatmaps & session replays (skips headless prerender)
 const clarityId = import.meta.env.VITE_CLARITY_PROJECT_ID || 'zy6et4612v'
-if (clarityId && !isAutomatedPrerender) {
-  const w = window as unknown as Record<string, unknown>
-  const fn = (...args: unknown[]) => {
-    ((fn as unknown as { q: unknown[][] }).q = (fn as unknown as { q: unknown[][] }).q || []).push(args)
-  }
-  w.clarity = w.clarity || fn
+if (clarityId && !isAutomatedPrerender && !document.querySelector(`script[src*="clarity.ms/tag/"]`)) {
   const script = document.createElement('script')
   script.async = true
   script.src = `https://www.clarity.ms/tag/${clarityId}`

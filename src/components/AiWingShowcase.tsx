@@ -215,37 +215,36 @@ export const AiWingShowcase = () => {
 
                     {/* Live Reactive Output Box */}
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-3xl bg-[var(--paper)] border border-[var(--rule-strong)] p-6 sm:p-10">
-                        {/* Dynamic 3D Character + Prop Preview */}
-                        <div className="lg:col-span-4 flex flex-col items-center justify-center relative py-2">
+                        {/* Dynamic 3D Character + Cleanly Separated Bottom-Right Floating Prop */}
+                        <div className="lg:col-span-4 flex items-center justify-center py-2">
                             <AnimatePresence mode="wait">
                                 <motion.div
                                     key={primaryTrack}
-                                    initial={{ opacity: 0, scale: 0.85, y: 12 }}
-                                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                                    exit={{ opacity: 0, scale: 0.88, y: -10 }}
-                                    transition={{ type: 'spring', stiffness: 320, damping: 25 }}
-                                    className="relative flex items-center justify-center"
+                                    initial={{ opacity: 0, scale: 0.93, y: 10 }}
+                                    animate={{ opacity: 1, scale: 1, y: 0, transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] } }}
+                                    exit={{ opacity: 0, scale: 0.95, y: -8, transition: { duration: 0.13, ease: 'easeIn' } }}
+                                    className="relative w-full max-w-[300px] sm:max-w-[330px] flex items-end justify-center pt-2 pb-3 px-4"
                                 >
-                                    <picture className="block">
+                                    <picture className="block -ml-6 sm:-ml-8">
                                         <source srcSet={builderVisual.char.webp} type="image/webp" />
                                         <img
                                             src={builderVisual.char.png}
                                             alt={builderVisual.char.alt}
                                             width={builderVisual.char.width}
                                             height={builderVisual.char.height}
-                                            loading="lazy"
-                                            className="h-64 sm:h-80 w-auto object-contain drop-shadow-[0_18px_22px_rgba(20,20,20,0.16)]"
+                                            decoding="async"
+                                            className="h-60 sm:h-72 w-auto object-contain drop-shadow-[0_18px_22px_rgba(20,20,20,0.16)]"
                                         />
                                     </picture>
-                                    <picture className="w-20 sm:w-24 absolute -right-4 top-2 animate-prop-float pointer-events-none">
+                                    <picture className="w-20 sm:w-24 absolute right-1 sm:right-2 bottom-2 animate-prop-float pointer-events-none">
                                         <source srcSet={builderVisual.prop.webp} type="image/webp" />
                                         <img
                                             src={builderVisual.prop.png}
                                             alt={builderVisual.prop.alt}
                                             width={builderVisual.prop.width}
                                             height={builderVisual.prop.height}
-                                            loading="lazy"
-                                            className="w-full h-auto object-contain drop-shadow-[0_12px_16px_rgba(20,20,20,0.2)]"
+                                            decoding="async"
+                                            className="w-full h-auto object-contain drop-shadow-[0_14px_18px_rgba(20,20,20,0.24)]"
                                         />
                                     </picture>
                                 </motion.div>
@@ -410,10 +409,9 @@ export const AiWingShowcase = () => {
                             <AnimatePresence mode="wait">
                                 <motion.picture
                                     key={mode}
-                                    initial={{ opacity: 0, y: 18, scale: 0.92 }}
-                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, y: -14, scale: 0.94 }}
-                                    transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                                    initial={{ opacity: 0, y: 12, scale: 0.95 }}
+                                    animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] } }}
+                                    exit={{ opacity: 0, y: -10, scale: 0.96, transition: { duration: 0.13, ease: 'easeIn' } }}
                                     className="block"
                                 >
                                     <source
@@ -423,9 +421,9 @@ export const AiWingShowcase = () => {
                                     <img
                                         src={mode === 'after' ? STUDIO_VISUALS.coffeeWave.png : STUDIO_VISUALS.fixer.png}
                                         alt={mode === 'after' ? STUDIO_VISUALS.coffeeWave.alt : STUDIO_VISUALS.fixer.alt}
-                                        width={420}
-                                        height={720}
-                                        loading="lazy"
+                                        width={mode === 'after' ? STUDIO_VISUALS.coffeeWave.width : STUDIO_VISUALS.fixer.width}
+                                        height={mode === 'after' ? STUDIO_VISUALS.coffeeWave.height : STUDIO_VISUALS.fixer.height}
+                                        decoding="async"
                                         className="h-64 sm:h-80 w-auto object-contain drop-shadow-[0_22px_28px_rgba(0,0,0,0.35)]"
                                     />
                                 </motion.picture>
@@ -581,26 +579,26 @@ export const AiWingShowcase = () => {
                                     </div>
 
                                     <div className="lg:col-span-5 flex items-center justify-center relative py-2">
-                                        <picture className="block">
+                                        <picture className="block -ml-6 sm:-ml-8">
                                             <source srcSet={activePartnerChar.webp} type="image/webp" />
                                             <img
                                                 src={activePartnerChar.png}
                                                 alt={activePartnerChar.alt}
                                                 width={activePartnerChar.width}
                                                 height={activePartnerChar.height}
-                                                loading="lazy"
+                                                decoding="async"
                                                 className="h-64 sm:h-80 w-auto object-contain drop-shadow-[0_18px_24px_rgba(20,20,20,0.16)]"
                                             />
                                         </picture>
-                                        <picture className="w-24 sm:w-28 absolute right-2 sm:right-4 bottom-2 animate-prop-float pointer-events-none">
+                                        <picture className="w-20 sm:w-24 absolute right-1 sm:right-4 bottom-2 animate-prop-float pointer-events-none">
                                             <source srcSet={activePartnerProp.webp} type="image/webp" />
                                             <img
                                                 src={activePartnerProp.png}
                                                 alt={activePartnerProp.alt}
                                                 width={activePartnerProp.width}
                                                 height={activePartnerProp.height}
-                                                loading="lazy"
-                                                className="w-full h-auto object-contain drop-shadow-[0_14px_18px_rgba(20,20,20,0.2)]"
+                                                decoding="async"
+                                                className="w-full h-auto object-contain drop-shadow-[0_14px_18px_rgba(20,20,20,0.22)]"
                                             />
                                         </picture>
                                     </div>
@@ -618,7 +616,7 @@ export const AiWingShowcase = () => {
                             <button
                                 type="button"
                                 onClick={() => setTickerPaused((p) => !p)}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--rule-strong)] bg-[var(--paper-elevated)] text-xs font-bold text-[var(--ink)] hover:border-[var(--signal)] cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--rule-strong)] bg-[var(--paper-elevated)] text-xs font-bold whitespace-nowrap shrink-0 text-[var(--ink)] hover:border-[var(--signal)] cursor-pointer"
                             >
                                 {tickerPaused ? (
                                     <>
@@ -730,10 +728,9 @@ export const AiWingShowcase = () => {
                             <AnimatePresence mode="wait">
                                 <motion.picture
                                     key={activeStep.step}
-                                    initial={{ opacity: 0, y: 16, scale: 0.94 }}
-                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, y: -12, scale: 0.95 }}
-                                    transition={{ type: 'spring', stiffness: 320, damping: 25 }}
+                                    initial={{ opacity: 0, y: 12, scale: 0.95 }}
+                                    animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] } }}
+                                    exit={{ opacity: 0, y: -10, scale: 0.96, transition: { duration: 0.13, ease: 'easeIn' } }}
                                     className="block"
                                 >
                                     <source srcSet={activeStepChar.webp} type="image/webp" />
@@ -742,7 +739,7 @@ export const AiWingShowcase = () => {
                                         alt={activeStepChar.alt}
                                         width={activeStepChar.width}
                                         height={activeStepChar.height}
-                                        loading="lazy"
+                                        decoding="async"
                                         className="h-64 sm:h-72 w-auto object-contain drop-shadow-[0_18px_24px_rgba(20,20,20,0.16)]"
                                     />
                                 </motion.picture>
@@ -824,10 +821,10 @@ export const AiWingShowcase = () => {
                                 <img
                                     src={STUDIO_VISUALS.coffeeWave.png}
                                     alt={STUDIO_VISUALS.coffeeWave.alt}
-                                    width={150}
-                                    height={255}
-                                    loading="lazy"
-                                    className="h-36 sm:h-44 w-auto object-contain"
+                                    width={STUDIO_VISUALS.coffeeWave.width}
+                                    height={STUDIO_VISUALS.coffeeWave.height}
+                                    decoding="async"
+                                    className="h-44 sm:h-52 w-auto object-contain"
                                 />
                             </picture>
                             <div>

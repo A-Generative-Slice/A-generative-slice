@@ -114,11 +114,15 @@ for (const route of targets) {
     // opacity/transform styles in the dump. Strip animation-only style attrs so
     // the shipped HTML is fully visible to no-JS crawlers and unfurlers; React
     // re-renders and re-animates normally for real browsers.
-    const cleaned = dom.replace(/ style="[^"]*"/g, (attr) => {
-      const decls = attr.slice(8, -1).split(';').map((d) => d.trim()).filter(Boolean);
-      const motionOnly = decls.length > 0 && decls.every((d) => /^(opacity|transform|transform-origin|will-change)\s*:/.test(d));
-      return motionOnly ? '' : attr;
-    });
+    // Strip runtime-injected analytics scripts so they never execute before
+    // main.tsx initializes window.clarity / window.dataLayer on hydrated loads.
+    const cleaned = dom
+      .replace(/<script[^>]*src="https:\/\/(?:www\.clarity\.ms|www\.googletagmanager\.com)[^"]*"[^>]*><\/script>/gi, '')
+      .replace(/ style="[^"]*"/g, (attr) => {
+        const decls = attr.slice(8, -1).split(';').map((d) => d.trim()).filter(Boolean);
+        const motionOnly = decls.length > 0 && decls.every((d) => /^(opacity|transform|transform-origin|will-change)\s*:/.test(d));
+        return motionOnly ? '' : attr;
+      });
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, cleaned, 'utf-8');
     rendered++;

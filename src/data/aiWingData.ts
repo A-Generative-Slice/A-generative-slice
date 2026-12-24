@@ -132,10 +132,23 @@ export interface ServiceTrack {
     provenWith: string;
 }
 
+export const PRELOAD_VISUAL_URLS: string[] = [
+    directorWebp,
+    megaphoneWebp,
+    laptopOpsWebp,
+    auditClipboardWebp,
+    wrenchFixerWebp,
+    coffeeWaveWebp,
+    propCameraWebp,
+    propMegaphoneWebp,
+    propGearsWebp,
+    propRocketWebp
+];
+
 export const SERVICE_TRACKS: ServiceTrack[] = [
     {
         id: 'content-web',
-        shortLabel: 'Videos & Websites',
+        shortLabel: 'Videos & Web',
         kicker: 'Show up every day',
         title: 'Daily AI Videos, Websites & Ads',
         hook: 'Look sharp online without hiring a media crew.',
@@ -153,7 +166,7 @@ export const SERVICE_TRACKS: ServiceTrack[] = [
     },
     {
         id: 'leads-pitching',
-        shortLabel: 'Leads & WhatsApp',
+        shortLabel: 'Leads & Sales',
         kicker: 'Turn views into buyers',
         title: 'Client Pitching & WhatsApp Sales',
         hook: 'Find real buyers, pitch them daily, and never miss a reply.',
@@ -171,7 +184,7 @@ export const SERVICE_TRACKS: ServiceTrack[] = [
     },
     {
         id: 'team-ops',
-        shortLabel: 'Team Ops & AI',
+        shortLabel: 'Team & AI',
         kicker: 'Kill boring office chores',
         title: 'Multi-Team Work & Internal AI',
         hook: 'Take manual copy-pasting off your staff’s plate.',

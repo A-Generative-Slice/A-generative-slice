@@ -1,7 +1,7 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
-import { SERVICE_TRACKS, STUDIO_VISUALS, ACTIVE_PARTNERS } from '../data/aiWingData';
+import { SERVICE_TRACKS, STUDIO_VISUALS, ACTIVE_PARTNERS, PRELOAD_VISUAL_URLS } from '../data/aiWingData';
 import { companyContacts } from '../data/config';
 import { useSmoothScroll } from '../context/smoothScrollContext';
 import { useEditorialMotion } from '../hooks/useEditorialMotion';
@@ -18,10 +18,21 @@ export const Hero = () => {
     const activeProp = STUDIO_VISUALS[activeTrack.propKey];
     const rocketProp = STUDIO_VISUALS.propRocket;
 
+    // Warm browser cache for interactive 3D pose/prop swaps so toggles never flash blank
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            PRELOAD_VISUAL_URLS.forEach((src) => {
+                const img = new Image();
+                img.src = src;
+            });
+        }, 350);
+        return () => window.clearTimeout(timer);
+    }, []);
+
     return (
         <section
             ref={heroRef}
-            className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 px-4 sm:px-6 lg:px-10 bg-[var(--paper)] overflow-x-clip"
+            className="relative pt-20 pb-10 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 px-4 sm:px-6 lg:px-10 bg-[var(--paper)] overflow-x-clip"
         >
             <div className="max-w-7xl mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -41,15 +52,15 @@ export const Hero = () => {
                             Daily AI videos. Non-stop client pitching. Messy spreadsheets and team work put on autopilot. One Chennai studio plugged straight into your business every month.
                         </p>
 
-                        {/* Interactive Topic Switcher Right in the Hero */}
-                        <div className="mb-7">
-                            <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2.5">
+                        {/* Interactive Topic Switcher Right in the Hero — Single Clean Row on Mobile & Desktop */}
+                        <div className="mb-6 sm:mb-7">
+                            <p className="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2">
                                 Tap to preview what we take off your plate:
                             </p>
                             <div
                                 role="tablist"
                                 aria-label="Preview what our AI Wing runs"
-                                className="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-[var(--paper-tint)] border border-[var(--rule)]"
+                                className="grid grid-cols-3 w-full sm:w-auto sm:inline-grid gap-1 p-1.5 rounded-2xl bg-[var(--paper-tint)] border border-[var(--rule)]"
                             >
                                 {SERVICE_TRACKS.map((track, i) => {
                                     const selected = i === activeIdx;
@@ -60,7 +71,7 @@ export const Hero = () => {
                                             role="tab"
                                             aria-selected={selected}
                                             onClick={() => setActiveIdx(i)}
-                                            className={`relative px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                                            className={`relative px-2 sm:px-4 py-2.5 rounded-xl text-[11px] sm:text-sm font-bold whitespace-nowrap text-center transition-colors cursor-pointer ${
                                                 selected
                                                     ? 'text-white'
                                                     : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
@@ -116,16 +127,15 @@ export const Hero = () => {
                     {/* Right: Interactive 3D Character + Floating Props Playground */}
                     <div className="lg:col-span-6">
                         <InteractiveStage className="relative w-full max-w-[540px] mx-auto">
-                            <div className="relative rounded-3xl bg-[var(--paper-elevated)] border border-[var(--rule-strong)] px-5 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6 shadow-[0_24px_60px_-25px_rgba(20,20,20,0.16)] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] overflow-visible">
-                                {/* Top Floating 3D Prop (Right Corner — Swaps With Selected Topic!) */}
+                            <div className="relative rounded-3xl bg-gradient-to-b from-[var(--paper-tint)]/75 via-[var(--paper-elevated)] to-[var(--paper-elevated)] border border-[var(--rule-strong)] px-5 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6 shadow-[0_24px_60px_-25px_rgba(20,20,20,0.16)] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] overflow-visible">
+                                {/* Top Floating 3D Prop (Right Corner — Snappy 140ms Cross-Swap) */}
                                 <AnimatePresence mode="wait">
                                     <motion.div
                                         key={activeTrack.propKey}
-                                        initial={{ opacity: 0, scale: 0.72, y: 14, rotate: -10 }}
-                                        animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-                                        exit={{ opacity: 0, scale: 0.75, y: -10, rotate: 10 }}
-                                        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                                        className="absolute -top-7 -right-3 sm:-top-10 sm:-right-8 z-20 w-24 sm:w-32 pointer-events-none select-none"
+                                        initial={{ opacity: 0, scale: 0.84, y: 10, rotate: -6 }}
+                                        animate={{ opacity: 1, scale: 1, y: 0, rotate: 0, transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] } }}
+                                        exit={{ opacity: 0, scale: 0.88, y: -8, transition: { duration: 0.13, ease: 'easeIn' } }}
+                                        className="absolute -top-6 right-1 sm:-top-9 sm:-right-7 z-20 w-24 sm:w-32 pointer-events-none select-none"
                                     >
                                         <picture className="block animate-prop-float">
                                             <source srcSet={activeProp.webp} type="image/webp" />
@@ -135,7 +145,7 @@ export const Hero = () => {
                                                 width={activeProp.width}
                                                 height={activeProp.height}
                                                 decoding="async"
-                                                className="w-full h-auto object-contain drop-shadow-[0_18px_22px_rgba(20,20,20,0.22)]"
+                                                className="w-full h-auto object-contain drop-shadow-[0_14px_22px_rgba(20,20,20,0.28)]"
                                             />
                                         </picture>
                                     </motion.div>
@@ -160,15 +170,14 @@ export const Hero = () => {
                                     </picture>
                                 </div>
 
-                                {/* Live Swapping 3D Character Holding Topic Prop (LCP Hero Media) */}
+                                {/* Live Swapping 3D Character Holding Topic Prop (Snappy Zero-Void Swap) */}
                                 <div className="relative h-[320px] sm:h-[395px] flex items-end justify-center overflow-visible">
                                     <AnimatePresence mode="wait">
                                         <motion.picture
                                             key={activeTrack.id}
-                                            initial={{ opacity: 0, y: 24, scale: 0.94 }}
-                                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                                            exit={{ opacity: 0, y: -14, scale: 0.96 }}
-                                            transition={{ type: 'spring', stiffness: 300, damping: 26 }}
+                                            initial={{ opacity: 0, y: 14, scale: 0.96 }}
+                                            animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.26, ease: [0.22, 1, 0.36, 1] } }}
+                                            exit={{ opacity: 0, y: -10, scale: 0.97, transition: { duration: 0.13, ease: 'easeIn' } }}
                                             className="block h-full flex items-end justify-center"
                                         >
                                             <source srcSet={activeChar.webp} type="image/webp" />

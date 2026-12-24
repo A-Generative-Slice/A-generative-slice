@@ -10,6 +10,7 @@ import { companyContacts } from '../data/config';
 import { useJsonLd, SITE, breadcrumbList, faqPage } from '../utils/seo';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { ConversionCta } from '../components/ConversionCta';
+import { STUDIO_VISUALS } from '../data/aiWingData';
 
 const SERVICE_ICONS: Record<string, typeof Bot> = {
     'ai-automation': Bot,
@@ -128,36 +129,50 @@ export const ChennaiHubPage = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1 }}
-                            className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 tracking-tight leading-[1.1]"
+                            className="display-hero font-extrabold text-[var(--ink)] mb-6"
                         >
-                            AI Automation & Custom Software Company in{' '}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Chennai</span>
+                            AI Automation &amp; Dedicated Tech Wing in{' '}
+                            <span className="text-[var(--signal)]">Chennai</span>
                         </motion.h1>
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="space-y-5 text-left"
+                            className="space-y-4 text-left"
                         >
-                            <p className="text-black/70 dark:text-white/70 text-lg leading-relaxed">
-                                A Generative Slice is a software engineering studio in Nungambakkam, Chennai, founded and directed by Mohammed Hussain. We build AI automation, custom software, websites, ERPs, WhatsApp systems and chatbots for real businesses — and we already have eight client systems running in production across hospitality, industrial distribution, trading, architecture and luxury retail.
+                            <p className="text-[var(--ink-secondary)] text-base sm:text-lg leading-relaxed">
+                                A Generative Slice is a hands-on AI &amp; Tech Wing in Nungambakkam, Chennai, led by Mohammed Hussain. We work directly with growing companies every month — running daily AI videos, client pitching, WhatsApp automation, websites, and internal multi-team tools.
                             </p>
-                            <p className="text-black/60 dark:text-white/60 text-base leading-relaxed">
-                                This hub is your map to everything we do in Chennai. Each service below has its own dedicated page explaining exactly what we build, how an engagement runs, what things honestly cost in this market, and which live systems prove the claims. No jargon wall, no vague promises: the first consultation is free, the quote is fixed before we write code, and most projects go live in one to three weeks.
+                            <p className="text-[var(--ink-secondary)] text-sm sm:text-base leading-relaxed">
+                                Every partnership starts with a free walk-through of how your company works today. Zero confusing tech talk and zero rigid templates — we map your highest-pain bottlenecks first and tailor a clean monthly scope privately.
                             </p>
                         </motion.div>
+                    </div>
+
+                    <div className="mt-8 flex justify-center">
+                        <picture className="block w-44 sm:w-52 animate-prop-float">
+                            <source srcSet={STUDIO_VISUALS.propGears.webp} type="image/webp" />
+                            <img
+                                src={STUDIO_VISUALS.propGears.png}
+                                alt={STUDIO_VISUALS.propGears.alt}
+                                width={STUDIO_VISUALS.propGears.width}
+                                height={STUDIO_VISUALS.propGears.height}
+                                decoding="async"
+                                className="w-full h-auto object-contain drop-shadow-[0_16px_22px_rgba(20,20,20,0.18)]"
+                            />
+                        </picture>
                     </div>
 
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 }}
-                        className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4"
+                        className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4"
                     >
                         {STATS.map((s) => (
-                            <div key={s.label} className="bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-2xl p-5 shadow-sm text-center">
-                                <p className="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600 mb-1">{s.value}</p>
-                                <p className="text-[11px] font-semibold text-black/50 dark:text-white/50 uppercase tracking-wide leading-snug">{s.label}</p>
+                            <div key={s.label} className="bg-[var(--paper-elevated)] border border-[var(--rule)] rounded-2xl p-5 text-center">
+                                <p className="text-2xl md:text-3xl font-extrabold text-[var(--signal)] mb-1">{s.value}</p>
+                                <p className="text-[11px] font-bold text-[var(--ink-muted)] uppercase tracking-wide leading-snug">{s.label}</p>
                             </div>
                         ))}
                     </motion.div>
