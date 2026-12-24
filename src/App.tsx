@@ -1,8 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { SmoothScrollProvider } from './components/SmoothScrollProvider';
 import { ROUTE_META } from './data/routeMeta';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -72,16 +72,9 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
 
 const RouteFallback = () => (
   <div className="min-h-[60vh] flex items-center justify-center" role="status" aria-label="Loading page">
-    <motion.div
-      className="flex items-center gap-2"
-      initial={{ opacity: 0.4 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.6, repeat: Infinity, repeatType: 'reverse' }}
-    >
-      <span className="w-2.5 h-2.5 rounded-full bg-orange-500" />
-      <span className="w-2.5 h-2.5 rounded-full bg-orange-400" />
-      <span className="w-2.5 h-2.5 rounded-full bg-orange-300" />
-    </motion.div>
+    <span className="font-mono-label text-xs uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+      Loading studio folio…
+    </span>
   </div>
 );
 
@@ -97,10 +90,9 @@ const AppContent = () => {
     }
   }, [isDark]);
 
-  // Dynamic SEO title, meta, canonical & scroll-to-top on route change.
+  // Dynamic SEO title, meta & canonical on route change.
   // Canonical form uses a trailing slash to match GitHub Pages' 301 target.
   useEffect(() => {
-    window.scrollTo(0, 0);
     const key = location.pathname.replace(/\/+$/, '') || '/';
     const seo = ROUTE_SEO[key] || ROUTE_SEO['/'];
     const canonical = `https://agenerativeslice.com${key === '/' ? '/' : key + '/'}`;
@@ -128,11 +120,11 @@ const AppContent = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#0a0a0a] text-[#111] dark:text-white transition-colors duration-300 flex flex-col">
-      <Navbar isDark={isDark} toggleTheme={() => setIsDark(!isDark)} />
-      <main className="flex-grow">
-        <Suspense fallback={<RouteFallback />}>
-          <AnimatePresence mode="wait">
+    <SmoothScrollProvider>
+      <div className="studio-grain min-h-screen bg-[var(--paper)] text-[var(--ink)] transition-colors duration-300 flex flex-col">
+        <Navbar isDark={isDark} toggleTheme={() => setIsDark(!isDark)} />
+        <main className="flex-grow">
+          <Suspense fallback={<RouteFallback />}>
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<HomePage />} />
               <Route path="/projects" element={<ProjectsPage />} />
@@ -151,11 +143,11 @@ const AppContent = () => {
               <Route path="/insights/:slug" element={<InsightPage />} />
               <Route path="/ai-for-humans" element={<AiForHumansPage />} />
             </Routes>
-          </AnimatePresence>
-        </Suspense>
-      </main>
-      <Footer />
-    </div>
+          </Suspense>
+        </main>
+        <Footer />
+      </div>
+    </SmoothScrollProvider>
   );
 };
 

@@ -128,20 +128,21 @@ export const CareersSection = () => {
     };
 
     return (
-        <section className="pt-28 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-[#fafafa] dark:bg-[#0a0a0a]">
+        <section className="pt-28 pb-24 sm:pt-32 sm:pb-28 px-5 sm:px-8 lg:px-12 bg-[var(--paper)]">
             <div className="max-w-4xl mx-auto">
-                <div className="text-center mb-12">
-                    <div className="inline-flex items-center gap-2 text-[#EA580C] font-bold tracking-widest uppercase text-xs mb-4">
-                        <Briefcase className="w-4 h-4" aria-hidden="true" />
+                <div className="pb-10 mb-12 border-b border-[var(--rule-strong)]">
+                    <div className="inline-flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-4">
+                        <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
                         Careers · Chennai Studio
                     </div>
-                    <h1 className="text-4xl sm:text-5xl font-black text-[#0F172A] dark:text-white mb-5 tracking-tight">
-                        Join Our Embedded{' '}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5C00] to-[#EA580C]">
-                            AI &amp; Tech Wing Team
-                        </span>
+                    <h1 className="display-hero font-extrabold text-[var(--ink)] mb-5">
+                        Join our embedded{' '}
+                        <em className="font-editorial italic font-normal text-[var(--signal)]">
+                            AI &amp; Tech Wing
+                        </em>{' '}
+                        team.
                     </h1>
-                    <p className="text-slate-600 dark:text-white/70 text-base sm:text-lg max-w-2xl mx-auto">
+                    <p className="text-[var(--ink-secondary)] text-base sm:text-lg max-w-2xl">
                         We hire high-agency builders, automators, and creative technologists who want to work on real client companies from day one.
                     </p>
                 </div>

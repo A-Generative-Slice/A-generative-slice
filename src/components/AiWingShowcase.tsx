@@ -1,19 +1,12 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
     ArrowRight,
     ArrowUpRight,
-    Check,
-    CheckCircle2,
-    MapPin,
-    MessageCircle,
-    Phone,
-    Mail,
     Send,
-    ShieldCheck,
     AlertTriangle,
-    Building2,
-    Layers
+    MessageCircle,
+    CheckCircle2
 } from 'lucide-react';
 import {
     AI_WING_DIVISIONS,
@@ -26,8 +19,15 @@ import {
 import { companyContacts, buildWhatsAppFallbackUrl } from '../data/config';
 import { submitForm } from '../utils/formSubmit';
 import { FaqAccordion } from './FaqAccordion';
+import { useEditorialMotion } from '../hooks/useEditorialMotion';
+import { useSmoothScroll } from '../context/smoothScrollContext';
 
 export const AiWingShowcase = () => {
+    const showcaseRef = useRef<HTMLDivElement | null>(null);
+    const { scrollTo } = useSmoothScroll();
+    useEditorialMotion(showcaseRef);
+
+    const [activeWingIndex, setActiveWingIndex] = useState(0);
     const [auditForm, setAuditForm] = useState({
         name: '',
         companyAndPhone: '',
@@ -35,6 +35,8 @@ export const AiWingShowcase = () => {
     });
     const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
     const [errorText, setErrorText] = useState('');
+
+    const activeWing = AI_WING_DIVISIONS[activeWingIndex];
 
     const handleAuditSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -71,168 +73,344 @@ export const AiWingShowcase = () => {
     );
 
     return (
-        <>
-            {/* 1. Meet the 3 Specialist Wings (Rio, Jax, Arlo Cutout PNGs) */}
-            <section id="ai-wing" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0d0d0d] border-y border-slate-200/70 dark:border-white/10">
-                <div className="max-w-7xl mx-auto">
-                    <div className="max-w-3xl mb-14">
-                        <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 border-l-4 border-[#FF5C00] pl-3 mb-4">
-                            How Our AI Wing Is Structured
-                        </p>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0F172A] dark:text-white leading-tight mb-4">
-                            Three specialist divisions. One dedicated monthly team.
-                        </h2>
-                        <p className="text-base sm:text-lg text-slate-600 dark:text-white/70 leading-relaxed">
-                            Whether your company needs daily AI content, non-stop client pitching, or multi-department workflow automation, every division plugs together so nothing falls through the cracks.
-                        </p>
-                    </div>
+        <div ref={showcaseRef}>
+            {/* BAND 1 — Full-Bleed Obsidian Editorial Manifesto */}
+            <section className="surface-obsidian py-20 sm:py-28 px-5 sm:px-8 lg:px-12 border-y border-[var(--obsidian-rule)]">
+                <div className="max-w-[1380px] mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                        <div className="lg:col-span-3" data-reveal>
+                            <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#FF5C00]">
+                                The Shift
+                            </p>
+                            <p className="font-mono-label text-[11px] uppercase tracking-[0.12em] text-[var(--obsidian-muted)] mt-2">
+                                One-Off Projects → Embedded Wings
+                            </p>
+                        </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-                        {AI_WING_DIVISIONS.map((wing) => (
-                            <article
-                                key={wing.id}
-                                className="flex flex-col rounded-3xl bg-[#F8FAFC] dark:bg-[#141414] border-2 border-[#FF5C00]/20 hover:border-[#FF5C00] transition-all duration-300 overflow-hidden shadow-sm hover:shadow-xl"
-                            >
-                                {/* Character Cutout Header Stage */}
-                                <div className="relative pt-6 px-6 pb-2 bg-gradient-to-b from-white via-[#FFF4ED]/50 to-[#F8FAFC] dark:from-[#1b1b1b] dark:via-[#171717] dark:to-[#141414] flex flex-col items-center">
-                                    <span className={`self-start inline-flex items-center px-3 py-1 rounded-lg border text-[11px] font-extrabold uppercase tracking-wider mb-3 ${wing.badgeBg}`}>
-                                        {wing.name} · {wing.role}
+                        <div className="lg:col-span-9">
+                            <blockquote data-reveal className="font-editorial display-manifesto text-[var(--obsidian-ink)] m-0">
+                                “Most agencies hand over one website and disappear. We sit inside your company every month — auditing real manual bottlenecks, shipping daily AI content, and turning your tech side into a quiet growth engine.”
+                            </blockquote>
+
+                            <div
+                                data-rule-draw
+                                className="h-px w-full bg-[var(--obsidian-rule)] my-12"
+                            />
+
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                                <div data-reveal>
+                                    <span className="font-editorial text-4xl sm:text-5xl text-[#FF5C00] block leading-none mb-2">
+                                        03
                                     </span>
-                                    <picture className="block">
-                                        <source srcSet={wing.webp} type="image/webp" />
-                                        <img
-                                            src={wing.png}
-                                            alt={wing.alt}
-                                            width={280}
-                                            height={360}
-                                            loading="lazy"
-                                            decoding="async"
-                                            className="h-64 sm:h-72 w-auto object-contain drop-shadow-[0_14px_20px_rgba(15,23,42,0.14)]"
-                                        />
-                                    </picture>
-                                </div>
-
-                                {/* Division Copy & Capabilities */}
-                                <div className="p-6 sm:p-7 flex flex-col flex-grow">
-                                    <h3 className="text-xl font-black text-[#0F172A] dark:text-white tracking-tight mb-2">
-                                        {wing.wingTitle}
-                                    </h3>
-                                    <p className="text-sm font-semibold text-[#EA580C] dark:text-orange-400 mb-3">
-                                        {wing.tagline}
+                                    <p className="text-sm font-semibold text-[var(--obsidian-ink)]">
+                                        Active Monthly Retainers
                                     </p>
-                                    <p className="text-sm text-slate-600 dark:text-white/70 leading-relaxed mb-5">
-                                        {wing.description}
-                                    </p>
-                                    <ul className="space-y-2.5 text-sm text-slate-700 dark:text-white/80 mb-6 flex-grow">
-                                        {wing.capabilities.map((cap) => (
-                                            <li key={cap} className="flex items-start gap-2.5">
-                                                <Check className="w-4 h-4 text-[#FF5C00] shrink-0 mt-0.5" aria-hidden="true" />
-                                                <span>{cap}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    <p className="pt-4 border-t border-slate-200/80 dark:border-white/10 text-xs font-semibold text-slate-500 dark:text-white/55">
-                                        {wing.provenWith}
+                                    <p className="text-xs text-[var(--obsidian-muted)] mt-1">
+                                        LiteLab, NAS Design &amp; Your Huckleberry — renewing and expanding continuously.
                                     </p>
                                 </div>
-                            </article>
-                        ))}
+                                <div data-reveal data-reveal-delay="0.08" className="sm:border-l sm:border-[var(--obsidian-rule)] sm:pl-8">
+                                    <span className="font-editorial text-4xl sm:text-5xl text-[var(--obsidian-ink)] block leading-none mb-2">
+                                        35+
+                                    </span>
+                                    <p className="text-sm font-semibold text-[var(--obsidian-ink)]">
+                                        Multi-Department Teams Supported
+                                    </p>
+                                    <p className="text-xs text-[var(--obsidian-muted)] mt-1">
+                                        Spanning Planning, Design, BOQ, Content, Sales, Accounts &amp; HR.
+                                    </p>
+                                </div>
+                                <div data-reveal data-reveal-delay="0.16" className="sm:border-l sm:border-[var(--obsidian-rule)] sm:pl-8">
+                                    <span className="font-editorial text-4xl sm:text-5xl text-[var(--obsidian-ink)] block leading-none mb-2">
+                                        100%
+                                    </span>
+                                    <p className="text-sm font-semibold text-[var(--obsidian-ink)]">
+                                        Client Code &amp; Account Ownership
+                                    </p>
+                                    <p className="text-xs text-[var(--obsidian-muted)] mt-1">
+                                        Zero vendor lock-in. We keep partners through monthly proof of work.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            {/* 2. Active AI Wing Partners (Live Monthly Retainers) */}
-            <section id="active-partners" className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#0F172A] text-white relative overflow-hidden">
-                <div
-                    aria-hidden="true"
-                    className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_15%_10%,rgba(255,92,0,0.18),transparent_48%)]"
-                />
-                <div className="relative z-10 max-w-7xl mx-auto">
-                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
-                        <div className="max-w-3xl">
-                            <p className="text-xs font-extrabold uppercase tracking-widest text-orange-400 border-l-4 border-[#FF5C00] pl-3 mb-4">
-                                Active Monthly Partners
+            {/* BAND 2 — The Three Specialist Wings (Asymmetric Interactive Dossier — ZERO Generic Cards) */}
+            <section id="ai-wing" className="scroll-mt-20 py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-[var(--paper)]">
+                <div className="max-w-[1380px] mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-10 border-b border-[var(--rule)] mb-12">
+                        <div className="lg:col-span-7" data-reveal>
+                            <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-4">
+                                01 / Studio Architecture
                             </p>
-                            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight mb-4">
-                                Real companies trusting us as their ongoing AI &amp; Tech Wing.
+                            <h2 className="display-section font-extrabold text-[var(--ink)]">
+                                Three specialist divisions.{' '}
+                                <em className="font-editorial italic font-normal text-[var(--signal)]">
+                                    One
+                                </em>{' '}
+                                embedded monthly team.
                             </h2>
-                            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-                                We don’t ship a link and disappear. Every active partner below works with us continuously — expanding automation, content, and growth month after month.
+                        </div>
+                        <div className="lg:col-span-5 lg:pb-1" data-reveal>
+                            <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+                                Start with the single wing your company needs most today — daily content, client pitching, or multi-team operations — and activate the others seamlessly as you grow.
                             </p>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                        {/* Sticky Left Portrait Gallery Plinth (Desktop) */}
+                        <div className="hidden lg:block lg:col-span-5 sticky top-28">
+                            <div className="bg-[var(--paper-tint)]/75 border border-[var(--rule)] p-8">
+                                <div className="flex items-center justify-between font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] pb-4 border-b border-[var(--rule)]">
+                                    <span>Wing 0{activeWingIndex + 1} / 03</span>
+                                    <span className="text-[var(--signal)] font-semibold">{activeWing.name}</span>
+                                </div>
+
+                                <div className="py-8 flex items-center justify-center min-h-[390px]">
+                                    <picture key={activeWing.id} className="block transition-opacity duration-300">
+                                        <source srcSet={activeWing.webp} type="image/webp" />
+                                        <img
+                                            src={activeWing.png}
+                                            alt={activeWing.alt}
+                                            width={320}
+                                            height={400}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="h-[360px] w-auto object-contain mx-auto drop-shadow-[0_20px_28px_rgba(17,17,17,0.16)] dark:drop-shadow-[0_22px_30px_rgba(0,0,0,0.7)]"
+                                        />
+                                    </picture>
+                                </div>
+
+                                <div className="pt-4 border-t border-[var(--rule)] flex items-center justify-between gap-4">
+                                    <div>
+                                        <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                                            Active Field Proof
+                                        </p>
+                                        <p className="text-xs font-semibold text-[var(--ink)] mt-0.5">
+                                            {activeWing.provenWith}
+                                        </p>
+                                    </div>
+                                    <a
+                                        href="#free-audit"
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            scrollTo('#free-audit');
+                                        }}
+                                        className="editorial-link font-mono-label text-[11px] uppercase tracking-[0.12em] text-[var(--signal)] shrink-0"
+                                    >
+                                        Audit this wing
+                                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Right Interactive Editorial Wing Index */}
+                        <div className="lg:col-span-7 divide-y divide-[var(--rule)] border-b border-[var(--rule)]">
+                            {AI_WING_DIVISIONS.map((wing, index) => {
+                                const isActive = index === activeWingIndex;
+                                return (
+                                    <article
+                                        key={wing.id}
+                                        onMouseEnter={() => setActiveWingIndex(index)}
+                                        className={`py-8 sm:py-9 transition-colors ${
+                                            isActive ? 'opacity-100' : 'opacity-85 hover:opacity-100'
+                                        }`}
+                                    >
+                                        <button
+                                            type="button"
+                                            onClick={() => setActiveWingIndex(index)}
+                                            aria-expanded={isActive}
+                                            className="w-full text-left flex items-start justify-between gap-4 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
+                                        >
+                                            <div className="flex items-baseline gap-4 sm:gap-6">
+                                                <span
+                                                    className={`font-editorial text-3xl sm:text-4xl leading-none transition-colors ${
+                                                        isActive ? 'text-[var(--signal)]' : 'text-[var(--ink-muted)]'
+                                                    }`}
+                                                >
+                                                    0{index + 1}
+                                                </span>
+                                                <div>
+                                                    <span className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] block mb-1.5">
+                                                        {wing.name} Wing · {wing.role}
+                                                    </span>
+                                                    <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--ink)] group-hover:text-[var(--signal)] transition-colors">
+                                                        {wing.wingTitle}
+                                                    </h3>
+                                                </div>
+                                            </div>
+                                            <span
+                                                aria-hidden="true"
+                                                className={`font-mono-label text-xs uppercase tracking-[0.12em] pt-2 shrink-0 ${
+                                                    isActive ? 'text-[var(--signal)]' : 'text-[var(--ink-muted)]'
+                                                }`}
+                                            >
+                                                {isActive ? 'Active' : 'Inspect'}
+                                            </span>
+                                        </button>
+
+                                        {/* Always keep content in DOM for crawlers & mobile; subtle visual elevation on active */}
+                                        <div className="mt-6 pl-0 sm:pl-14">
+                                            {/* Mobile character inset so phones see all 3 characters cleanly */}
+                                            <div className="lg:hidden mb-5 bg-[var(--paper-tint)]/70 border border-[var(--rule)] p-5 flex items-center gap-5">
+                                                <picture className="shrink-0">
+                                                    <source srcSet={wing.webp} type="image/webp" />
+                                                    <img
+                                                        src={wing.png}
+                                                        alt={wing.alt}
+                                                        width={110}
+                                                        height={140}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                        className="h-32 w-auto object-contain"
+                                                    />
+                                                </picture>
+                                                <div>
+                                                    <p className="font-editorial italic text-lg text-[var(--signal)] leading-snug mb-1">
+                                                        {wing.tagline}
+                                                    </p>
+                                                    <p className="font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+                                                        {wing.provenWith}
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <p className="hidden lg:block font-editorial italic text-xl text-[var(--signal)] mb-3">
+                                                {wing.tagline}
+                                            </p>
+
+                                            <p className="text-sm sm:text-[15px] text-[var(--ink-secondary)] leading-relaxed mb-5 max-w-[58ch]">
+                                                {wing.description}
+                                            </p>
+
+                                            {/* Typographic Scope Ledger — NO Checkmark Icons */}
+                                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 pt-4 border-t border-[var(--rule)] text-[13px] sm:text-sm text-[var(--ink)]">
+                                                {wing.capabilities.map((cap) => (
+                                                    <li key={cap} className="flex items-start gap-2.5 leading-snug">
+                                                        <span aria-hidden="true" className="text-[var(--signal)] font-mono-label shrink-0">
+                                                            —
+                                                        </span>
+                                                        <span>{cap}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    </article>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* BAND 3 — Active Monthly Partners (Full-Width Selected-Work Dossiers) */}
+            <section
+                id="active-partners"
+                className="scroll-mt-20 py-24 sm:py-32 px-5 sm:px-8 lg:px-12 surface-elevated border-y border-[var(--rule)]"
+            >
+                <div className="max-w-[1380px] mx-auto">
+                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-[var(--rule-strong)] mb-4">
+                        <div className="max-w-3xl" data-reveal>
+                            <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-4">
+                                02 / Active Monthly Partnerships
+                            </p>
+                            <h2 className="display-section font-extrabold text-[var(--ink)]">
+                                Companies running on our{' '}
+                                <em className="font-editorial italic font-normal text-[var(--signal)]">
+                                    embedded
+                                </em>{' '}
+                                AI Wing right now.
+                            </h2>
                         </div>
                         <Link
                             to="/projects/"
-                            className="inline-flex items-center gap-2 text-sm font-bold text-orange-400 hover:text-orange-300 transition-colors shrink-0"
+                            className="editorial-link font-mono-label text-xs uppercase tracking-[0.12em] text-[var(--ink)] hover:text-[var(--signal)] shrink-0 pb-1"
                         >
-                            View all partners &amp; past builds
-                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                            Full Partner &amp; Systems Index
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </Link>
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
-                        {ACTIVE_PARTNERS.map((partner) => (
+                    {/* Full-Width Architectural Dossier Rows */}
+                    <div className="divide-y divide-[var(--rule)]">
+                        {ACTIVE_PARTNERS.map((partner, idx) => (
                             <article
                                 key={partner.id}
-                                className="flex flex-col rounded-3xl bg-white/[0.04] border border-white/15 hover:border-[#FF5C00]/70 p-6 sm:p-7 transition-all duration-300"
+                                data-reveal
+                                className="py-10 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start"
                             >
-                                <div className="flex items-start justify-between gap-3 mb-5">
-                                    <div className="flex items-center gap-3.5">
-                                        <div className="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0">
-                                            <img
-                                                src={partner.logo}
-                                                alt={`${partner.name} official logo`}
-                                                width={40}
-                                                height={40}
-                                                loading="lazy"
-                                                decoding="async"
-                                                className="w-full h-full object-contain"
-                                            />
-                                        </div>
-                                        <div>
-                                            <h3 className="text-lg font-black text-white leading-snug">
-                                                {partner.name}
-                                            </h3>
-                                            <p className="text-xs text-slate-400">{partner.industry}</p>
-                                        </div>
+                                {/* Col 1–2: Monumental Index + Logo */}
+                                <div className="lg:col-span-2 flex lg:flex-col items-center lg:items-start justify-between gap-4">
+                                    <span className="font-editorial text-4xl sm:text-5xl text-[var(--ink-muted)] leading-none">
+                                        0{idx + 1}
+                                    </span>
+                                    <div className="w-12 h-12 bg-white border border-[var(--rule)] p-1.5 flex items-center justify-center">
+                                        <img
+                                            src={partner.logo}
+                                            alt={`${partner.name} official logo`}
+                                            width={40}
+                                            height={40}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="w-full h-full object-contain"
+                                        />
                                     </div>
                                 </div>
 
-                                <div className="flex flex-wrap items-center gap-2 mb-4">
-                                    <span className="px-2.5 py-1 rounded-md bg-orange-500/15 border border-orange-500/30 text-orange-300 text-[11px] font-bold">
+                                {/* Col 3–6: Company Identity & Narrative */}
+                                <div className="lg:col-span-4">
+                                    <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--signal)] mb-2">
                                         {partner.tenure}
-                                    </span>
-                                    {partner.wingsUsed.map((w) => (
-                                        <span
-                                            key={w}
-                                            className="px-2 py-1 rounded-md bg-white/10 text-white/80 text-[11px] font-semibold"
-                                        >
-                                            {w} Wing
-                                        </span>
-                                    ))}
+                                    </p>
+                                    <h3 className="text-2xl sm:text-[26px] font-extrabold text-[var(--ink)] leading-tight mb-2">
+                                        {partner.name}
+                                    </h3>
+                                    <p className="font-mono-label text-[11px] text-[var(--ink-muted)] mb-4">
+                                        {partner.industry} · {partner.location}
+                                    </p>
+                                    <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                                        {partner.summary}
+                                    </p>
                                 </div>
 
-                                <p className="text-sm text-slate-300 leading-relaxed mb-5">
-                                    {partner.summary}
-                                </p>
+                                {/* Col 7–10: Monthly Scope Ledger */}
+                                <div className="lg:col-span-4 lg:border-l lg:border-[var(--rule)] lg:pl-7">
+                                    <p className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
+                                        Operated Every Month
+                                    </p>
+                                    <ul className="space-y-2.5 text-sm text-[var(--ink)]">
+                                        {partner.whatWeRun.map((item) => (
+                                            <li key={item} className="flex items-start gap-2.5 leading-snug">
+                                                <span aria-hidden="true" className="text-[var(--signal)] font-mono-label shrink-0">
+                                                    —
+                                                </span>
+                                                <span>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
 
-                                <ul className="space-y-2.5 text-sm text-slate-200 mb-6 flex-grow">
-                                    {partner.whatWeRun.map((item) => (
-                                        <li key={item} className="flex items-start gap-2.5">
-                                            <CheckCircle2 className="w-4 h-4 text-[#FF5C00] shrink-0 mt-0.5" aria-hidden="true" />
-                                            <span>{item}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-
-                                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                                    <span className="text-xs text-slate-400 truncate">{partner.location}</span>
+                                {/* Col 11–12: Active Wings & External Link */}
+                                <div className="lg:col-span-2 flex lg:flex-col items-center lg:items-end justify-between gap-4 pt-2 lg:pt-0">
+                                    <div className="lg:text-right">
+                                        <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)] block">
+                                            Active Wings
+                                        </span>
+                                        <span className="font-mono-label text-xs font-semibold text-[var(--ink)]">
+                                            {partner.wingsUsed.join(' · ')}
+                                        </span>
+                                    </div>
                                     <a
                                         href={partner.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1 text-xs font-bold text-orange-400 hover:text-orange-300 shrink-0"
+                                        className="editorial-link font-mono-label text-xs uppercase tracking-[0.1em] text-[var(--signal)]"
                                     >
-                                        Visit site
+                                        Visit Live
                                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                                     </a>
                                 </div>
@@ -240,44 +418,57 @@ export const AiWingShowcase = () => {
                         ))}
                     </div>
 
-                    {/* Compact Strip of Selected Past Standalone Builds */}
-                    <div className="rounded-2xl bg-white/[0.03] border border-white/10 p-6">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                            <h3 className="text-sm font-extrabold uppercase tracking-widest text-slate-300">
-                                Earlier Production Systems Delivered in Chennai
+                    {/* Earlier Production Index — Crisp Swiss Archive Table */}
+                    <div className="mt-14 pt-12 border-t border-[var(--rule-strong)]" data-reveal>
+                        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 mb-6">
+                            <h3 className="font-mono-label text-xs uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                                Earlier Standalone Systems Shipped in Chennai
                             </h3>
-                            <Link to="/insights/" className="text-xs font-bold text-orange-400 hover:underline">
-                                Read engineering case studies →
+                            <Link
+                                to="/insights/"
+                                className="editorial-link font-mono-label text-xs uppercase tracking-[0.1em] text-[var(--signal)]"
+                            >
+                                Engineering Case Studies
+                                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </Link>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+                        <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
                             {PAST_BUILDS.slice(0, 6).map((b) => (
                                 <div
                                     key={b.id}
-                                    className="rounded-xl bg-white/[0.03] border border-white/10 p-4 flex flex-col justify-between gap-2"
+                                    className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4 items-baseline hover:bg-[var(--paper)]/70 transition-colors px-2 -mx-2"
                                 >
-                                    <div>
-                                        <p className="text-sm font-bold text-white">{b.client}</p>
-                                        <p className="text-xs font-semibold text-orange-400 mb-1">{b.deliverable}</p>
-                                        <p className="text-xs text-slate-400 leading-relaxed">{b.summary}</p>
+                                    <div className="md:col-span-3 font-bold text-sm text-[var(--ink)]">
+                                        {b.client}
                                     </div>
-                                    {b.caseStudyPath ? (
-                                        <Link
-                                            to={b.caseStudyPath}
-                                            className="inline-flex items-center gap-1 text-xs font-bold text-white/80 hover:text-orange-400 mt-1"
-                                        >
-                                            Read case study <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                                        </Link>
-                                    ) : b.liveUrl ? (
-                                        <a
-                                            href={b.liveUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-1 text-xs font-bold text-white/80 hover:text-orange-400 mt-1"
-                                        >
-                                            View system <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
-                                        </a>
-                                    ) : null}
+                                    <div className="md:col-span-3 font-mono-label text-xs text-[var(--signal)]">
+                                        {b.deliverable}
+                                    </div>
+                                    <div className="md:col-span-4 text-xs sm:text-sm text-[var(--ink-secondary)]">
+                                        {b.summary}
+                                    </div>
+                                    <div className="md:col-span-2 md:text-right">
+                                        {b.caseStudyPath ? (
+                                            <Link
+                                                to={b.caseStudyPath}
+                                                className="editorial-link font-mono-label text-[11px] uppercase tracking-[0.1em] text-[var(--ink)] hover:text-[var(--signal)]"
+                                            >
+                                                Case Study
+                                                <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                                            </Link>
+                                        ) : b.liveUrl ? (
+                                            <a
+                                                href={b.liveUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="editorial-link font-mono-label text-[11px] uppercase tracking-[0.1em] text-[var(--ink-muted)] hover:text-[var(--signal)]"
+                                            >
+                                                View Live
+                                                <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                                            </a>
+                                        ) : null}
+                                    </div>
                                 </div>
                             ))}
                         </div>
@@ -285,37 +476,43 @@ export const AiWingShowcase = () => {
                 </div>
             </section>
 
-            {/* 3. How We Plug Into Your Company (Semantic <ol>) */}
-            <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#fafafa] dark:bg-[#0a0a0a]">
-                <div className="max-w-7xl mx-auto">
-                    <div className="max-w-3xl mb-14">
-                        <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 border-l-4 border-[#FF5C00] pl-3 mb-4">
-                            Simple 3-Step Onboarding
+            {/* BAND 4 — Simple 3-Step Onboarding (Architectural Ledger, NO Bubble Cards) */}
+            <section className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-[var(--paper)]">
+                <div className="max-w-[1380px] mx-auto">
+                    <div className="max-w-3xl mb-14" data-reveal>
+                        <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-4">
+                            03 / How We Plug In
                         </p>
-                        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0F172A] dark:text-white leading-tight mb-4">
-                            How we become your company’s AI Wing.
+                        <h2 className="display-section font-extrabold text-[var(--ink)] mb-4">
+                            From first conversation to your{' '}
+                            <em className="font-editorial italic font-normal text-[var(--signal)]">
+                                permanent
+                            </em>{' '}
+                            AI Wing.
                         </h2>
-                        <p className="text-base sm:text-lg text-slate-600 dark:text-white/70 leading-relaxed">
-                            No confusing technical jargon, no bloated contracts. We diagnose your highest-pain workflows first, prove value fast, and grow alongside your team.
+                        <p className="text-base text-[var(--ink-secondary)] leading-relaxed">
+                            No confusing jargon or bloated upfront contracts. We diagnose your highest-pain workflow first, prove real value in 30 days, and expand with your team.
                         </p>
                     </div>
 
-                    <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {PROCESS_STEPS.map((item) => (
+                    <ol className="grid grid-cols-1 md:grid-cols-3 border-t border-[var(--rule-strong)]">
+                        {PROCESS_STEPS.map((item, idx) => (
                             <li
                                 key={item.step}
-                                className="rounded-3xl bg-white dark:bg-[#131313] border-2 border-[#FF5C00]/20 p-7 shadow-sm flex flex-col"
+                                data-reveal
+                                data-reveal-delay={idx * 0.08}
+                                className="pt-8 pb-6 md:py-10 md:pr-8 md:pl-8 md:first:pl-0 md:last:pr-0 border-b md:border-b-0 md:border-l border-[var(--rule)] md:first:border-l-0 flex flex-col"
                             >
-                                <span className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#FF5C00] text-white font-black text-sm mb-5">
+                                <span className="font-editorial text-6xl text-[var(--signal)] leading-none mb-6">
                                     {item.step}
                                 </span>
-                                <h3 className="text-xl font-black text-[#0F172A] dark:text-white mb-1.5">
+                                <h3 className="text-xl sm:text-2xl font-extrabold text-[var(--ink)] mb-1.5">
                                     {item.title}
                                 </h3>
-                                <p className="text-xs font-bold uppercase tracking-wider text-[#EA580C] dark:text-orange-400 mb-3">
+                                <p className="font-mono-label text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)] mb-4">
                                     {item.subtitle}
                                 </p>
-                                <p className="text-sm text-slate-600 dark:text-white/70 leading-relaxed">
+                                <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
                                     {item.description}
                                 </p>
                             </li>
@@ -324,56 +521,72 @@ export const AiWingShowcase = () => {
                 </div>
             </section>
 
-            {/* 4. Semantic Comparison Table (High-Citability for Humans, Google & AI Search — ZERO Budgets) */}
-            <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0d0d0d] border-y border-slate-200/70 dark:border-white/10">
-                <div className="max-w-7xl mx-auto">
-                    <div className="max-w-3xl mb-12">
-                        <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 border-l-4 border-[#FF5C00] pl-3 mb-4">
-                            Clear Comparison
-                        </p>
-                        <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0F172A] dark:text-white leading-tight mb-4">
-                            Dedicated AI Wing vs. Hiring In-House vs. One-Off Agencies
-                        </h2>
-                        <p className="text-base text-slate-600 dark:text-white/70 leading-relaxed">
-                            Why growing Chennai and Indian businesses are plugging in a dedicated monthly AI Wing instead of managing scattered vendors or slow hiring cycles.
-                        </p>
+            {/* BAND 5 — Editorial Comparison Matrix (Semantic <table> for Humans, Google & AI Search — ZERO Prices) */}
+            <section className="py-24 sm:py-32 px-5 sm:px-8 lg:px-12 surface-elevated border-y border-[var(--rule)]">
+                <div className="max-w-[1380px] mx-auto">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
+                        <div className="lg:col-span-7" data-reveal>
+                            <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-4">
+                                04 / Honest Comparison
+                            </p>
+                            <h2 className="display-section font-extrabold text-[var(--ink)]">
+                                Dedicated AI Wing vs. Hiring In-House vs. One-Off Agencies
+                            </h2>
+                        </div>
+                        <div className="lg:col-span-5" data-reveal>
+                            <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+                                Why growing Chennai and Indian businesses plug in one accountable technical wing instead of managing scattered vendors or slow hiring cycles.
+                            </p>
+                        </div>
                     </div>
 
-                    <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-white/15 shadow-sm">
-                        <table className="w-full text-left border-collapse min-w-[680px]">
+                    <div className="overflow-x-auto border-t-2 border-[var(--ink)]" data-reveal>
+                        <table className="w-full text-left border-collapse min-w-[700px]">
                             <thead>
-                                <tr className="bg-slate-50 dark:bg-[#161616] border-b border-slate-200 dark:border-white/15">
-                                    <th scope="col" className="py-4 px-5 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-white/60 w-44">
-                                        What Matters
+                                <tr className="border-b border-[var(--rule-strong)]">
+                                    <th
+                                        scope="col"
+                                        className="py-5 pr-5 font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] w-44"
+                                    >
+                                        Dimension
                                     </th>
-                                    <th scope="col" className="py-4 px-5 text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/70">
-                                        Hiring In-House Staff
+                                    <th
+                                        scope="col"
+                                        className="py-5 px-5 font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                                    >
+                                        Hiring In-House
                                     </th>
-                                    <th scope="col" className="py-4 px-5 text-xs font-extrabold uppercase tracking-wider text-slate-600 dark:text-white/70">
-                                        One-Off Freelancer / Agency
+                                    <th
+                                        scope="col"
+                                        className="py-5 px-5 font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                                    >
+                                        One-Off Agency
                                     </th>
-                                    <th scope="col" className="py-4 px-5 text-xs font-extrabold uppercase tracking-wider text-white bg-[#0F172A] dark:bg-[#EA580C]">
+                                    <th
+                                        scope="col"
+                                        className="py-5 px-6 font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--signal)] bg-[var(--paper-tint)]/75 border-t-2 border-[var(--signal)]"
+                                    >
                                         A Generative Slice (AI Wing)
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-200/80 dark:divide-white/10 text-sm">
+                            <tbody className="divide-y divide-[var(--rule)] text-sm">
                                 {COMPARISON_ROWS.map((row) => (
-                                    <tr key={row.dimension} className="bg-white dark:bg-[#111111]">
-                                        <th scope="row" className="py-4 px-5 font-bold text-[#0F172A] dark:text-white align-top">
+                                    <tr key={row.dimension}>
+                                        <th
+                                            scope="row"
+                                            className="py-5 pr-5 font-bold text-[var(--ink)] align-top"
+                                        >
                                             {row.dimension}
                                         </th>
-                                        <td className="py-4 px-5 text-slate-600 dark:text-white/65 align-top">
+                                        <td className="py-5 px-5 text-[var(--ink-muted)] align-top">
                                             {row.inHouse}
                                         </td>
-                                        <td className="py-4 px-5 text-slate-600 dark:text-white/65 align-top">
+                                        <td className="py-5 px-5 text-[var(--ink-muted)] align-top">
                                             {row.oneOffAgency}
                                         </td>
-                                        <td className="py-4 px-5 font-semibold text-[#0F172A] dark:text-white bg-orange-50/70 dark:bg-orange-500/10 align-top">
-                                            <span className="inline-flex items-start gap-2">
-                                                <CheckCircle2 className="w-4 h-4 text-[#EA580C] dark:text-orange-400 shrink-0 mt-0.5" aria-hidden="true" />
-                                                <span>{row.aiWing}</span>
-                                            </span>
+                                        <td className="py-5 px-6 font-semibold text-[var(--ink)] bg-[var(--paper-tint)]/75 align-top">
+                                            {row.aiWing}
                                         </td>
                                     </tr>
                                 ))}
@@ -381,142 +594,144 @@ export const AiWingShowcase = () => {
                         </table>
                     </div>
 
-                    {/* Subtle link to tucked in-house Slice Suite engines */}
-                    <div className="mt-8 rounded-2xl bg-[#F8FAFC] dark:bg-[#141414] border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div className="flex items-start gap-3.5">
-                            <div className="w-10 h-10 rounded-xl bg-orange-500/10 text-[#EA580C] flex items-center justify-center shrink-0">
-                                <Layers className="w-5 h-5" aria-hidden="true" />
-                            </div>
-                            <div>
-                                <h3 className="text-sm font-black text-[#0F172A] dark:text-white">
-                                    Powered by our in-house Slice Suite engines
-                                </h3>
-                                <p className="text-xs sm:text-sm text-slate-600 dark:text-white/65 mt-0.5">
-                                    We move fast because we already built proprietary tools for outreach, inbox triage, deck generation, 3D web, and document vaults.
-                                </p>
-                            </div>
-                        </div>
+                    {/* Subtle Strip to Tucked Slice Suite In-House Engines */}
+                    <div className="mt-10 pt-6 border-t border-[var(--rule)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p className="text-sm text-[var(--ink-secondary)]">
+                            <strong className="text-[var(--ink)]">Why we ship in weeks instead of quarters:</strong>{' '}
+                            every client wing is powered by our seven proprietary in-house Slice Suite engines.
+                        </p>
                         <Link
                             to="/products/"
-                            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#EA580C] dark:text-orange-400 hover:underline shrink-0"
+                            className="editorial-link font-mono-label text-xs uppercase tracking-[0.12em] text-[var(--signal)] shrink-0"
                         >
-                            Explore Slice Engines <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                            Inspect Slice Engines
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </Link>
                     </div>
                 </div>
             </section>
 
-            {/* 5. Founder Trust + Homepage 3-Field Free Business AI Audit Form */}
-            <section id="free-audit" className="scroll-mt-24 py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#fafafa] dark:bg-[#0a0a0a]">
-                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-                    {/* Left: Real Human Founder & Studio Trust Block */}
-                    <div className="lg:col-span-5 rounded-3xl bg-[#0F172A] text-white p-7 sm:p-9 shadow-xl">
-                        <p className="text-xs font-extrabold uppercase tracking-widest text-orange-400 mb-3">
-                            Real Studio · Real Accountability
+            {/* BAND 6 — Studio Colophon + 3-Field Free Business Audit Form */}
+            <section
+                id="free-audit"
+                className="scroll-mt-20 py-24 sm:py-32 px-5 sm:px-8 lg:px-12 surface-obsidian"
+            >
+                <div className="max-w-[1380px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                    {/* Left: Real Human Founder Colophon */}
+                    <div className="lg:col-span-5" data-reveal>
+                        <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#FF5C00] mb-4">
+                            05 / Direct Accountability
                         </p>
-                        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-4">
-                            Led directly by {companyContacts.founder} in Chennai.
+                        <h2 className="display-section font-extrabold text-[var(--obsidian-ink)] mb-5">
+                            Led directly by{' '}
+                            <em className="font-editorial italic font-normal text-[#FF5C00]">
+                                {companyContacts.founder}
+                            </em>{' '}
+                            in Chennai.
                         </h2>
-                        <p className="text-sm text-slate-300 leading-relaxed mb-6">
-                            You never get handed off to junior account managers. Every audit, automation roadmap, and monthly AI Wing partnership is led directly from our Nungambakkam studio — in person across Chennai or remotely anywhere.
+                        <p className="text-sm sm:text-base text-[var(--obsidian-muted)] leading-relaxed mb-10 max-w-[46ch]">
+                            No junior account-manager handoffs. Every audit, automation roadmap, and monthly AI Wing runs directly out of our Nungambakkam studio — in person across Chennai or remotely anywhere.
                         </p>
 
-                        <div className="space-y-3.5 text-sm mb-7">
-                            <div className="flex items-start gap-3">
-                                <Building2 className="w-4 h-4 text-orange-400 shrink-0 mt-1" aria-hidden="true" />
-                                <div>
-                                    <span className="block text-[11px] uppercase tracking-wider text-slate-400 font-bold">Govt. of India MSME Registered</span>
-                                    <span className="font-mono font-semibold text-white">{companyContacts.msmeUdyam}</span>
-                                </div>
+                        <dl className="divide-y divide-[var(--obsidian-rule)] border-y border-[var(--obsidian-rule)] text-sm">
+                            <div className="py-3.5 flex items-baseline justify-between gap-4">
+                                <dt className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--obsidian-muted)]">
+                                    MSME Udyam
+                                </dt>
+                                <dd className="font-mono-label text-xs text-[var(--obsidian-ink)]">
+                                    {companyContacts.msmeUdyam}
+                                </dd>
                             </div>
-                            <div className="flex items-start gap-3">
-                                <MapPin className="w-4 h-4 text-orange-400 shrink-0 mt-1" aria-hidden="true" />
-                                <div>
-                                    <span className="block text-[11px] uppercase tracking-wider text-slate-400 font-bold">Chennai Studio</span>
+                            <div className="py-3.5 flex items-baseline justify-between gap-4">
+                                <dt className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--obsidian-muted)] shrink-0">
+                                    Studio
+                                </dt>
+                                <dd className="text-right text-xs sm:text-sm text-[var(--obsidian-ink)]">
                                     <a
                                         href={companyContacts.mapsUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-slate-200 hover:text-orange-400 transition-colors"
+                                        className="hover:text-[#FF5C00] transition-colors"
                                     >
-                                        {companyContacts.address.line1}, {companyContacts.address.area}, {companyContacts.address.stateZip}
+                                        {companyContacts.address.line1}, {companyContacts.address.area}
                                     </a>
-                                </div>
+                                </dd>
                             </div>
-                            <div className="flex items-start gap-3">
-                                <Phone className="w-4 h-4 text-orange-400 shrink-0 mt-1" aria-hidden="true" />
-                                <div>
-                                    <span className="block text-[11px] uppercase tracking-wider text-slate-400 font-bold">Direct Phone &amp; WhatsApp</span>
-                                    <a href={companyContacts.phones.telHref} className="font-bold text-white hover:text-orange-400 transition-colors">
+                            <div className="py-3.5 flex items-baseline justify-between gap-4">
+                                <dt className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--obsidian-muted)]">
+                                    Phone / WhatsApp
+                                </dt>
+                                <dd>
+                                    <a
+                                        href={companyContacts.phones.telHref}
+                                        className="font-bold text-[var(--obsidian-ink)] hover:text-[#FF5C00] transition-colors"
+                                    >
                                         {companyContacts.phones.primary}
                                     </a>
-                                </div>
+                                </dd>
                             </div>
-                            <div className="flex items-start gap-3">
-                                <Mail className="w-4 h-4 text-orange-400 shrink-0 mt-1" aria-hidden="true" />
-                                <div>
-                                    <span className="block text-[11px] uppercase tracking-wider text-slate-400 font-bold">Official Email</span>
-                                    <a href={`mailto:${companyContacts.emails.primary}`} className="font-semibold text-orange-300 hover:text-orange-200 break-all">
+                            <div className="py-3.5 flex items-baseline justify-between gap-4">
+                                <dt className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--obsidian-muted)]">
+                                    Email
+                                </dt>
+                                <dd className="text-right">
+                                    <a
+                                        href={`mailto:${companyContacts.emails.primary}`}
+                                        className="font-mono-label text-xs text-[#FF5C00] hover:underline break-all"
+                                    >
                                         {companyContacts.emails.primary}
                                     </a>
-                                </div>
+                                </dd>
                             </div>
-                        </div>
-
-                        <div className="pt-5 border-t border-white/10 flex flex-wrap gap-2">
-                            {['Free Initial Business Audit', 'NDA Protected', 'Tailored Monthly Scope', 'Zero Lock-In'].map((badge) => (
-                                <span
-                                    key={badge}
-                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 text-xs font-semibold text-white/90"
-                                >
-                                    <ShieldCheck className="w-3.5 h-3.5 text-orange-400" aria-hidden="true" />
-                                    {badge}
-                                </span>
-                            ))}
-                        </div>
+                        </dl>
                     </div>
 
-                    {/* Right: Dead-Simple 3-Field Free Business Audit Form + Instant WhatsApp */}
-                    <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#131313] border-2 border-[#FF5C00]/30 p-7 sm:p-10 shadow-xl">
-                        <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 mb-2">
-                            Zero Obligation · Response Within 24 Hours
-                        </p>
-                        <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-[#0F172A] dark:text-white mb-2">
-                            Request Your Free Business AI Audit
-                        </h2>
-                        <p className="text-sm text-slate-600 dark:text-white/70 mb-7 leading-relaxed">
-                            Tell us what slows your team down — content, lead follow-ups, client pitching, BOQ/invoicing, or internal workflows. We’ll review it and tell you honestly how an embedded AI Wing would solve it.
-                        </p>
+                    {/* Right: Tactile Warm-Paper 3-Field Free Business Audit Sheet */}
+                    <div
+                        data-reveal
+                        className="lg:col-span-7 bg-[#FBF9F5] dark:bg-[#19191C] text-[#111111] dark:text-[#F4F1EA] p-7 sm:p-11 border border-[var(--obsidian-rule)]"
+                    >
+                        <div className="flex items-center justify-between gap-4 pb-5 mb-7 border-b border-[var(--rule)]">
+                            <div>
+                                <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--signal)] mb-1">
+                                    Zero Obligation · 24-Hour Personal Reply
+                                </p>
+                                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+                                    Request Your Free Business AI Audit
+                                </h3>
+                            </div>
+                            <span className="hidden sm:block font-editorial italic text-2xl text-[var(--ink-muted)]">
+                                Step 01
+                            </span>
+                        </div>
 
                         {status === 'sent' ? (
                             <div
                                 role="status"
-                                className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-500/40 p-6 text-center"
+                                className="py-10 px-6 border border-emerald-600/40 bg-emerald-500/5 text-center"
                             >
-                                <CheckCircle2 className="w-10 h-10 text-emerald-600 dark:text-emerald-400 mx-auto mb-3" aria-hidden="true" />
-                                <h3 className="text-lg font-black text-slate-900 dark:text-white mb-1">
-                                    Audit Request Received
-                                </h3>
-                                <p className="text-sm text-slate-600 dark:text-white/70 mb-4">
-                                    Thank you. {companyContacts.founder} will review your note and get back to you within 24 hours.
+                                <CheckCircle2 className="w-9 h-9 text-emerald-600 dark:text-emerald-400 mx-auto mb-3" aria-hidden="true" />
+                                <h4 className="text-xl font-extrabold mb-2">Audit Request Logged</h4>
+                                <p className="text-sm text-[var(--ink-secondary)] mb-6 max-w-md mx-auto">
+                                    Thank you. {companyContacts.founder} will review your bottlenecks personally and reach out within 24 hours.
                                 </p>
                                 <button
                                     type="button"
                                     onClick={() => setStatus('idle')}
-                                    className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                                    className="studio-btn-outline text-xs uppercase font-mono-label tracking-[0.12em]"
                                 >
                                     Send Another Inquiry
                                 </button>
                             </div>
                         ) : (
-                            <form onSubmit={handleAuditSubmit} className="space-y-4">
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <form onSubmit={handleAuditSubmit} className="space-y-7">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
                                     <div>
                                         <label
                                             htmlFor="audit-name"
-                                            className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5"
+                                            className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1"
                                         >
-                                            Your Name *
+                                            01 / Your Name *
                                         </label>
                                         <input
                                             id="audit-name"
@@ -526,16 +741,16 @@ export const AiWingShowcase = () => {
                                             autoComplete="name"
                                             value={auditForm.name}
                                             onChange={(e) => setAuditForm({ ...auditForm, name: e.target.value })}
-                                            placeholder="e.g. Karthik Sundaram"
-                                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#FF5C00] focus:ring-2 focus:ring-[#FF5C00]/20"
+                                            placeholder="Karthik Sundaram"
+                                            className="studio-input"
                                         />
                                     </div>
                                     <div>
                                         <label
                                             htmlFor="audit-company-phone"
-                                            className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5"
+                                            className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1"
                                         >
-                                            Company &amp; Phone / WhatsApp *
+                                            02 / Company &amp; Phone / WhatsApp *
                                         </label>
                                         <input
                                             id="audit-company-phone"
@@ -544,9 +759,11 @@ export const AiWingShowcase = () => {
                                             required
                                             autoComplete="tel"
                                             value={auditForm.companyAndPhone}
-                                            onChange={(e) => setAuditForm({ ...auditForm, companyAndPhone: e.target.value })}
-                                            placeholder="e.g. Apex Builders · +91 98..."
-                                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#FF5C00] focus:ring-2 focus:ring-[#FF5C00]/20"
+                                            onChange={(e) =>
+                                                setAuditForm({ ...auditForm, companyAndPhone: e.target.value })
+                                            }
+                                            placeholder="Apex Builders · +91 98..."
+                                            className="studio-input"
                                         />
                                     </div>
                                 </div>
@@ -554,9 +771,9 @@ export const AiWingShowcase = () => {
                                 <div>
                                     <label
                                         htmlFor="audit-bottleneck"
-                                        className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5"
+                                        className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1"
                                     >
-                                        What is your biggest daily operational or growth headache? *
+                                        03 / Biggest Daily Operational or Growth Headache *
                                     </label>
                                     <textarea
                                         id="audit-bottleneck"
@@ -565,17 +782,17 @@ export const AiWingShowcase = () => {
                                         rows={3}
                                         value={auditForm.bottleneck}
                                         onChange={(e) => setAuditForm({ ...auditForm, bottleneck: e.target.value })}
-                                        placeholder="e.g. Manual BOQ & spreadsheets, inconsistent daily videos, slow WhatsApp lead follow-ups..."
-                                        className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#FF5C00] focus:ring-2 focus:ring-[#FF5C00]/20 resize-none"
+                                        placeholder="Manual BOQ & spreadsheets, inconsistent daily videos, slow WhatsApp lead follow-ups..."
+                                        className="studio-input resize-none"
                                     />
                                 </div>
 
                                 {status === 'error' && (
                                     <div
                                         role="alert"
-                                        className="rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-400/50 p-4 text-sm text-red-800 dark:text-red-300"
+                                        className="border border-red-500/40 bg-red-500/5 p-4 text-sm text-red-700 dark:text-red-300"
                                     >
-                                        <p className="font-bold flex items-center gap-2 mb-2">
+                                        <p className="font-bold flex items-center gap-2 mb-3">
                                             <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                                             {errorText}
                                         </p>
@@ -583,7 +800,7 @@ export const AiWingShowcase = () => {
                                             href={whatsappFallbackLink}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                                            className="studio-btn-primary text-xs"
                                         >
                                             <MessageCircle className="w-4 h-4" aria-hidden="true" />
                                             Send Directly via WhatsApp Instead
@@ -591,14 +808,14 @@ export const AiWingShowcase = () => {
                                     </div>
                                 )}
 
-                                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                                <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
                                     <button
                                         type="submit"
                                         disabled={status === 'sending'}
-                                        className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold shadow-lg shadow-orange-500/20 transition-all cursor-pointer disabled:opacity-60"
+                                        className="studio-btn-signal flex-1 disabled:opacity-60"
                                     >
                                         {status === 'sending' ? (
-                                            'Sending Request...'
+                                            'Sending Request…'
                                         ) : (
                                             <>
                                                 Request Free AI Audit
@@ -610,7 +827,7 @@ export const AiWingShowcase = () => {
                                         href={companyContacts.whatsappAuditUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border-2 border-emerald-600/30 bg-emerald-50 dark:bg-emerald-950/20 hover:bg-emerald-600 hover:text-white text-emerald-800 dark:text-emerald-300 text-sm font-bold transition-all"
+                                        className="studio-btn-outline"
                                     >
                                         <MessageCircle className="w-4 h-4" aria-hidden="true" />
                                         Chat on WhatsApp
@@ -622,16 +839,16 @@ export const AiWingShowcase = () => {
                 </div>
             </section>
 
-            {/* 6. Plain-English FAQ Section (Native <details>, Zero Duplicate DOM) */}
-            <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0d0d0d] border-t border-slate-200/70 dark:border-white/10">
-                <div className="max-w-4xl mx-auto">
+            {/* BAND 7 — Editorial Hairline FAQ */}
+            <section className="py-24 sm:py-28 px-5 sm:px-8 lg:px-12 bg-[var(--paper)]">
+                <div className="max-w-[1040px] mx-auto">
                     <FaqAccordion
                         faqs={HOME_FAQS}
-                        kicker="Common Questions"
-                        title="Frequently asked questions about our AI Wing"
+                        kicker="06 / Common Questions"
+                        title="Straight answers about plugging in our AI Wing"
                     />
                 </div>
             </section>
-        </>
+        </div>
     );
 };

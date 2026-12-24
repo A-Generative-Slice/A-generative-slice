@@ -176,33 +176,34 @@ export const ProductsSection = () => {
     );
 
     return (
-        <section id="products" className="pt-28 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-[#fafafa] dark:bg-[#0a0a0a]">
-            <div className="max-w-7xl mx-auto">
+        <section id="products" className="pt-28 pb-24 sm:pt-32 sm:pb-28 px-5 sm:px-8 lg:px-12 bg-[var(--paper)]">
+            <div className="max-w-[1380px] mx-auto">
                 {/* Header */}
-                <div className="max-w-3xl mb-14">
-                    <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 border-l-4 border-[#FF5C00] pl-3 mb-4">
+                <div className="pb-12 mb-14 border-b border-[var(--rule-strong)] max-w-4xl">
+                    <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-4">
                         In-House Technology Stack
                     </p>
-                    <h1 className="text-4xl sm:text-5xl font-black text-[#0F172A] dark:text-white tracking-tight leading-tight mb-5">
+                    <h1 className="display-hero font-extrabold text-[var(--ink)] mb-5">
                         The Slice Suite —{' '}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5C00] to-[#EA580C]">
-                            Internal Engines Powering Every AI Wing
-                        </span>
+                        <em className="font-editorial italic font-normal text-[var(--signal)]">
+                            internal engines
+                        </em>{' '}
+                        powering every AI Wing.
                     </h1>
-                    <p className="text-base sm:text-lg text-slate-600 dark:text-white/70 leading-relaxed">
+                    <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
                         Why does our Dedicated AI Wing move faster than traditional agencies? Because we already built and battle-tested seven proprietary automation engines that we deploy directly inside our partner companies.
                     </p>
                 </div>
 
                 {/* 7 Flagship Engines */}
-                <h2 className="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight mb-8">
+                <h2 className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)] mb-6">
                     Seven Proprietary Automation &amp; Product Engines
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
+                <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[var(--rule)] mb-20">
                     {sliceProducts.map((product, idx) => (
                         <article
                             key={product.id}
-                            className={`rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#131313] p-7 flex flex-col justify-between shadow-sm hover:border-[#FF5C00]/50 transition-all ${
+                            className={`border-r border-b border-[var(--rule)] bg-[var(--paper-elevated)] p-7 sm:p-8 flex flex-col justify-between hover:border-[var(--signal)] transition-colors ${
                                 idx === 0 ? 'md:col-span-2' : ''
                             }`}
                         >

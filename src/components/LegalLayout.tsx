@@ -23,7 +23,7 @@ export const LegalLayout = ({ icon, eyebrow, title, intro, updated = 'December 2
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35 }}
         >
-            <section className="py-32 px-6 relative z-10 bg-[#fafafa] dark:bg-[#0a0a0a]">
+            <section className="py-32 px-6 relative z-10 bg-[var(--paper)]">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-black/10 dark:via-white/10 to-transparent" />
 
                 <div className="max-w-4xl mx-auto">

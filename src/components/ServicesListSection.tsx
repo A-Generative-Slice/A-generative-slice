@@ -1,61 +1,53 @@
-import { useState } from 'react';
-import {
-    Check,
-    CheckCircle2,
-    Send,
-    MessageCircle,
-    AlertTriangle,
-    Video,
-    Target,
-    Workflow,
-    Globe,
-    Search,
-    Megaphone
-} from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Send, MessageCircle, AlertTriangle, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { AI_WING_DIVISIONS } from '../data/aiWingData';
 import { companyContacts, buildWhatsAppFallbackUrl } from '../data/config';
 import { submitForm } from '../utils/formSubmit';
+import { useEditorialMotion } from '../hooks/useEditorialMotion';
 
 const CORE_CAPABILITIES = [
     {
+        code: '01',
         title: 'Daily AI Video & Social Content',
         description:
-            'Automated AI-assisted video and social content pipelines built around your brand so you stay visible every single day without an in-house media crew.',
-        icon: Video
+            'Automated AI-assisted video and social content pipelines built around your brand so you stay visible every single day without an in-house media crew.'
     },
     {
+        code: '02',
         title: 'Automated Client Pitching & Outreach',
         description:
-            'Targeted lead discovery, personalized outreach, and consistent follow-up sequences that keep fresh client conversations landing in your inbox.',
-        icon: Target
+            'Targeted lead discovery, personalized outreach, and consistent follow-up sequences that keep fresh client conversations landing in your inbox.'
     },
     {
+        code: '03',
         title: 'Multi-Team Process Automation',
         description:
-            'We audit Planning, Design, BOQ, Accounts, HR, and Operations to eliminate manual copy-pasting, spreadsheet chaos, and repetitive reporting.',
-        icon: Workflow
+            'We audit Planning, Design, BOQ, Accounts, HR, and Operations to eliminate manual copy-pasting, spreadsheet chaos, and repetitive reporting.'
     },
     {
+        code: '04',
         title: 'Conversion Websites & Portals',
         description:
-            'Fast, modern websites, customer ordering hubs, and internal dashboards engineered around how your real buyers and staff actually work.',
-        icon: Globe
+            'Fast, modern websites, customer ordering hubs, and internal dashboards engineered around how your real buyers and staff actually work.'
     },
     {
+        code: '05',
         title: 'Search Visibility (SEO & AI Search)',
         description:
-            'Clean technical structure, local Chennai visibility, and answer-ready content so both Google and AI search tools can discover and recommend you.',
-        icon: Search
+            'Clean technical structure, local Chennai visibility, and answer-ready content so both Google and AI search tools can discover and recommend you.'
     },
     {
+        code: '06',
         title: 'Meta Ads & Conversion Funnels',
         description:
-            'Paid social acquisition paired with fast landing pages and WhatsApp Business API follow-ups so ad clicks turn into real booked inquiries.',
-        icon: Megaphone
+            'Paid social acquisition paired with fast landing pages and WhatsApp Business API follow-ups so ad clicks turn into real booked inquiries.'
     }
 ];
 
 export const ServicesListSection = () => {
+    const sectionRef = useRef<HTMLElement | null>(null);
+    useEditorialMotion(sectionRef);
+
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -78,13 +70,7 @@ export const ServicesListSection = () => {
 
         if (result.success) {
             setStatus('sent');
-            setFormData({
-                name: '',
-                email: '',
-                contact: '',
-                projectIdea: '',
-                contactPref: 'whatsapp'
-            });
+            setFormData({ name: '', email: '', contact: '', projectIdea: '', contactPref: 'whatsapp' });
         } else {
             setStatus('error');
             setErrorText(result.error || 'Could not reach our form server right now.');
@@ -96,147 +82,171 @@ export const ServicesListSection = () => {
     );
 
     return (
-        <section className="pt-28 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-[#fafafa] dark:bg-[#0a0a0a]">
-            <div className="max-w-7xl mx-auto">
-                {/* Page Header */}
-                <div className="max-w-3xl mb-16">
-                    <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 border-l-4 border-[#FF5C00] pl-3 mb-4">
-                        Dedicated Monthly AI &amp; Tech Wing
-                    </p>
-                    <h1 className="text-4xl sm:text-5xl font-black text-[#0F172A] dark:text-white tracking-tight leading-tight mb-5">
-                        One Dedicated AI Wing Covering Your{' '}
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5C00] to-[#EA580C]">
-                            Entire Technical Side
-                        </span>
-                    </h1>
-                    <p className="text-base sm:text-lg text-slate-600 dark:text-white/70 leading-relaxed">
-                        We don’t just build one isolated project and walk away. We audit your entire company, plug in as your outsourced AI &amp; Tech Wing on a stable monthly engagement, and continuously run everything from content creation and client pitching to multi-department automation.
-                    </p>
+        <section
+            ref={sectionRef}
+            className="pt-28 pb-24 sm:pt-32 sm:pb-28 px-5 sm:px-8 lg:px-12 bg-[var(--paper)]"
+        >
+            <div className="max-w-[1380px] mx-auto">
+                {/* Editorial Page Header */}
+                <div className="pb-12 mb-16 border-b border-[var(--rule-strong)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+                    <div className="lg:col-span-8">
+                        <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-4">
+                            Dedicated Monthly AI &amp; Tech Wing
+                        </p>
+                        <h1 className="display-hero font-extrabold text-[var(--ink)]">
+                            One AI Wing covering your{' '}
+                            <em className="font-editorial italic font-normal text-[var(--signal)]">
+                                entire
+                            </em>{' '}
+                            technical side.
+                        </h1>
+                    </div>
+                    <div className="lg:col-span-4">
+                        <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
+                            We don’t build one isolated project and walk away. We audit your company, embed on a stable monthly partnership, and run everything from daily content and pitching to multi-department automation.
+                        </p>
+                    </div>
                 </div>
 
-                {/* 3 Specialist Wings */}
-                <div className="mb-20">
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight mb-8">
-                        Three Coordinated Divisions Under One Roof
-                    </h2>
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        {AI_WING_DIVISIONS.map((wing) => (
+                {/* 3 Coordinated Divisions — Full-Width Editorial Rows */}
+                <div className="mb-24">
+                    <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)] mb-6">
+                        01 / Three Specialist Divisions
+                    </p>
+                    <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
+                        {AI_WING_DIVISIONS.map((wing, idx) => (
                             <article
                                 key={wing.id}
-                                className="rounded-3xl bg-white dark:bg-[#131313] border-2 border-[#FF5C00]/20 hover:border-[#FF5C00] p-6 flex flex-col transition-all shadow-sm"
+                                data-reveal
+                                className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
                             >
-                                <div className="flex items-center gap-4 mb-5">
+                                <div className="lg:col-span-3 flex items-center gap-5">
+                                    <span className="font-editorial text-5xl text-[var(--signal)] leading-none">
+                                        0{idx + 1}
+                                    </span>
                                     <picture className="shrink-0">
                                         <source srcSet={wing.webp} type="image/webp" />
                                         <img
                                             src={wing.png}
                                             alt={wing.alt}
-                                            width={96}
-                                            height={120}
+                                            width={110}
+                                            height={138}
                                             loading="lazy"
-                                            className="w-20 h-24 object-contain"
+                                            className="h-32 w-auto object-contain"
                                         />
                                     </picture>
-                                    <div>
-                                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#EA580C] dark:text-orange-400 block mb-1">
-                                            {wing.name} · {wing.role}
-                                        </span>
-                                        <h3 className="text-lg font-black text-[#0F172A] dark:text-white leading-snug">
-                                            {wing.wingTitle}
-                                        </h3>
-                                    </div>
                                 </div>
-                                <p className="text-sm text-slate-600 dark:text-white/70 leading-relaxed mb-5">
-                                    {wing.description}
-                                </p>
-                                <ul className="space-y-2 text-sm text-slate-700 dark:text-white/80 flex-grow">
-                                    {wing.capabilities.map((cap) => (
-                                        <li key={cap} className="flex items-start gap-2">
-                                            <Check className="w-4 h-4 text-[#FF5C00] shrink-0 mt-0.5" aria-hidden="true" />
-                                            <span>{cap}</span>
-                                        </li>
-                                    ))}
-                                </ul>
+                                <div className="lg:col-span-4">
+                                    <span className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--signal)] block mb-1.5">
+                                        {wing.name} Wing · {wing.role}
+                                    </span>
+                                    <h2 className="text-2xl font-extrabold text-[var(--ink)] mb-2">
+                                        {wing.wingTitle}
+                                    </h2>
+                                    <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                                        {wing.description}
+                                    </p>
+                                </div>
+                                <div className="lg:col-span-5 lg:border-l lg:border-[var(--rule)] lg:pl-8">
+                                    <ul className="space-y-2.5 text-sm text-[var(--ink)]">
+                                        {wing.capabilities.map((cap) => (
+                                            <li key={cap} className="flex items-start gap-2.5">
+                                                <span aria-hidden="true" className="font-mono-label text-[var(--signal)] shrink-0">
+                                                    —
+                                                </span>
+                                                <span>{cap}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                    <p className="font-mono-label text-[11px] text-[var(--ink-muted)] mt-4 pt-3 border-t border-[var(--rule)]">
+                                        {wing.provenWith}
+                                    </p>
+                                </div>
                             </article>
                         ))}
                     </div>
                 </div>
 
-                {/* 6 Everyday Capabilities */}
-                <div className="mb-20">
-                    <h2 className="text-2xl sm:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight mb-3">
-                        Everything Your Monthly Wing Can Run
-                    </h2>
-                    <p className="text-sm sm:text-base text-slate-600 dark:text-white/70 mb-8 max-w-2xl">
-                        Start with your single highest-pain bottleneck and expand into additional capabilities as your business grows.
-                    </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {CORE_CAPABILITIES.map((service) => {
-                            const Icon = service.icon;
-                            return (
-                                <div
-                                    key={service.title}
-                                    className="rounded-2xl bg-white dark:bg-[#131313] border border-slate-200 dark:border-white/10 p-6 shadow-sm"
-                                >
-                                    <div className="w-11 h-11 rounded-xl bg-orange-500/10 text-[#EA580C] flex items-center justify-center mb-4">
-                                        <Icon className="w-5 h-5" aria-hidden="true" />
-                                    </div>
-                                    <h3 className="text-lg font-black text-[#0F172A] dark:text-white mb-2">
-                                        {service.title}
-                                    </h3>
-                                    <p className="text-sm text-slate-600 dark:text-white/70 leading-relaxed">
-                                        {service.description}
-                                    </p>
-                                </div>
-                            );
-                        })}
+                {/* 6 Everyday Capabilities — Architectural Hairline Grid */}
+                <div className="mb-24" data-reveal>
+                    <div className="max-w-2xl mb-10">
+                        <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-3">
+                            02 / Monthly Capabilities
+                        </p>
+                        <h2 className="display-section font-extrabold text-[var(--ink)] mb-3">
+                            Everything your monthly wing can operate.
+                        </h2>
+                        <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
+                            Start with your single highest-pain bottleneck and layer in additional capabilities as your business grows.
+                        </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--rule)]">
+                        {CORE_CAPABILITIES.map((service) => (
+                            <div
+                                key={service.title}
+                                className="p-7 sm:p-8 border-r border-b border-[var(--rule)] bg-[var(--paper-elevated)]"
+                            >
+                                <span className="font-mono-label text-xs text-[var(--signal)] block mb-4">
+                                    {service.code}
+                                </span>
+                                <h3 className="text-lg font-extrabold text-[var(--ink)] mb-2.5">
+                                    {service.title}
+                                </h3>
+                                <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                                    {service.description}
+                                </p>
+                            </div>
+                        ))}
                     </div>
                 </div>
 
                 {/* Free Business AI Audit Intake */}
-                <div className="rounded-3xl bg-white dark:bg-[#131313] border-2 border-[#FF5C00]/25 p-7 sm:p-12 shadow-xl">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div className="surface-obsidian p-8 sm:p-12 lg:p-14 border border-[var(--obsidian-rule)]">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                         <div className="lg:col-span-5">
-                            <p className="text-xs font-extrabold uppercase tracking-widest text-[#EA580C] dark:text-orange-400 mb-3">
-                                Step 01 · Free Consultation
+                            <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#FF5C00] mb-3">
+                                03 / Free Consultation
                             </p>
-                            <h2 className="text-3xl font-black text-[#0F172A] dark:text-white tracking-tight mb-4">
-                                Book Your Free Business AI Audit
+                            <h2 className="display-section font-extrabold text-[var(--obsidian-ink)] mb-4">
+                                Book your free{' '}
+                                <em className="font-editorial italic font-normal text-[#FF5C00]">
+                                    Business AI Audit.
+                                </em>
                             </h2>
-                            <p className="text-sm sm:text-base text-slate-600 dark:text-white/70 leading-relaxed mb-6">
-                                Every company has different teams and pain points — so we never force you into cookie-cutter tiers. We sit down, map where time and leads are slipping, and craft a tailored monthly partnership plan privately.
+                            <p className="text-sm sm:text-base text-[var(--obsidian-muted)] leading-relaxed mb-7">
+                                Every company has different teams and pain points — so we never force cookie-cutter tiers. We sit down, map where hours and leads slip, and propose a tailored monthly plan privately.
                             </p>
                             <a
                                 href={companyContacts.whatsappAuditUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition-colors"
+                                className="inline-flex items-center gap-2 border border-[var(--obsidian-rule)] px-5 py-3 text-xs font-mono-label uppercase tracking-[0.12em] text-[var(--obsidian-ink)] hover:border-[#FF5C00] hover:text-[#FF5C00] transition-colors"
                             >
-                                <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                                Or Message Us on WhatsApp ({companyContacts.phones.primary})
+                                WhatsApp Us ({companyContacts.phones.primary})
+                                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                             </a>
                         </div>
 
-                        <div className="lg:col-span-7">
+                        <div className="lg:col-span-7 bg-[#FBF9F5] dark:bg-[#19191C] text-[#111111] dark:text-[#F4F1EA] p-7 sm:p-10">
                             {status === 'sent' ? (
-                                <div role="status" className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-500/40 p-6 text-center">
-                                    <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto mb-3" aria-hidden="true" />
-                                    <h3 className="text-lg font-black text-slate-900 dark:text-white mb-1">Audit Request Received</h3>
-                                    <p className="text-sm text-slate-600 dark:text-white/70 mb-4">
+                                <div role="status" className="py-8 px-4 border border-emerald-600/40 text-center">
+                                    <CheckCircle2 className="w-9 h-9 text-emerald-600 mx-auto mb-3" aria-hidden="true" />
+                                    <h3 className="text-lg font-extrabold mb-1">Audit Request Received</h3>
+                                    <p className="text-sm text-[var(--ink-secondary)] mb-5">
                                         We’ll reach out via your preferred channel within 24 hours.
                                     </p>
                                     <button
                                         type="button"
                                         onClick={() => setStatus('idle')}
-                                        className="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                                        className="studio-btn-outline text-xs font-mono-label uppercase"
                                     >
                                         Submit Another Request
                                     </button>
                                 </div>
                             ) : (
-                                <form onSubmit={handleConsultSubmit} className="space-y-4">
+                                <form onSubmit={handleConsultSubmit} className="space-y-6">
                                     <div>
-                                        <label htmlFor="svc-name" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                        <label htmlFor="svc-name" className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1">
                                             Your Name *
                                         </label>
                                         <input
@@ -248,13 +258,13 @@ export const ServicesListSection = () => {
                                             value={formData.name}
                                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                                             placeholder="Your full name"
-                                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00]"
+                                            className="studio-input"
                                         />
                                     </div>
 
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                         <div>
-                                            <label htmlFor="svc-email" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                            <label htmlFor="svc-email" className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1">
                                                 Work Email *
                                             </label>
                                             <input
@@ -266,11 +276,11 @@ export const ServicesListSection = () => {
                                                 value={formData.email}
                                                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                                                 placeholder="you@company.com"
-                                                className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00]"
+                                                className="studio-input"
                                             />
                                         </div>
                                         <div>
-                                            <label htmlFor="svc-phone" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
+                                            <label htmlFor="svc-phone" className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1">
                                                 Phone / WhatsApp *
                                             </label>
                                             <input
@@ -282,14 +292,14 @@ export const ServicesListSection = () => {
                                                 value={formData.contact}
                                                 onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
                                                 placeholder="+91 98..."
-                                                className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00]"
+                                                className="studio-input"
                                             />
                                         </div>
                                     </div>
 
                                     <div>
-                                        <label htmlFor="svc-idea" className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-1.5">
-                                            What Processes or Growth Areas Do You Want Us to Audit? *
+                                        <label htmlFor="svc-idea" className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1">
+                                            What Processes or Growth Areas Should We Audit? *
                                         </label>
                                         <textarea
                                             id="svc-idea"
@@ -298,14 +308,14 @@ export const ServicesListSection = () => {
                                             rows={3}
                                             value={formData.projectIdea}
                                             onChange={(e) => setFormData({ ...formData, projectIdea: e.target.value })}
-                                            placeholder="Tell us about your team size, daily manual work, content needs, or lead follow-up challenges..."
-                                            className="w-full rounded-xl bg-[#F8FAFC] dark:bg-[#0a0a0a] border border-slate-300 dark:border-white/15 px-4 py-3.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5C00] resize-none"
+                                            placeholder="Team size, manual work, content needs, or lead follow-up challenges..."
+                                            className="studio-input resize-none"
                                         />
                                     </div>
 
                                     <fieldset>
-                                        <legend className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/70 mb-2">
-                                            Preferred Contact Channel
+                                        <legend className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-2">
+                                            Preferred Channel
                                         </legend>
                                         <div className="grid grid-cols-3 gap-2">
                                             {['whatsapp', 'call', 'email'].map((channel) => (
@@ -314,10 +324,10 @@ export const ServicesListSection = () => {
                                                     type="button"
                                                     onClick={() => setFormData({ ...formData, contactPref: channel })}
                                                     aria-pressed={formData.contactPref === channel}
-                                                    className={`py-2.5 rounded-xl border text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                                                    className={`py-2.5 border font-mono-label text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer ${
                                                         formData.contactPref === channel
-                                                            ? 'bg-[#EA580C] text-white border-[#EA580C]'
-                                                            : 'bg-[#F8FAFC] dark:bg-[#0a0a0a] border-slate-300 dark:border-white/15 text-slate-700 dark:text-white/70'
+                                                            ? 'bg-[var(--ink)] text-[var(--paper-elevated)] border-[var(--ink)]'
+                                                            : 'bg-transparent border-[var(--rule-strong)] text-[var(--ink-secondary)] hover:border-[var(--ink)]'
                                                     }`}
                                                 >
                                                     {channel}
@@ -327,8 +337,8 @@ export const ServicesListSection = () => {
                                     </fieldset>
 
                                     {status === 'error' && (
-                                        <div role="alert" className="rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-400/50 p-4 text-sm text-red-800 dark:text-red-300">
-                                            <p className="font-bold flex items-center gap-2 mb-2">
+                                        <div role="alert" className="border border-red-500/40 bg-red-500/5 p-4 text-sm text-red-700 dark:text-red-300">
+                                            <p className="font-bold flex items-center gap-2 mb-3">
                                                 <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                                                 {errorText}
                                             </p>
@@ -336,7 +346,7 @@ export const ServicesListSection = () => {
                                                 href={whatsappFallback}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold"
+                                                className="studio-btn-primary text-xs"
                                             >
                                                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                                                 Send via WhatsApp Instead
@@ -347,9 +357,16 @@ export const ServicesListSection = () => {
                                     <button
                                         type="submit"
                                         disabled={status === 'sending'}
-                                        className="w-full py-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition-all cursor-pointer disabled:opacity-60"
+                                        className="studio-btn-signal w-full disabled:opacity-60"
                                     >
-                                        {status === 'sending' ? 'Sending Request...' : <>Book My Free Business AI Audit <Send className="w-4 h-4" aria-hidden="true" /></>}
+                                        {status === 'sending' ? (
+                                            'Sending Request…'
+                                        ) : (
+                                            <>
+                                                Book My Free Business AI Audit
+                                                <Send className="w-4 h-4" aria-hidden="true" />
+                                            </>
+                                        )}
                                     </button>
                                 </form>
                             )}
