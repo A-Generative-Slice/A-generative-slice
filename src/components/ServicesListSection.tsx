@@ -1,46 +1,41 @@
 import { useState, useRef } from 'react';
 import { Send, MessageCircle, AlertTriangle, CheckCircle2, ArrowUpRight } from 'lucide-react';
-import { AI_WING_DIVISIONS } from '../data/aiWingData';
+import { SERVICE_TRACKS, STUDIO_VISUALS } from '../data/aiWingData';
 import { companyContacts, buildWhatsAppFallbackUrl } from '../data/config';
 import { submitForm } from '../utils/formSubmit';
 import { useEditorialMotion } from '../hooks/useEditorialMotion';
+import { InteractiveStage } from './InteractiveStage';
 
 const CORE_CAPABILITIES = [
     {
-        code: '01',
-        title: 'Daily AI Video & Social Content',
+        title: 'Daily AI Videos & Reels',
         description:
-            'Automated AI-assisted video and social content pipelines built around your brand so you stay visible every single day without an in-house media crew.'
+            'We set up an AI video pipeline around your brand so fresh reels go out every single day — no studio shoots needed.'
     },
     {
-        code: '02',
-        title: 'Automated Client Pitching & Outreach',
+        title: 'Client Pitching & Outreach',
         description:
-            'Targeted lead discovery, personalized outreach, and consistent follow-up sequences that keep fresh client conversations landing in your inbox.'
+            'We find verified buyers in your niche and send personal outreach every week so fresh inquiries land in your inbox.'
     },
     {
-        code: '03',
-        title: 'Multi-Team Process Automation',
+        title: 'Team Work & Excel Automation',
         description:
-            'We audit Planning, Design, BOQ, Accounts, HR, and Operations to eliminate manual copy-pasting, spreadsheet chaos, and repetitive reporting.'
+            'We audit Planning, Design, BOQ, Accounts, and HR to cut out boring manual typing and spreadsheet copy-pasting.'
     },
     {
-        code: '04',
-        title: 'Conversion Websites & Portals',
+        title: 'Websites & Ordering Stores',
         description:
-            'Fast, modern websites, customer ordering hubs, and internal dashboards engineered around how your real buyers and staff actually work.'
+            'Fast, phone-friendly websites and ordering hubs built around how your real buyers actually browse and call.'
     },
     {
-        code: '05',
-        title: 'Search Visibility (SEO & AI Search)',
+        title: 'Google SEO & Local Visibility',
         description:
-            'Clean technical structure, local Chennai visibility, and answer-ready content so both Google and AI search tools can discover and recommend you.'
+            'Clean site structure and Chennai local SEO so people searching on Google or ChatGPT actually find your business.'
     },
     {
-        code: '06',
-        title: 'Meta Ads & Conversion Funnels',
+        title: 'Meta Ads & WhatsApp Follow-Up',
         description:
-            'Paid social acquisition paired with fast landing pages and WhatsApp Business API follow-ups so ad clicks turn into real booked inquiries.'
+            'Clean ad campaigns connected straight to instant Tamil & English WhatsApp replies so ad clicks become paying customers.'
     }
 ];
 
@@ -84,169 +79,175 @@ export const ServicesListSection = () => {
     return (
         <section
             ref={sectionRef}
-            className="pt-28 pb-24 sm:pt-32 sm:pb-28 px-5 sm:px-8 lg:px-12 bg-[var(--paper)]"
+            className="pt-24 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[var(--paper)]"
         >
-            <div className="max-w-[1380px] mx-auto">
-                {/* Editorial Page Header */}
-                <div className="pb-12 mb-16 border-b border-[var(--rule-strong)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="max-w-7xl mx-auto">
+                {/* Header */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-12 mb-14 border-b border-[var(--rule)]">
                     <div className="lg:col-span-8">
-                        <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-4">
-                            Dedicated Monthly AI &amp; Tech Wing
+                        <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--signal)] mb-3">
+                            What Our Monthly Team Runs
                         </p>
-                        <h1 className="display-hero font-extrabold text-[var(--ink)]">
-                            One AI Wing covering your{' '}
-                            <em className="font-editorial italic font-normal text-[var(--signal)]">
-                                entire
-                            </em>{' '}
-                            technical side.
+                        <h1 className="display-hero font-extrabold text-[var(--ink)] mb-4">
+                            One monthly team for your{' '}
+                            <span className="text-[var(--signal)]">entire tech side.</span>
                         </h1>
-                    </div>
-                    <div className="lg:col-span-4">
-                        <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
-                            We don’t build one isolated project and walk away. We audit your company, embed on a stable monthly partnership, and run everything from daily content and pitching to multi-department automation.
+                        <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-2xl">
+                            No more juggling four freelancers who don’t talk to each other. We step in as your monthly AI &amp; Tech Wing — running videos, websites, client pitching, and internal automation together.
                         </p>
+                    </div>
+                    <div className="lg:col-span-4 flex justify-center">
+                        <picture className="block w-48 sm:w-56 animate-prop-float">
+                            <source srcSet={STUDIO_VISUALS.propRocket.webp} type="image/webp" />
+                            <img
+                                src={STUDIO_VISUALS.propRocket.png}
+                                alt={STUDIO_VISUALS.propRocket.alt}
+                                width={STUDIO_VISUALS.propRocket.width}
+                                height={STUDIO_VISUALS.propRocket.height}
+                                className="w-full h-auto object-contain drop-shadow-[0_18px_22px_rgba(20,20,20,0.2)]"
+                            />
+                        </picture>
                     </div>
                 </div>
 
-                {/* 3 Coordinated Divisions — Full-Width Editorial Rows */}
-                <div className="mb-24">
-                    <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)] mb-6">
-                        01 / Three Specialist Divisions
-                    </p>
-                    <div className="divide-y divide-[var(--rule)] border-y border-[var(--rule)]">
-                        {AI_WING_DIVISIONS.map((wing, idx) => (
-                            <article
-                                key={wing.id}
-                                data-reveal
-                                className="py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-                            >
-                                <div className="lg:col-span-3 flex items-center gap-5">
-                                    <span className="font-editorial text-5xl text-[var(--signal)] leading-none">
-                                        0{idx + 1}
-                                    </span>
-                                    <picture className="shrink-0">
-                                        <source srcSet={wing.webp} type="image/webp" />
-                                        <img
-                                            src={wing.png}
-                                            alt={wing.alt}
-                                            width={110}
-                                            height={138}
-                                            loading="lazy"
-                                            className="h-32 w-auto object-contain"
-                                        />
-                                    </picture>
-                                </div>
-                                <div className="lg:col-span-4">
-                                    <span className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--signal)] block mb-1.5">
-                                        {wing.name} Wing · {wing.role}
-                                    </span>
-                                    <h2 className="text-2xl font-extrabold text-[var(--ink)] mb-2">
-                                        {wing.wingTitle}
-                                    </h2>
-                                    <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-                                        {wing.description}
-                                    </p>
-                                </div>
-                                <div className="lg:col-span-5 lg:border-l lg:border-[var(--rule)] lg:pl-8">
-                                    <ul className="space-y-2.5 text-sm text-[var(--ink)]">
-                                        {wing.capabilities.map((cap) => (
-                                            <li key={cap} className="flex items-start gap-2.5">
-                                                <span aria-hidden="true" className="font-mono-label text-[var(--signal)] shrink-0">
-                                                    —
-                                                </span>
-                                                <span>{cap}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    <p className="font-mono-label text-[11px] text-[var(--ink-muted)] mt-4 pt-3 border-t border-[var(--rule)]">
-                                        {wing.provenWith}
-                                    </p>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
+                {/* 3 Core Areas With Distinct 3D Character Poses & Props */}
+                <div className="space-y-6 mb-20">
+                    {SERVICE_TRACKS.map((track, idx) => {
+                        const char = STUDIO_VISUALS[track.characterKey];
+                        const prop = STUDIO_VISUALS[track.propKey];
+                        return (
+                            <InteractiveStage key={track.id}>
+                                <article
+                                    data-reveal
+                                    className="rounded-3xl bg-[var(--paper-elevated)] border border-[var(--rule-strong)] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+                                >
+                                    <div className={`lg:col-span-4 flex items-center justify-center relative ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+                                        <picture className="block">
+                                            <source srcSet={char.webp} type="image/webp" />
+                                            <img
+                                                src={char.png}
+                                                alt={char.alt}
+                                                width={char.width}
+                                                height={char.height}
+                                                loading="lazy"
+                                                className="h-60 sm:h-72 w-auto object-contain drop-shadow-[0_18px_22px_rgba(20,20,20,0.16)]"
+                                            />
+                                        </picture>
+                                        <picture className="w-20 sm:w-24 absolute right-2 bottom-2 animate-prop-float pointer-events-none">
+                                            <source srcSet={prop.webp} type="image/webp" />
+                                            <img
+                                                src={prop.png}
+                                                alt={prop.alt}
+                                                width={prop.width}
+                                                height={prop.height}
+                                                loading="lazy"
+                                                className="w-full h-auto object-contain drop-shadow-[0_12px_16px_rgba(20,20,20,0.2)]"
+                                            />
+                                        </picture>
+                                    </div>
+
+                                    <div className="lg:col-span-8">
+                                        <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--signal)] mb-1.5">
+                                            0{idx + 1} · {track.kicker}
+                                        </p>
+                                        <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--ink)] mb-2">
+                                            {track.title}
+                                        </h2>
+                                        <p className="text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed mb-5 max-w-2xl">
+                                            {track.description}
+                                        </p>
+                                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[var(--ink)] mb-4">
+                                            {track.capabilities.map((cap) => (
+                                                <li key={cap} className="flex items-start gap-2.5">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--signal)] shrink-0 mt-2" aria-hidden="true" />
+                                                    <span>{cap}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <p className="text-xs font-bold text-[var(--ink-muted)] pt-3 border-t border-[var(--rule)]">
+                                            {track.provenWith}
+                                        </p>
+                                    </div>
+                                </article>
+                            </InteractiveStage>
+                        );
+                    })}
                 </div>
 
-                {/* 6 Everyday Capabilities — Architectural Hairline Grid */}
-                <div className="mb-24" data-reveal>
-                    <div className="max-w-2xl mb-10">
-                        <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-3">
-                            02 / Monthly Capabilities
+                {/* 6 Everyday Capabilities */}
+                <div className="mb-20" data-reveal>
+                    <div className="max-w-2xl mb-8">
+                        <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--signal)] mb-2">
+                            Mix &amp; Match
                         </p>
-                        <h2 className="display-section font-extrabold text-[var(--ink)] mb-3">
-                            Everything your monthly wing can operate.
+                        <h2 className="display-section font-extrabold text-[var(--ink)] mb-2">
+                            Start with one headache, grow from there.
                         </h2>
-                        <p className="text-sm sm:text-base text-[var(--ink-secondary)]">
-                            Start with your single highest-pain bottleneck and layer in additional capabilities as your business grows.
-                        </p>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[var(--rule)]">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                         {CORE_CAPABILITIES.map((service) => (
                             <div
                                 key={service.title}
-                                className="p-7 sm:p-8 border-r border-b border-[var(--rule)] bg-[var(--paper-elevated)]"
+                                className="p-6 rounded-2xl bg-[var(--paper-elevated)] border border-[var(--rule)] hover:border-[var(--signal)] transition-colors"
                             >
-                                <span className="font-mono-label text-xs text-[var(--signal)] block mb-4">
-                                    {service.code}
-                                </span>
-                                <h3 className="text-lg font-extrabold text-[var(--ink)] mb-2.5">
-                                    {service.title}
-                                </h3>
-                                <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-                                    {service.description}
-                                </p>
+                                <h3 className="text-lg font-extrabold text-[var(--ink)] mb-2">{service.title}</h3>
+                                <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">{service.description}</p>
                             </div>
                         ))}
                     </div>
                 </div>
 
-                {/* Free Business AI Audit Intake */}
-                <div className="surface-obsidian p-8 sm:p-12 lg:p-14 border border-[var(--obsidian-rule)]">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                {/* Free Business Walk-Through Form */}
+                <div className="rounded-3xl surface-obsidian p-6 sm:p-10 lg:p-12">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                         <div className="lg:col-span-5">
-                            <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#FF5C00] mb-3">
-                                03 / Free Consultation
+                            <picture className="block mb-5">
+                                <source srcSet={STUDIO_VISUALS.audit.webp} type="image/webp" />
+                                <img
+                                    src={STUDIO_VISUALS.audit.png}
+                                    alt={STUDIO_VISUALS.audit.alt}
+                                    width={160}
+                                    height={260}
+                                    loading="lazy"
+                                    className="h-44 w-auto object-contain"
+                                />
+                            </picture>
+                            <p className="text-xs font-extrabold uppercase tracking-wider text-[#FF5C00] mb-2">
+                                Free First Step
                             </p>
-                            <h2 className="display-section font-extrabold text-[var(--obsidian-ink)] mb-4">
-                                Book your free{' '}
-                                <em className="font-editorial italic font-normal text-[#FF5C00]">
-                                    Business AI Audit.
-                                </em>
+                            <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+                                Book a Free Walk-Through
                             </h2>
-                            <p className="text-sm sm:text-base text-[var(--obsidian-muted)] leading-relaxed mb-7">
-                                Every company has different teams and pain points — so we never force cookie-cutter tiers. We sit down, map where hours and leads slip, and propose a tailored monthly plan privately.
+                            <p className="text-sm text-[var(--obsidian-muted)] leading-relaxed mb-6">
+                                Every company is different — so we never force rigid packages. We look at your real bottlenecks first and give you a straight, private monthly plan.
                             </p>
                             <a
                                 href={companyContacts.whatsappAuditUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 border border-[var(--obsidian-rule)] px-5 py-3 text-xs font-mono-label uppercase tracking-[0.12em] text-[var(--obsidian-ink)] hover:border-[#FF5C00] hover:text-[#FF5C00] transition-colors"
+                                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-white/20 text-white text-sm font-bold hover:border-[#FF5C00] hover:text-[#FF5C00] transition-colors"
                             >
                                 WhatsApp Us ({companyContacts.phones.primary})
-                                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                             </a>
                         </div>
 
-                        <div className="lg:col-span-7 bg-[#FBF9F5] dark:bg-[#19191C] text-[#111111] dark:text-[#F4F1EA] p-7 sm:p-10">
+                        <div className="lg:col-span-7 rounded-2xl bg-[#FFFDF9] dark:bg-[#1C1C22] text-[#141414] dark:text-[#F6F3EC] p-6 sm:p-8">
                             {status === 'sent' ? (
-                                <div role="status" className="py-8 px-4 border border-emerald-600/40 text-center">
+                                <div role="status" className="py-8 px-4 rounded-xl border border-emerald-600/40 text-center">
                                     <CheckCircle2 className="w-9 h-9 text-emerald-600 mx-auto mb-3" aria-hidden="true" />
-                                    <h3 className="text-lg font-extrabold mb-1">Audit Request Received</h3>
+                                    <h3 className="text-lg font-extrabold mb-1">Request Received</h3>
                                     <p className="text-sm text-[var(--ink-secondary)] mb-5">
-                                        We’ll reach out via your preferred channel within 24 hours.
+                                        We’ll reply on your preferred channel within 24 hours.
                                     </p>
-                                    <button
-                                        type="button"
-                                        onClick={() => setStatus('idle')}
-                                        className="studio-btn-outline text-xs font-mono-label uppercase"
-                                    >
+                                    <button type="button" onClick={() => setStatus('idle')} className="studio-btn-outline text-xs">
                                         Submit Another Request
                                     </button>
                                 </div>
                             ) : (
-                                <form onSubmit={handleConsultSubmit} className="space-y-6">
+                                <form onSubmit={handleConsultSubmit} className="space-y-4">
                                     <div>
-                                        <label htmlFor="svc-name" className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1">
+                                        <label htmlFor="svc-name" className="block text-xs font-bold text-[var(--ink-secondary)] mb-1">
                                             Your Name *
                                         </label>
                                         <input
@@ -262,10 +263,10 @@ export const ServicesListSection = () => {
                                         />
                                     </div>
 
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         <div>
-                                            <label htmlFor="svc-email" className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1">
-                                                Work Email *
+                                            <label htmlFor="svc-email" className="block text-xs font-bold text-[var(--ink-secondary)] mb-1">
+                                                Email *
                                             </label>
                                             <input
                                                 id="svc-email"
@@ -280,7 +281,7 @@ export const ServicesListSection = () => {
                                             />
                                         </div>
                                         <div>
-                                            <label htmlFor="svc-phone" className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1">
+                                            <label htmlFor="svc-phone" className="block text-xs font-bold text-[var(--ink-secondary)] mb-1">
                                                 Phone / WhatsApp *
                                             </label>
                                             <input
@@ -298,8 +299,8 @@ export const ServicesListSection = () => {
                                     </div>
 
                                     <div>
-                                        <label htmlFor="svc-idea" className="block font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-1">
-                                            What Processes or Growth Areas Should We Audit? *
+                                        <label htmlFor="svc-idea" className="block text-xs font-bold text-[var(--ink-secondary)] mb-1">
+                                            What should we look at first? *
                                         </label>
                                         <textarea
                                             id="svc-idea"
@@ -308,14 +309,14 @@ export const ServicesListSection = () => {
                                             rows={3}
                                             value={formData.projectIdea}
                                             onChange={(e) => setFormData({ ...formData, projectIdea: e.target.value })}
-                                            placeholder="Team size, manual work, content needs, or lead follow-up challenges..."
+                                            placeholder="Team size, daily manual work, videos, or lead follow-ups..."
                                             className="studio-input resize-none"
                                         />
                                     </div>
 
                                     <fieldset>
-                                        <legend className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-2">
-                                            Preferred Channel
+                                        <legend className="text-xs font-bold text-[var(--ink-secondary)] mb-2">
+                                            Best way to reach you
                                         </legend>
                                         <div className="grid grid-cols-3 gap-2">
                                             {['whatsapp', 'call', 'email'].map((channel) => (
@@ -324,10 +325,10 @@ export const ServicesListSection = () => {
                                                     type="button"
                                                     onClick={() => setFormData({ ...formData, contactPref: channel })}
                                                     aria-pressed={formData.contactPref === channel}
-                                                    className={`py-2.5 border font-mono-label text-[11px] uppercase tracking-[0.12em] transition-colors cursor-pointer ${
+                                                    className={`py-2.5 rounded-xl border text-xs font-bold uppercase cursor-pointer transition-colors ${
                                                         formData.contactPref === channel
                                                             ? 'bg-[var(--ink)] text-[var(--paper-elevated)] border-[var(--ink)]'
-                                                            : 'bg-transparent border-[var(--rule-strong)] text-[var(--ink-secondary)] hover:border-[var(--ink)]'
+                                                            : 'bg-[var(--paper)] border-[var(--rule-strong)] text-[var(--ink-secondary)]'
                                                     }`}
                                                 >
                                                     {channel}
@@ -337,36 +338,20 @@ export const ServicesListSection = () => {
                                     </fieldset>
 
                                     {status === 'error' && (
-                                        <div role="alert" className="border border-red-500/40 bg-red-500/5 p-4 text-sm text-red-700 dark:text-red-300">
+                                        <div role="alert" className="rounded-xl border border-red-500/40 bg-red-500/5 p-4 text-sm text-red-700 dark:text-red-300">
                                             <p className="font-bold flex items-center gap-2 mb-3">
                                                 <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
                                                 {errorText}
                                             </p>
-                                            <a
-                                                href={whatsappFallback}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="studio-btn-primary text-xs"
-                                            >
+                                            <a href={whatsappFallback} target="_blank" rel="noopener noreferrer" className="studio-btn-primary text-xs">
                                                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                                                Send via WhatsApp Instead
+                                                Send on WhatsApp Instead
                                             </a>
                                         </div>
                                     )}
 
-                                    <button
-                                        type="submit"
-                                        disabled={status === 'sending'}
-                                        className="studio-btn-signal w-full disabled:opacity-60"
-                                    >
-                                        {status === 'sending' ? (
-                                            'Sending Request…'
-                                        ) : (
-                                            <>
-                                                Book My Free Business AI Audit
-                                                <Send className="w-4 h-4" aria-hidden="true" />
-                                            </>
-                                        )}
+                                    <button type="submit" disabled={status === 'sending'} className="studio-btn-signal w-full disabled:opacity-60">
+                                        {status === 'sending' ? 'Sending…' : <>Book Free Walk-Through <Send className="w-4 h-4" aria-hidden="true" /></>}
                                     </button>
                                 </form>
                             )}

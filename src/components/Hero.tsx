@@ -1,55 +1,96 @@
-import { useRef } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { CHARACTER_MEDIA, ACTIVE_PARTNERS } from '../data/aiWingData';
+import { useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react';
+import { SERVICE_TRACKS, STUDIO_VISUALS, ACTIVE_PARTNERS } from '../data/aiWingData';
 import { companyContacts } from '../data/config';
-import { useEditorialMotion } from '../hooks/useEditorialMotion';
 import { useSmoothScroll } from '../context/smoothScrollContext';
+import { useEditorialMotion } from '../hooks/useEditorialMotion';
+import { InteractiveStage } from './InteractiveStage';
 
 export const Hero = () => {
     const heroRef = useRef<HTMLElement | null>(null);
     const { scrollTo } = useSmoothScroll();
     useEditorialMotion(heroRef);
 
+    const [activeIdx, setActiveIdx] = useState(0);
+    const activeTrack = SERVICE_TRACKS[activeIdx];
+    const activeChar = STUDIO_VISUALS[activeTrack.characterKey];
+    const activeProp = STUDIO_VISUALS[activeTrack.propKey];
+    const rocketProp = STUDIO_VISUALS.propRocket;
+
     return (
         <section
             ref={heroRef}
-            className="relative pt-24 pb-14 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 px-5 sm:px-8 lg:px-12 bg-[var(--paper)] overflow-x-clip"
+            className="relative pt-24 pb-12 sm:pt-28 sm:pb-16 lg:pt-32 lg:pb-20 px-4 sm:px-6 lg:px-10 bg-[var(--paper)] overflow-x-clip"
         >
-            <div className="max-w-[1380px] mx-auto">
-                {/* Top Architectural Studio Ledger Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pb-4 mb-10 sm:mb-14 border-b border-[var(--rule)] font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                    <span>Dedicated Embedded AI &amp; Tech Wing</span>
-                    <span className="hidden md:inline">Nungambakkam, Chennai · 13.0569° N, 80.2425° E</span>
-                    <span>Monthly Studio Partnerships</span>
-                </div>
-
-                {/* Main Asymmetric Magazine Composition */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-                    {/* Left Column: Monumental Editorial Type & Direct Actions */}
-                    <div className="lg:col-span-7 pb-2">
-                        <h1 className="display-hero font-extrabold text-[var(--ink)] mb-7">
-                            We become your company’s{' '}
-                            <em className="font-editorial italic font-normal text-[var(--signal)] pr-1">
-                                dedicated
-                            </em>{' '}
-                            AI &amp; Tech Wing.
-                        </h1>
-
-                        <p className="text-base sm:text-[19px] text-[var(--ink-secondary)] leading-[1.6] max-w-[54ch] mb-9">
-                            Stop juggling scattered freelancers or agencies that ship one link and disappear. We audit your business from the inside, run daily AI content and client pitching, and automate multi-team operations on one stable monthly partnership.
+            <div className="max-w-7xl mx-auto">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                    {/* Left: Short, Punchy, Human Founder Copy */}
+                    <div className="lg:col-span-6 text-left">
+                        <p className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--signal)] mb-4">
+                            <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+                            Chennai’s Dedicated AI &amp; Tech Wing
                         </p>
 
-                        {/* Crisp Architectural CTA Pair */}
-                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-6">
+                        <h1 className="display-hero font-extrabold text-[var(--ink)] mb-5">
+                            We run your company’s{' '}
+                            <span className="text-[var(--signal)]">AI &amp; tech.</span>
+                        </h1>
+
+                        <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed max-w-[46ch] mb-7">
+                            Daily AI videos. Non-stop client pitching. Messy spreadsheets and team work put on autopilot. One Chennai studio plugged straight into your business every month.
+                        </p>
+
+                        {/* Interactive Topic Switcher Right in the Hero */}
+                        <div className="mb-7">
+                            <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] mb-2.5">
+                                Tap to preview what we take off your plate:
+                            </p>
+                            <div
+                                role="tablist"
+                                aria-label="Preview what our AI Wing runs"
+                                className="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-[var(--paper-tint)] border border-[var(--rule)]"
+                            >
+                                {SERVICE_TRACKS.map((track, i) => {
+                                    const selected = i === activeIdx;
+                                    return (
+                                        <button
+                                            key={track.id}
+                                            type="button"
+                                            role="tab"
+                                            aria-selected={selected}
+                                            onClick={() => setActiveIdx(i)}
+                                            className={`relative px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
+                                                selected
+                                                    ? 'text-white'
+                                                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
+                                            }`}
+                                        >
+                                            {selected && (
+                                                <motion.span
+                                                    layoutId="hero-topic-pill"
+                                                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                                                    className="absolute inset-0 rounded-xl bg-[var(--ink)] dark:bg-[var(--signal)]"
+                                                />
+                                            )}
+                                            <span className="relative z-10">{track.shortLabel}</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        {/* Two Crisp CTAs */}
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-5">
                             <a
-                                href="#free-audit"
+                                href="#build-wing"
                                 onClick={(e) => {
                                     e.preventDefault();
-                                    scrollTo('#free-audit');
+                                    scrollTo('#build-wing');
                                 }}
-                                className="studio-btn-primary group"
+                                className="studio-btn-signal group"
                             >
-                                Book a Free Business Audit
+                                Pick Your Headaches
                                 <ArrowRight
                                     className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                                     aria-hidden="true"
@@ -60,118 +101,156 @@ export const Hero = () => {
                                 href={companyContacts.whatsappAuditUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="studio-btn-outline group"
+                                className="studio-btn-outline"
                             >
-                                WhatsApp Mohammed Directly
-                                <ArrowUpRight
-                                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                    aria-hidden="true"
-                                />
+                                <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+                                WhatsApp Mohammed
                             </a>
                         </div>
 
-                        <p className="font-mono-label text-[11px] uppercase tracking-[0.1em] text-[var(--ink-muted)]">
-                            Free initial workflow audit · NDA protected · Full client ownership of code &amp; accounts
+                        <p className="text-xs font-medium text-[var(--ink-muted)]">
+                            Free first walk-through · NDA safe · You keep 100% of your accounts &amp; code
                         </p>
                     </div>
 
-                    {/* Right Column: Unboxed Studio Portrait Stage for Rio, Jax & Arlo (LCP Image) */}
-                    <div className="lg:col-span-5">
-                        <figure className="relative m-0">
-                            {/* Architectural corner markers — NO card box, NO glow blob */}
-                            <div
-                                aria-hidden="true"
-                                className="hidden sm:flex items-center justify-between font-mono-label text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)] pb-2 border-b border-[var(--rule)]"
-                            >
-                                <span>Fig. 01 — The Three Wings</span>
-                                <span>Rio · Jax · Arlo</span>
-                            </div>
+                    {/* Right: Interactive 3D Character + Floating Props Playground */}
+                    <div className="lg:col-span-6">
+                        <InteractiveStage className="relative w-full max-w-[540px] mx-auto">
+                            <div className="relative rounded-3xl bg-[var(--paper-elevated)] border border-[var(--rule-strong)] px-5 pt-6 pb-5 sm:px-8 sm:pt-8 sm:pb-6 shadow-[0_24px_60px_-25px_rgba(20,20,20,0.16)] dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.65)] overflow-visible">
+                                {/* Top Floating 3D Prop (Right Corner — Swaps With Selected Topic!) */}
+                                <AnimatePresence mode="wait">
+                                    <motion.div
+                                        key={activeTrack.propKey}
+                                        initial={{ opacity: 0, scale: 0.72, y: 14, rotate: -10 }}
+                                        animate={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
+                                        exit={{ opacity: 0, scale: 0.75, y: -10, rotate: 10 }}
+                                        transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+                                        className="absolute -top-7 -right-3 sm:-top-10 sm:-right-8 z-20 w-24 sm:w-32 pointer-events-none select-none"
+                                    >
+                                        <picture className="block animate-prop-float">
+                                            <source srcSet={activeProp.webp} type="image/webp" />
+                                            <img
+                                                src={activeProp.png}
+                                                alt={activeProp.alt}
+                                                width={activeProp.width}
+                                                height={activeProp.height}
+                                                decoding="async"
+                                                className="w-full h-auto object-contain drop-shadow-[0_18px_22px_rgba(20,20,20,0.22)]"
+                                            />
+                                        </picture>
+                                    </motion.div>
+                                </AnimatePresence>
 
-                            <div className="relative pt-4 pb-3 overflow-hidden">
-                                <picture data-parallax="-6" className="block will-change-transform">
-                                    <source srcSet={CHARACTER_MEDIA.trio.webp} type="image/webp" />
-                                    <img
-                                        src={CHARACTER_MEDIA.trio.png}
-                                        alt={CHARACTER_MEDIA.trio.alt}
-                                        width={CHARACTER_MEDIA.trio.width}
-                                        height={CHARACTER_MEDIA.trio.height}
-                                        fetchPriority="high"
-                                        decoding="async"
-                                        className="w-full h-auto max-h-[450px] object-contain mx-auto drop-shadow-[0_24px_30px_rgba(17,17,17,0.14)] dark:drop-shadow-[0_24px_32px_rgba(0,0,0,0.65)]"
-                                    />
-                                </picture>
-                            </div>
+                                {/* Bottom-Left Subtle Floating Rocket Prop */}
+                                <div
+                                    aria-hidden="true"
+                                    data-parallax="-10"
+                                    className="hidden sm:block absolute -left-10 bottom-24 z-20 w-20 pointer-events-none select-none"
+                                >
+                                    <picture className="block animate-prop-float-alt">
+                                        <source srcSet={rocketProp.webp} type="image/webp" />
+                                        <img
+                                            src={rocketProp.png}
+                                            alt=""
+                                            width={rocketProp.width}
+                                            height={rocketProp.height}
+                                            decoding="async"
+                                            className="w-full h-auto object-contain drop-shadow-[0_14px_18px_rgba(20,20,20,0.2)]"
+                                        />
+                                    </picture>
+                                </div>
 
-                            {/* Architectural Legend Plinth */}
-                            <figcaption className="grid grid-cols-3 border-t border-[var(--rule-strong)] pt-3 gap-3">
-                                <div>
-                                    <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--signal)] block">
-                                        01 / Rio
-                                    </span>
-                                    <span className="text-xs font-semibold text-[var(--ink)]">
-                                        Web &amp; Content
-                                    </span>
+                                {/* Live Swapping 3D Character Holding Topic Prop (LCP Hero Media) */}
+                                <div className="relative h-[320px] sm:h-[395px] flex items-end justify-center overflow-visible">
+                                    <AnimatePresence mode="wait">
+                                        <motion.picture
+                                            key={activeTrack.id}
+                                            initial={{ opacity: 0, y: 24, scale: 0.94 }}
+                                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                                            exit={{ opacity: 0, y: -14, scale: 0.96 }}
+                                            transition={{ type: 'spring', stiffness: 300, damping: 26 }}
+                                            className="block h-full flex items-end justify-center"
+                                        >
+                                            <source srcSet={activeChar.webp} type="image/webp" />
+                                            <img
+                                                src={activeChar.png}
+                                                alt={activeChar.alt}
+                                                width={activeChar.width}
+                                                height={activeChar.height}
+                                                fetchPriority={activeIdx === 0 ? 'high' : undefined}
+                                                decoding="async"
+                                                className="h-[310px] sm:h-[385px] w-auto object-contain mx-auto drop-shadow-[0_22px_26px_rgba(20,20,20,0.18)] dark:drop-shadow-[0_24px_30px_rgba(0,0,0,0.65)]"
+                                            />
+                                        </motion.picture>
+                                    </AnimatePresence>
                                 </div>
-                                <div className="border-l border-[var(--rule)] pl-3">
-                                    <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)] block">
-                                        02 / Jax
-                                    </span>
-                                    <span className="text-xs font-semibold text-[var(--ink)]">
-                                        Leads &amp; Pitching
-                                    </span>
+
+                                {/* Dynamic Live Caption Strip */}
+                                <div className="mt-4 pt-4 border-t border-[var(--rule)] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <AnimatePresence mode="wait">
+                                        <motion.div
+                                            key={activeTrack.id}
+                                            initial={{ opacity: 0, y: 6 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            exit={{ opacity: 0, y: -6 }}
+                                            transition={{ duration: 0.2 }}
+                                        >
+                                            <p className="text-sm font-extrabold text-[var(--ink)] leading-snug">
+                                                {activeTrack.hook}
+                                            </p>
+                                            <p className="text-xs text-[var(--ink-muted)] mt-0.5">
+                                                {activeTrack.provenWith}
+                                            </p>
+                                        </motion.div>
+                                    </AnimatePresence>
+                                    <button
+                                        type="button"
+                                        onClick={() => setActiveIdx((prev) => (prev + 1) % SERVICE_TRACKS.length)}
+                                        className="self-start sm:self-center shrink-0 text-xs font-bold text-[var(--signal)] hover:underline cursor-pointer"
+                                    >
+                                        Next →
+                                    </button>
                                 </div>
-                                <div className="border-l border-[var(--rule)] pl-3">
-                                    <span className="font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)] block">
-                                        03 / Arlo
-                                    </span>
-                                    <span className="text-xs font-semibold text-[var(--ink)]">
-                                        Ops &amp; Deep Tech
-                                    </span>
-                                </div>
-                            </figcaption>
-                        </figure>
+                            </div>
+                        </InteractiveStage>
                     </div>
                 </div>
 
-                {/* Bottom Active Partner Proof Ledger — Hairline Strip, Zero Pills */}
-                <div className="mt-14 sm:mt-20 pt-6 border-t border-[var(--rule)]">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                        <div className="lg:col-span-3">
-                            <p className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                                Currently embedded inside
-                            </p>
-                        </div>
-                        <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-                            {ACTIVE_PARTNERS.map((partner, idx) => (
-                                <a
-                                    key={partner.id}
-                                    href="#active-partners"
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        scrollTo('#active-partners');
-                                    }}
-                                    className="group flex items-center gap-3.5 py-2 border-t sm:border-t-0 sm:border-l border-[var(--rule)] sm:pl-5 first:border-0 first:pl-0 transition-colors"
-                                >
-                                    <div className="w-9 h-9 bg-white border border-[var(--rule)] p-1 flex items-center justify-center shrink-0">
-                                        <img
-                                            src={partner.logo}
-                                            alt={`${partner.name} logo`}
-                                            width={28}
-                                            height={28}
-                                            className="w-full h-full object-contain"
-                                        />
-                                    </div>
-                                    <div className="min-w-0">
-                                        <span className="block text-sm font-bold text-[var(--ink)] group-hover:text-[var(--signal)] transition-colors truncate">
-                                            {partner.name.replace(' Design Consultants LLP', '')}
-                                        </span>
-                                        <span className="block font-mono-label text-[10px] uppercase tracking-[0.1em] text-[var(--ink-muted)] truncate">
-                                            0{idx + 1} · {partner.wingsUsed.join(' + ')}
-                                        </span>
-                                    </div>
-                                </a>
-                            ))}
-                        </div>
+                {/* Active Partners Trust Strip */}
+                <div className="mt-12 sm:mt-16 pt-6 border-t border-[var(--rule)] flex flex-col md:flex-row md:items-center justify-between gap-5">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)] shrink-0">
+                        Running monthly right now for
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 w-full md:w-auto">
+                        {ACTIVE_PARTNERS.map((partner) => (
+                            <a
+                                key={partner.id}
+                                href="#active-partners"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    scrollTo('#active-partners');
+                                }}
+                                className="group flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-[var(--paper-elevated)] border border-[var(--rule)] hover:border-[var(--signal)] transition-all hover:-translate-y-0.5"
+                            >
+                                <div className="w-8 h-8 rounded-lg bg-white border border-[var(--rule)] p-1 flex items-center justify-center shrink-0">
+                                    <img
+                                        src={partner.logo}
+                                        alt={`${partner.name} logo`}
+                                        width={24}
+                                        height={24}
+                                        className="w-full h-full object-contain"
+                                    />
+                                </div>
+                                <div className="min-w-0">
+                                    <span className="block text-sm font-bold text-[var(--ink)] group-hover:text-[var(--signal)] transition-colors truncate">
+                                        {partner.shortName}
+                                    </span>
+                                    <span className="block text-[11px] text-[var(--ink-muted)] truncate">
+                                        {partner.tenure}
+                                    </span>
+                                </div>
+                            </a>
+                        ))}
                     </div>
                 </div>
             </div>

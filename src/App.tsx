@@ -72,8 +72,8 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
 
 const RouteFallback = () => (
   <div className="min-h-[60vh] flex items-center justify-center" role="status" aria-label="Loading page">
-    <span className="font-mono-label text-xs uppercase tracking-[0.2em] text-[var(--ink-muted)]">
-      Loading studio folio…
+    <span className="text-xs font-bold uppercase tracking-widest text-[var(--ink-muted)]">
+      Loading…
     </span>
   </div>
 );

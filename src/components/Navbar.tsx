@@ -9,8 +9,8 @@ interface NavbarProps {
 }
 
 const PRIMARY_LINKS = [
-    { name: 'AI Wing', path: '/services/' },
-    { name: 'Partners', path: '/projects/' },
+    { name: 'What We Run', path: '/services/' },
+    { name: 'Client Work', path: '/projects/' },
     { name: 'Chennai', path: '/chennai/' },
     { name: 'Insights', path: '/insights/' },
     { name: 'About', path: '/about/' }
@@ -37,38 +37,31 @@ export const Navbar = ({ isDark, toggleTheme }: NavbarProps) => {
 
     return (
         <header
-            className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b ${
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b ${
                 scrolled
-                    ? 'bg-[var(--paper)]/92 backdrop-blur-md border-[var(--rule)]'
-                    : 'bg-[var(--paper)]/75 backdrop-blur-xs border-transparent'
+                    ? 'bg-[var(--paper)]/92 backdrop-blur-lg border-[var(--rule)] shadow-xs'
+                    : 'bg-[var(--paper)]/75 backdrop-blur-sm border-transparent'
             }`}
         >
-            <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-[74px] flex items-center justify-between gap-4">
-                {/* Editorial Studio Wordmark */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[74px] flex items-center justify-between gap-4">
                 <Link
                     to="/"
-                    className="flex items-center gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
+                    className="flex items-center gap-3 shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)] rounded-xl"
                 >
-                    <div className="w-8 h-8 overflow-hidden border border-[var(--rule-strong)] shrink-0">
+                    <div className="w-9 h-9 rounded-xl overflow-hidden border border-[var(--rule-strong)] shrink-0 shadow-xs">
                         <img
                             src={logoImg}
-                            alt="A Generative Slice — Dedicated AI & Tech Wing"
-                            width={32}
-                            height={32}
+                            alt="A Generative Slice"
+                            width={36}
+                            height={36}
                             className="w-full h-full object-cover"
                         />
                     </div>
-                    <div className="flex items-baseline gap-2.5">
-                        <span className="font-extrabold text-sm sm:text-[15px] tracking-[-0.02em] text-[var(--ink)] group-hover:text-[var(--signal)] transition-colors">
-                            A Generative Slice
-                        </span>
-                        <span className="hidden md:inline font-mono-label text-[10px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                            / CHN
-                        </span>
-                    </div>
+                    <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-[var(--ink)] group-hover:text-[var(--signal)] transition-colors">
+                        A Generative Slice
+                    </span>
                 </Link>
 
-                {/* Always-visible Editorial Desktop Navigation */}
                 <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-7">
                     {PRIMARY_LINKS.map((link) => {
                         const active = isLinkActive(link.path);
@@ -77,41 +70,34 @@ export const Navbar = ({ isDark, toggleTheme }: NavbarProps) => {
                                 key={link.name}
                                 to={link.path}
                                 aria-current={active ? 'page' : undefined}
-                                className={`editorial-link py-1 text-[13px] font-semibold tracking-[-0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)] ${
+                                className={`editorial-link py-1 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)] ${
                                     active
                                         ? 'text-[var(--signal)]'
                                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
                                 }`}
                             >
-                                {active && (
-                                    <span
-                                        aria-hidden="true"
-                                        className="w-1.5 h-1.5 bg-[var(--signal)] inline-block mr-1"
-                                    />
-                                )}
                                 {link.name}
                             </Link>
                         );
                     })}
                 </nav>
 
-                {/* Right Controls */}
                 <div className="flex items-center gap-2.5">
                     <button
                         type="button"
                         onClick={toggleTheme}
-                        className="w-10 h-10 inline-flex items-center justify-center border border-[var(--rule)] text-[var(--ink-secondary)] hover:border-[var(--ink)] hover:text-[var(--ink)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
-                        aria-label={isDark ? 'Switch to light studio mode' : 'Switch to dark studio mode'}
+                        className="w-10 h-10 rounded-xl inline-flex items-center justify-center border border-[var(--rule-strong)] bg-[var(--paper-elevated)] text-[var(--ink-secondary)] hover:border-[var(--signal)] hover:text-[var(--signal)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
+                        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                     >
                         {isDark ? <Sun className="w-4 h-4" aria-hidden="true" /> : <Moon className="w-4 h-4" aria-hidden="true" />}
                     </button>
 
                     <Link
                         to="/contact/"
-                        className="hidden sm:inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[var(--ink)] hover:bg-[var(--signal)] text-[var(--paper-elevated)] hover:text-white text-xs font-bold uppercase tracking-[0.08em] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--signal)]"
+                        className="hidden sm:inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl bg-[var(--ink)] hover:bg-[var(--signal)] text-[var(--paper-elevated)] hover:text-white text-sm font-bold transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[var(--signal)]"
                     >
-                        Free AI Audit
-                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        Free Audit
+                        <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                     </Link>
 
                     <button
@@ -120,22 +106,21 @@ export const Navbar = ({ isDark, toggleTheme }: NavbarProps) => {
                         aria-expanded={mobileOpen}
                         aria-controls="mobile-nav-drawer"
                         aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                        className="lg:hidden w-10 h-10 inline-flex items-center justify-center border border-[var(--rule-strong)] text-[var(--ink)] hover:border-[var(--signal)] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--signal)]"
+                        className="lg:hidden w-10 h-10 rounded-xl inline-flex items-center justify-center border border-[var(--rule-strong)] bg-[var(--paper-elevated)] text-[var(--ink)] hover:border-[var(--signal)] transition-colors cursor-pointer"
                     >
                         {mobileOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
                     </button>
                 </div>
             </div>
 
-            {/* Clean Editorial Mobile Drawer */}
             {mobileOpen && (
                 <nav
                     id="mobile-nav-drawer"
                     aria-label="Mobile navigation"
-                    className="lg:hidden bg-[var(--paper-elevated)] border-b border-[var(--rule)] px-5 pt-4 pb-7"
+                    className="lg:hidden bg-[var(--paper-elevated)] border-b border-[var(--rule)] px-5 pt-3 pb-6 shadow-xl"
                 >
                     <ul className="divide-y divide-[var(--rule)]">
-                        {PRIMARY_LINKS.map((link, idx) => {
+                        {PRIMARY_LINKS.map((link) => {
                             const active = isLinkActive(link.path);
                             return (
                                 <li key={link.name}>
@@ -143,14 +128,11 @@ export const Navbar = ({ isDark, toggleTheme }: NavbarProps) => {
                                         to={link.path}
                                         aria-current={active ? 'page' : undefined}
                                         onClick={() => setMobileOpen(false)}
-                                        className={`flex items-center justify-between py-3.5 text-base font-bold transition-colors ${
+                                        className={`block py-3.5 text-base font-bold transition-colors ${
                                             active ? 'text-[var(--signal)]' : 'text-[var(--ink)]'
                                         }`}
                                     >
-                                        <span>{link.name}</span>
-                                        <span className="font-mono-label text-[11px] text-[var(--ink-muted)]">
-                                            0{idx + 1}
-                                        </span>
+                                        {link.name}
                                     </Link>
                                 </li>
                             );
@@ -159,20 +141,19 @@ export const Navbar = ({ isDark, toggleTheme }: NavbarProps) => {
                             <Link
                                 to="/products/"
                                 onClick={() => setMobileOpen(false)}
-                                className="flex items-center justify-between py-3.5 text-sm font-semibold text-[var(--ink-secondary)]"
+                                className="block py-3.5 text-sm font-semibold text-[var(--ink-secondary)]"
                             >
-                                <span>In-House Slice Engines</span>
-                                <span className="font-mono-label text-[11px] text-[var(--ink-muted)]">06</span>
+                                In-House Slice Tools
                             </Link>
                         </li>
                     </ul>
-                    <div className="mt-5">
+                    <div className="mt-4">
                         <Link
                             to="/contact/"
                             onClick={() => setMobileOpen(false)}
-                            className="studio-btn-primary w-full"
+                            className="studio-btn-signal w-full"
                         >
-                            Book Free Business AI Audit
+                            Book Free Business Audit
                             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                         </Link>
                     </div>

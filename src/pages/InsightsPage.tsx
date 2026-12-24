@@ -25,7 +25,7 @@ export const InsightsPage = () => {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
             name: 'Insights — A Generative Slice',
-            description: 'Honest pricing guides, AI automation playbooks and production case studies from A Generative Slice, Chennai.',
+            description: 'Practical AI automation playbooks and production case studies from A Generative Slice, Chennai.',
             url: `${SITE}/insights/`,
             mainEntity: {
                 '@type': 'ItemList',

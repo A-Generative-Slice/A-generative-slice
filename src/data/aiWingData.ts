@@ -1,11 +1,27 @@
-import rioWebp from '../assets/characters/rio.webp';
-import rioPng from '../assets/characters/rio.png';
-import jaxWebp from '../assets/characters/jax.webp';
-import jaxPng from '../assets/characters/jax.png';
-import arloWebp from '../assets/characters/arlo.webp';
-import arloPng from '../assets/characters/arlo.png';
 import trioHeroWebp from '../assets/characters/trio-hero.webp';
 import trioHeroPng from '../assets/characters/trio-hero.png';
+
+import directorWebp from '../assets/characters/pose-director.webp';
+import directorPng from '../assets/characters/pose-director.png';
+import coffeeWaveWebp from '../assets/characters/pose-coffee-wave.webp';
+import coffeeWavePng from '../assets/characters/pose-coffee-wave.png';
+import laptopOpsWebp from '../assets/characters/pose-laptop-ops.webp';
+import laptopOpsPng from '../assets/characters/pose-laptop-ops.png';
+import megaphoneWebp from '../assets/characters/pose-megaphone.webp';
+import megaphonePng from '../assets/characters/pose-megaphone.png';
+import wrenchFixerWebp from '../assets/characters/pose-wrench-fixer.webp';
+import wrenchFixerPng from '../assets/characters/pose-wrench-fixer.png';
+import auditClipboardWebp from '../assets/characters/pose-audit-clipboard.webp';
+import auditClipboardPng from '../assets/characters/pose-audit-clipboard.png';
+
+import propCameraWebp from '../assets/props/prop-camera-clapper.webp';
+import propCameraPng from '../assets/props/prop-camera-clapper.png';
+import propGearsWebp from '../assets/props/prop-gears-laptop.webp';
+import propGearsPng from '../assets/props/prop-gears-laptop.png';
+import propRocketWebp from '../assets/props/prop-rocket.webp';
+import propRocketPng from '../assets/props/prop-rocket.png';
+import propMegaphoneWebp from '../assets/props/prop-megaphone-bubble.webp';
+import propMegaphonePng from '../assets/props/prop-megaphone-bubble.png';
 
 import litelabLogo from '../assets/clients/litelab-logo.webp';
 import nasLogo from '../assets/clients/nas-design-logo.webp';
@@ -13,188 +29,325 @@ import huckleberryLogo from '../assets/clients/huckleberry-logo.webp';
 import sreeAmbalLogo from '../assets/clients/sree-ambal-logo.webp';
 import roseChemicalsLogo from '../assets/clients/rose-chemicals-logo.webp';
 
-export const CHARACTER_MEDIA = {
+export interface VisualAsset {
+    webp: string;
+    png: string;
+    width: number;
+    height: number;
+    alt: string;
+}
+
+export const STUDIO_VISUALS = {
     trio: {
         webp: trioHeroWebp,
         png: trioHeroPng,
         width: 694,
         height: 714,
-        alt: 'Rio, Jax, and Arlo — the three specialist divisions of A Generative Slice Dedicated AI Wing in Chennai'
+        alt: 'A Generative Slice 3D studio character showcase representing content, sales, and operations automation'
     },
-    rio: {
-        webp: rioWebp,
-        png: rioPng,
-        alt: 'Rio — Brand, Web, and Daily AI Content Wing lead at A Generative Slice'
+    director: {
+        webp: directorWebp,
+        png: directorPng,
+        width: 431,
+        height: 920,
+        alt: '3D studio mascot holding a cinema clapperboard for daily AI video and website creation'
     },
-    jax: {
-        webp: jaxWebp,
-        png: jaxPng,
-        alt: 'Jax — Lead Generation, Client Pitching, and Conversion Automation Wing lead at A Generative Slice'
+    coffeeWave: {
+        webp: coffeeWaveWebp,
+        png: coffeeWavePng,
+        width: 541,
+        height: 920,
+        alt: '3D studio mascot holding a coffee mug and waving hello'
     },
-    arlo: {
-        webp: arloWebp,
-        png: arloPng,
-        alt: 'Arlo — Internal Operations, Multi-Team Automation, and Deep Tech Wing lead at A Generative Slice'
+    laptopOps: {
+        webp: laptopOpsWebp,
+        png: laptopOpsPng,
+        width: 458,
+        height: 920,
+        alt: '3D studio mascot working on a laptop for team workflow and internal software automation'
+    },
+    pitchLead: {
+        webp: megaphoneWebp,
+        png: megaphonePng,
+        width: 503,
+        height: 920,
+        alt: '3D studio mascot holding an orange megaphone for client pitching and lead follow-ups'
+    },
+    fixer: {
+        webp: wrenchFixerWebp,
+        png: wrenchFixerPng,
+        width: 488,
+        height: 920,
+        alt: '3D studio mascot holding a wrench across his shoulder representing fixing slow business workflows'
+    },
+    audit: {
+        webp: auditClipboardWebp,
+        png: auditClipboardPng,
+        width: 378,
+        height: 920,
+        alt: '3D studio mascot holding a wooden clipboard and orange pen for free business walk-through audits'
+    },
+    propCamera: {
+        webp: propCameraWebp,
+        png: propCameraPng,
+        width: 640,
+        height: 558,
+        alt: '3D stylized cinema camera and clapperboard prop'
+    },
+    propGears: {
+        webp: propGearsWebp,
+        png: propGearsPng,
+        width: 640,
+        height: 398,
+        alt: '3D stylized interlocking gears and silver laptop prop'
+    },
+    propRocket: {
+        webp: propRocketWebp,
+        png: propRocketPng,
+        width: 531,
+        height: 640,
+        alt: '3D stylized white and orange launch rocket prop'
+    },
+    propMegaphone: {
+        webp: propMegaphoneWebp,
+        png: propMegaphonePng,
+        width: 640,
+        height: 545,
+        alt: '3D stylized orange megaphone and white speech bubble prop'
     }
-};
+} satisfies Record<string, VisualAsset>;
 
-export interface WingDivision {
-    id: 'rio' | 'jax' | 'arlo';
-    name: string;
-    role: string;
-    wingTitle: string;
-    tagline: string;
+export type TrackId = 'content-web' | 'leads-pitching' | 'team-ops';
+
+export interface ServiceTrack {
+    id: TrackId;
+    shortLabel: string;
+    kicker: string;
+    title: string;
+    hook: string;
     description: string;
-    webp: string;
-    png: string;
-    alt: string;
-    accent: string;
-    badgeBg: string;
+    characterKey: keyof typeof STUDIO_VISUALS;
+    propKey: keyof typeof STUDIO_VISUALS;
     capabilities: string[];
     provenWith: string;
 }
 
-export const AI_WING_DIVISIONS: WingDivision[] = [
+export const SERVICE_TRACKS: ServiceTrack[] = [
     {
-        id: 'rio',
-        name: 'Rio',
-        role: 'Brand, Web & Daily Content Wing',
-        wingTitle: 'Websites, AI Content Pipelines & Search Visibility',
-        tagline: 'Your brand looks sharp and shows up every single day.',
+        id: 'content-web',
+        shortLabel: 'Videos & Websites',
+        kicker: 'Show up every day',
+        title: 'Daily AI Videos, Websites & Ads',
+        hook: 'Look sharp online without hiring a media crew.',
         description:
-            'We build fast, conversion-ready websites and run automated daily AI video and social content pipelines — paired with ongoing SEO and Meta Ads so your business stays visible while you focus on delivery.',
-        webp: rioWebp,
-        png: rioPng,
-        alt: CHARACTER_MEDIA.rio.alt,
-        accent: 'text-orange-600 dark:text-orange-400',
-        badgeBg: 'bg-orange-500/10 border-orange-500/20 text-orange-700 dark:text-orange-300',
+            'We build fast company websites and run daily AI video pipelines, local Chennai SEO, and Meta Ads — so your brand stays active every single day while you run your business.',
+        characterKey: 'director',
+        propKey: 'propCamera',
         capabilities: [
-            'High-conversion company websites & custom ordering hubs',
-            'Automated daily AI video & social media content pipelines',
-            'Local SEO, Google visibility & Meta Ads campaign execution',
-            'Brand visuals, executive pitch decks & creative direction'
+            'Fast websites & custom online ordering stores',
+            'Daily AI reels & social posts made on autopilot',
+            'Google visibility, local SEO & Meta Ads',
+            'Clean brand visuals & pitch decks'
         ],
-        provenWith: 'Active with NAS Design & Construction and Your Huckleberry'
+        provenWith: 'Live right now for NAS Design & Construction and Your Huckleberry'
     },
     {
-        id: 'jax',
-        name: 'Jax',
-        role: 'Leads, Pitching & Conversion Wing',
-        wingTitle: 'Client Pitching, Outreach & Sales Automation',
-        tagline: 'We find your ideal buyers, pitch them, and follow up nonstop.',
+        id: 'leads-pitching',
+        shortLabel: 'Leads & WhatsApp',
+        kicker: 'Turn views into buyers',
+        title: 'Client Pitching & WhatsApp Sales',
+        hook: 'Find real buyers, pitch them daily, and never miss a reply.',
         description:
-            'Stop chasing inquiries manually or letting hot leads go cold. We wire automated prospecting, personalized client pitching, WhatsApp Business API conversations, and CRM follow-ups that turn attention into booked sales.',
-        webp: jaxWebp,
-        png: jaxPng,
-        alt: CHARACTER_MEDIA.jax.alt,
-        accent: 'text-slate-900 dark:text-white',
-        badgeBg: 'bg-slate-900/10 dark:bg-white/10 border-slate-900/20 dark:border-white/20 text-slate-900 dark:text-white',
+            'Stop chasing inquiries late at night or letting warm leads go cold. We set up daily client pitching, instant Tamil & English WhatsApp replies, and clean follow-ups that actually close deals.',
+        characterKey: 'pitchLead',
+        propKey: 'propMegaphone',
         capabilities: [
-            'Verified B2B lead discovery & tailored daily client pitching',
-            'WhatsApp Business API & Tamil/English AI sales assistants',
-            'Instant inquiry follow-up & automated quote generation',
-            'CRM pipeline automation & conversion tracking'
+            'Finding verified local & B2B buyers',
+            'Automated daily client pitching & follow-ups',
+            'WhatsApp Business API replies in Tamil & English',
+            '60-second quotes & simple lead tracking'
         ],
-        provenWith: 'Active with Your Huckleberry & internal Slice outreach engines'
+        provenWith: 'Live right now for Your Huckleberry & active Chennai outreach flows'
     },
     {
-        id: 'arlo',
-        name: 'Arlo',
-        role: 'Operations, AI & Deep Tech Wing',
-        wingTitle: 'Multi-Team Process Automation & Internal Systems',
-        tagline: 'We audit every division and eliminate repetitive manual work.',
+        id: 'team-ops',
+        shortLabel: 'Team Ops & AI',
+        kicker: 'Kill boring office chores',
+        title: 'Multi-Team Work & Internal AI',
+        hook: 'Take manual copy-pasting off your staff’s plate.',
         description:
-            'We plug directly into your teams — Planning, Design, BOQ, Accounts, HR, or Operations — map the manual bottlenecks draining hours each week, and engineer reliable internal software and private AI tools.',
-        webp: arloWebp,
-        png: arloPng,
-        alt: CHARACTER_MEDIA.arlo.alt,
-        accent: 'text-emerald-700 dark:text-emerald-400',
-        badgeBg: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-700 dark:text-emerald-300',
+            'We sit with your actual teams — Planning, Design, BOQ, Accounts, HR, or Ops — find what eats up hours every week, and build simple internal tools and automations that run quietly in the background.',
+        characterKey: 'laptopOps',
+        propKey: 'propGears',
         capabilities: [
-            'End-to-end workflow audits across every company department',
-            'BOQ, design, accounts, HR & multi-team process automation',
-            'Custom dashboards, trading ERPs, document OCR & internal portals',
-            'Private cloud or offline local AI tools owned by your company'
+            'Hands-on workflow audit across every department',
+            'BOQ, Excel, PDF bills, accounts & HR automation',
+            'Custom dashboards, trading ERPs & internal portals',
+            'Private AI tools that keep company files safe'
         ],
-        provenWith: 'Embedded 6+ months across LiteLab’s 35-person practice'
+        provenWith: 'Running 6+ months across LiteLab’s 35-person lighting practice'
+    }
+];
+
+export interface PainPointOption {
+    id: string;
+    label: string;
+    track: TrackId;
+    thirtyDayFix: string;
+    partnerId: string;
+}
+
+export const PAIN_POINT_OPTIONS: PainPointOption[] = [
+    {
+        id: 'daily-videos',
+        label: 'Posting reels every day',
+        track: 'content-web',
+        thirtyDayFix: 'Build your AI video pipeline so fresh branded reels ship every single day.',
+        partnerId: 'nas-design'
+    },
+    {
+        id: 'slow-site',
+        label: 'Outdated website or store',
+        track: 'content-web',
+        thirtyDayFix: 'Launch a fast, mobile-first website or store built to turn visitors into WhatsApp calls.',
+        partnerId: 'your-huckleberry'
+    },
+    {
+        id: 'client-pitching',
+        label: 'Finding & pitching clients',
+        track: 'leads-pitching',
+        thirtyDayFix: 'Find real buyers in your niche and run personal outreach every week without manual chasing.',
+        partnerId: 'your-huckleberry'
+    },
+    {
+        id: 'whatsapp-chaos',
+        label: 'Slow WhatsApp follow-ups',
+        track: 'leads-pitching',
+        thirtyDayFix: 'Wire instant Tamil/English WhatsApp replies & order capture so hot inquiries never cool off.',
+        partnerId: 'your-huckleberry'
+    },
+    {
+        id: 'boq-excel',
+        label: 'Manual BOQ & Excel work',
+        track: 'team-ops',
+        thirtyDayFix: 'Turn messy PDFs, quotes, and BOQ sheets into fast, repeatable automated workflows.',
+        partnerId: 'litelab'
+    },
+    {
+        id: 'accounts-hr',
+        label: 'Accounts, HR & mail chores',
+        track: 'team-ops',
+        thirtyDayFix: 'Connect mail, billing, and team updates so your staff stops typing the same info twice.',
+        partnerId: 'litelab'
+    },
+    {
+        id: 'seo-ads',
+        label: 'Google ranking & Meta Ads',
+        track: 'content-web',
+        thirtyDayFix: 'Fix your Chennai Google visibility and connect clean Meta Ads straight to WhatsApp.',
+        partnerId: 'nas-design'
+    }
+];
+
+export const BEFORE_AFTER_SCENES = [
+    {
+        label: 'Content',
+        before: 'Last Instagram post was 3 weeks ago because nobody had time to shoot or edit.',
+        after: 'Fresh AI-built reels and posts go out every single day on schedule.'
+    },
+    {
+        label: 'New Leads',
+        before: 'Someone messaged at 8 PM, got a reply next afternoon, and already booked a competitor.',
+        after: 'Instant WhatsApp reply in seconds + polite automatic follow-up until they book.'
+    },
+    {
+        label: 'Office Work',
+        before: 'Staff spending 3 hours copying numbers between PDFs, emails, and Excel sheets.',
+        after: 'Tools read files, update sheets, and draft quotes in under a minute.'
+    },
+    {
+        label: 'Tech Support',
+        before: 'Calling 4 different freelancers and hearing "that’s not my part" whenever something breaks.',
+        after: 'One Chennai studio on WhatsApp that owns the whole technical side every month.'
     }
 ];
 
 export interface ActivePartner {
     id: string;
     name: string;
+    shortName: string;
     industry: string;
     location: string;
-    engagementType: string;
     tenure: string;
     logo: string;
     url: string;
     summary: string;
     whatWeRun: string[];
-    outcome: string;
-    wingsUsed: ('Rio' | 'Jax' | 'Arlo')[];
+    scopeTags: string[];
+    characterKey: keyof typeof STUDIO_VISUALS;
+    propKey: keyof typeof STUDIO_VISUALS;
 }
 
 export const ACTIVE_PARTNERS: ActivePartner[] = [
     {
         id: 'litelab',
         name: 'LiteLab Design Consultants LLP',
-        industry: 'International Architectural Lighting Consultancy',
+        shortName: 'LiteLab',
+        industry: 'Architectural Lighting Consultancy (~35 people)',
         location: 'Chennai · Bengaluru · Hyderabad · Dubai · Milan · Colombo',
-        engagementType: 'Embedded Multi-Team AI & Automation Wing',
-        tenure: '6+ Months Active Partner',
+        tenure: '6+ Months Together',
         logo: litelabLogo,
         url: 'https://www.litelab.in/',
         summary:
-            'Embedded directly inside a ~35-person international lighting design practice spanning Planning, Design, BOQ, Content Creation, Accounts, and HR.',
+            'We work directly inside their 35-person lighting practice — sitting with Planning, Design, BOQ, Content, Accounts, and HR to automate slow manual work across 3 teams.',
         whatWeRun: [
-            'Automated workflows across 3 distinct internal project teams',
-            'Built multiple bespoke internal solutions spanning BOQ, design coordination, content, accounts & HR',
-            'Ongoing weekly embedded tech leadership and process optimization'
+            'Automated day-to-day workflows across 3 separate project teams',
+            'Built custom internal tools for BOQ, design handoffs, mail, accounts & HR',
+            'Ongoing weekly tech support as their teams keep growing'
         ],
-        outcome:
-            'Continuous multi-division automation without hiring a full-time internal engineering department.',
-        wingsUsed: ['Arlo', 'Rio', 'Jax']
+        scopeTags: ['Team Automation', 'Internal Tools', 'Multi-Division'],
+        characterKey: 'laptopOps',
+        propKey: 'propGears'
     },
     {
         id: 'nas-design',
         name: 'NAS Design & Construction',
-        industry: 'Architecture & Turnkey Civil Engineering',
+        shortName: 'NAS Design',
+        industry: 'Architecture & Turnkey Civil Studio',
         location: 'Nungambakkam, Chennai',
-        engagementType: 'Web Platform + Daily AI Content Wing',
-        tenure: 'Active Partner · Expanding Retainer',
+        tenure: 'Active · Expanding Monthly',
         logo: nasLogo,
         url: 'https://nasdesignconstruction.com/',
         summary:
-            'Built their full digital presence and deployed an automated daily AI video and content creation pipeline publishing consistently across channels every day.',
+            'We built their main website and run their daily AI video pipeline — publishing fresh videos every single day so buyers constantly see their work.',
         whatWeRun: [
-            'Designed and engineered their flagship architecture & construction website',
-            'Built and operate an end-to-end daily AI video & social content production pipeline',
-            'Expanding monthly capacity with additional dedicated creative & tech execution'
+            'Designed and launched their architecture & construction website',
+            'Built and operate an automated daily AI video & social pipeline',
+            'Expanding our monthly scope together right after Month 1'
         ],
-        outcome:
-            'Daily, consistent brand video output on autopilot — driving client expansion after Month 1.',
-        wingsUsed: ['Rio', 'Arlo']
+        scopeTags: ['Website', 'Daily AI Video', 'Growth'],
+        characterKey: 'director',
+        propKey: 'propCamera'
     },
     {
         id: 'your-huckleberry',
         name: 'Your Huckleberry',
-        industry: 'Boutique 100% Eggless Patisserie & Cloud Kitchen',
+        shortName: 'Your Huckleberry',
+        industry: '100% Eggless Patisserie & Cake Kitchen',
         location: 'Nungambakkam & Thousand Lights, Chennai',
-        engagementType: 'Web, SEO, Client Pitching & Ads Growth Wing',
-        tenure: 'Active Partner · Expanding to Meta Ads',
+        tenure: 'Active · Adding Meta Ads',
         logo: huckleberryLogo,
         url: 'https://yourhuckleberry.in/',
         summary:
-            'Replaced scattered manual DM orders with a custom ordering storefront, paired with continuous SEO, automated client pitching, and upcoming Meta Ads campaigns.',
+            'Moved them off messy Instagram DM ordering onto a crisp custom store at yourhuckleberry.in, paired with local SEO, automated client pitching, and upcoming Meta Ads.',
         whatWeRun: [
-            'Custom brand website and cake ordering experience at yourhuckleberry.in',
-            'Ongoing local SEO optimization and automated B2B/event client pitching',
-            'Transitioning into full monthly growth management including Meta Ads campaigns'
+            'Custom cake ordering storefront built for fast mobile browsing',
+            'Ongoing Chennai local SEO & automated B2B/event client pitching',
+            'Stepping into full monthly growth + Meta Ads campaigns'
         ],
-        outcome:
-            'A complete outsourced digital growth wing handling web, search, outreach, and paid acquisition under one roof.',
-        wingsUsed: ['Rio', 'Jax']
+        scopeTags: ['Ordering Store', 'Local SEO', 'Pitching & Ads'],
+        characterKey: 'pitchLead',
+        propKey: 'propMegaphone'
     }
 ];
 
@@ -214,8 +367,8 @@ export const PAST_BUILDS: PastBuild[] = [
         id: 'sree-ambal',
         client: 'Sree Ambal Catering',
         vertical: 'Hospitality & Events',
-        deliverable: 'Offline-First Banquet Inventory PWA',
-        summary: 'Bilingual Tamil & English stock catalog that works reliably inside remote wedding halls with zero mobile signal.',
+        deliverable: 'Offline Banquet Inventory App',
+        summary: 'Tamil & English stock app that keeps working inside wedding halls with zero mobile signal.',
         logo: sreeAmbalLogo,
         liveUrl: 'https://a-generative-slice.github.io/sree-ambal-inventory/',
         caseStudyPath: '/insights/sree-ambal-catering/'
@@ -223,9 +376,9 @@ export const PAST_BUILDS: PastBuild[] = [
     {
         id: 'rose-chemicals',
         client: 'Rose Chemicals',
-        vertical: 'Industrial B2B Distribution',
-        deliverable: 'B2B Portal + Sarvam AI WhatsApp Ordering',
-        summary: 'Replaced manual phone-order dictation with local-language conversational WhatsApp ordering into a single live queue.',
+        vertical: 'B2B Distribution',
+        deliverable: 'Portal + Tamil WhatsApp Ordering',
+        summary: 'Replaced manual phone-call order writing with local-language WhatsApp ordering.',
         logo: roseChemicalsLogo,
         liveUrl: 'https://rosechemicals.in/',
         caseStudyPath: '/insights/rose-chemicals/'
@@ -233,123 +386,120 @@ export const PAST_BUILDS: PastBuild[] = [
     {
         id: 'arusuvai-arasu',
         client: 'Arusuvai Arasu',
-        vertical: 'Wedding & Banquet Catering',
-        deliverable: '60-Second Automated Quote Generator',
-        summary: 'Cut banquet proposal turnaround from 48 hours of manual calculation down to a branded PDF in under a minute.',
+        vertical: 'Wedding Catering',
+        deliverable: '60-Second Quote Builder',
+        summary: 'Cut wedding proposal turnaround from 2 days of manual math down to one minute.',
         liveUrl: 'https://a-generative-slice.github.io/arusuvaiarasu/'
     },
     {
         id: 'project-mald',
         client: 'Project Mald',
-        vertical: 'Wholesale Trading ERP',
-        deliverable: 'Vision-OCR Invoice & Multi-Currency ERP',
-        summary: 'Automated invoice reading, multi-godown stock tracking, multi-currency FX (MVR/USD/EUR), and credit follow-ups.',
+        vertical: 'Wholesale Trading',
+        deliverable: 'Bill-Reading Multi-Currency ERP',
+        summary: 'Auto-reads supplier bills, tracks stock across godowns, and manages MVR/USD/EUR accounts.',
         liveUrl: 'https://github.com/A-Generative-Slice/ProjectMald'
     },
     {
         id: 'nas-internationals',
         client: 'NAS Internationals',
-        vertical: 'Travel & Global Visa Advisory',
-        deliverable: 'AI Document Verification & Client Portal',
-        summary: 'Pre-flight AI document auditing and self-serve milestone tracking for international visa applicants.',
+        vertical: 'Travel & Visa Advisory',
+        deliverable: 'AI Document Check Portal',
+        summary: 'Catches missing visa paperwork early and lets travelers track status themselves.',
         liveUrl: 'https://nasinternationals.com/'
     },
     {
         id: 'velvet-trunk',
         client: 'Velvet Trunk',
-        vertical: 'Luxury Pop-Up Exhibitions',
-        deliverable: 'Interactive Floorplan Stall Booking',
-        summary: 'Visual SVG stall reservation system with instant automated vendor invoicing and zero double-bookings.',
+        vertical: 'Pop-Up Exhibitions',
+        deliverable: 'Interactive Floorplan Booking',
+        summary: 'Tap-to-book exhibition stall map with instant vendor invoices and zero double-bookings.',
         liveUrl: 'https://a-generative-slice.github.io/VelvetTrunk/'
     }
 ];
 
 export const COMPARISON_ROWS = [
     {
-        dimension: 'How It Starts',
-        inHouse: 'Months of hiring, interviews, onboarding & trial-and-error',
-        oneOffAgency: 'Quick sales pitch for one isolated project',
-        aiWing: 'Free deep business audit across your real workflows & pain points'
+        dimension: 'Getting Started',
+        inHouse: 'Months of hiring, interviews & training',
+        oneOffAgency: 'Quick pitch for one small project',
+        aiWing: 'Free hands-on walk-through of your real daily headaches'
     },
     {
-        dimension: 'What Gets Covered',
-        inHouse: 'Need 3–4 separate hires (Dev, AI, Content, Marketing)',
-        oneOffAgency: 'Only one silo — website OR ads OR a single script',
-        aiWing: 'Your entire technical wing: Content, Leads, Pitching, Web & Internal Automation'
+        dimension: 'What Gets Handled',
+        inHouse: 'Need 3–4 salaries (Dev, Video, Marketing, Ops)',
+        oneOffAgency: 'Only one piece — a website OR ads, never both',
+        aiWing: 'Daily videos, websites, pitching, WhatsApp & team automation'
     },
     {
-        dimension: 'After Launch',
-        inHouse: 'High salary overhead and attrition risk if staff quit',
-        oneOffAgency: 'Project delivered, invoice cleared, agency disappears',
-        aiWing: 'Embedded every month — maintaining, optimizing & automating the next bottleneck'
+        dimension: 'After Month 1',
+        inHouse: 'High payroll & risk of staff leaving',
+        oneOffAgency: 'Invoice paid, agency disappears',
+        aiWing: 'We stay every month — tuning, running & fixing the next bottleneck'
     },
     {
-        dimension: 'Speed to Real Impact',
-        inHouse: 'Slow ramp-up while building tools from scratch',
-        oneOffAgency: 'Long approval chains and account-manager delays',
-        aiWing: 'Powered by our battle-tested Slice engines so live systems ship in weeks'
+        dimension: 'Who You Talk To',
+        inHouse: 'You manage and coordinate everyone yourself',
+        oneOffAgency: 'Finger-pointing between 3 separate vendors',
+        aiWing: 'Directly Mohammed & our Chennai studio on phone or WhatsApp'
     },
     {
-        dimension: 'Accountability',
-        inHouse: 'You manage, supervise, and coordinate every specialist',
-        oneOffAgency: 'Blame games between your web vendor, ads vendor & IT guy',
-        aiWing: 'One founder-led Chennai team directly accountable on phone & WhatsApp'
-    },
-    {
-        dimension: 'Ownership & Transparency',
-        inHouse: 'Knowledge leaves when key employees resign',
-        oneOffAgency: 'Often locked behind agency accounts or opaque code',
-        aiWing: 'Clean documentation, full code & account ownership, zero black boxes'
+        dimension: 'Ownership',
+        inHouse: 'Knowledge walks out when employees quit',
+        oneOffAgency: 'Often stuck inside agency accounts',
+        aiWing: '100% yours — domains, code, ad accounts & data stay with you'
     }
 ];
 
 export const PROCESS_STEPS = [
     {
         step: '01',
-        title: 'Free Deep Business Audit',
-        subtitle: 'We study how your company actually runs',
+        title: 'Free Walk-Through',
+        subtitle: 'Zero sales pressure',
         description:
-            'We sit down with you — in person in Chennai or on a call — and inspect every bottleneck: slow content, dropped leads, manual BOQ/invoicing, WhatsApp chaos, or disconnected spreadsheets. Zero sales pressure.'
+            'We meet in Chennai or hop on a quick call, look at how your team actually works day to day, and point out the 2–3 things wasting the most time or losing leads.',
+        characterKey: 'audit' as keyof typeof STUDIO_VISUALS
     },
     {
         step: '02',
-        title: 'First 30-Day Quick Wins',
-        subtitle: 'Immediate relief on your highest pain point',
+        title: 'First 30-Day Win',
+        subtitle: 'Real relief fast',
         description:
-            'Instead of a six-month theoretical roadmap, we tackle the single workflow hurting you most first — whether that is daily AI video content, automated client pitching, a high-converting site, or internal team automation.'
+            'No six-month theory decks. We fix the single biggest headache first — whether that is daily reels, a fast website, WhatsApp pitching, or automating Excel/BOQ sheets.',
+        characterKey: 'fixer' as keyof typeof STUDIO_VISUALS
     },
     {
         step: '03',
-        title: 'Your Permanent Monthly AI Wing',
-        subtitle: 'Continuous automation across every division',
+        title: 'Your Monthly Tech Wing',
+        subtitle: 'We stay & keep building',
         description:
-            'Every month we stay embedded as your dedicated technical department — expanding into new teams, running campaigns, refining AI pipelines, and keeping every system sharp as your business grows.'
+            'Every month we stay plugged into your business — keeping your content, ads, and tools running smoothly while automating the next slow task on your list.',
+        characterKey: 'coffeeWave' as keyof typeof STUDIO_VISUALS
     }
 ];
 
 export const HOME_FAQS = [
     {
-        q: 'What does "Dedicated AI & Tech Wing" actually mean for my company?',
-        a: 'Instead of hiring separate people for content creation, lead generation, website management, and internal automation — or dealing with agencies that build one project and vanish — A Generative Slice plugs into your company as your permanent outsourced technical wing on a stable monthly engagement. We continuously audit your processes, automate manual work, run your digital growth pipelines, and maintain everything end to end.'
+        q: 'Wait — what do you actually do for my company every month?',
+        a: 'Think of us as your own tech and AI department without hiring four full-time staff. Depending on what your business needs most, we run your daily AI videos, website, SEO, Meta Ads, client pitching, WhatsApp follow-ups, and internal team automations — and stay reachable every week.'
     },
     {
-        q: 'What types of companies work best with A Generative Slice?',
-        a: 'Established, growing businesses (typically 5 to 50+ people) with real daily operational pain points and no full-time internal AI department. Our active partners span international architectural lighting consultancies (LiteLab), architecture and construction studios (NAS Design & Construction), and boutique F&B brands (Your Huckleberry), alongside hospitality, manufacturing, and distribution firms across Chennai and beyond.'
+        q: 'What kind of businesses work best with A Generative Slice?',
+        a: 'Growing businesses (usually 5 to 50+ people) that have real daily headaches — too much manual paperwork, inconsistent marketing, or missed leads — and don’t want to build a whole tech team from scratch. Right now we work monthly with an international lighting studio (LiteLab), an architecture & construction firm (NAS Design), and a boutique patisserie (Your Huckleberry).'
     },
     {
-        q: 'Do you only automate internal work, or do you also handle content, leads, and marketing?',
-        a: 'We cover the entire technical and digital growth side of your company under three coordinated wings: Brand, Websites & Daily AI Content (Rio), Lead Generation, Client Pitching & Conversion Automation (Jax), and Multi-Team Internal Operations & Deep Tech (Arlo). You can start with the one wing you need most today and expand as we prove results.'
+        q: 'Do my staff or I need to understand AI or coding?',
+        a: 'Zero. We talk plain everyday English (and Tamil whenever you prefer). Everything we set up is dead-simple for your team to use on WhatsApp, Excel, or a clean browser screen — and if anything ever needs a tweak, you just message us.'
     },
     {
-        q: 'Do I or my staff need to know coding or AI tools to work with you?',
-        a: 'Not at all. We speak plain business English (and Tamil when helpful), build dead-simple dashboards and WhatsApp workflows your existing team can run effortlessly, and stay reachable directly on phone and WhatsApp whenever anything needs tweaking.'
+        q: 'Why don’t you put fixed prices on the website?',
+        a: 'Because a 35-person lighting firm automating 3 internal teams needs something totally different from a bakery running daily videos and Meta Ads. We do a free walk-through first, see your exact goals, and share a clear monthly plan privately so you only pay for what actually moves the needle.'
     },
     {
-        q: 'How does the free Business AI Audit work — and how do you structure retainers?',
-        a: 'First, we spend a free consultation understanding your divisions, daily bottlenecks, and growth goals. Because every company’s size and pain points are completely different, we never publish rigid cookie-cutter price tags — instead, we present a clear, tailored monthly partnership plan privately after the audit so you only commit when the value is unmistakable.'
+        q: 'Can we start with just one problem first?',
+        a: '100%. Almost every partner starts with one clear win — like daily videos or fixing a messy team process — sees it work in Month 1, and expands from there.'
     },
     {
-        q: 'Who owns our website, data, accounts, and custom automations?',
-        a: 'You do. Every domain, ad account, database, and bespoke system we build for your business stays under your control with clear documentation and NDA protection. We keep partners long-term because we deliver measurable monthly value — never through lock-in.'
+        q: 'Who owns our website, ad accounts, and tools?',
+        a: 'You do. Every domain, ad account, spreadsheet, and custom tool stays under your name with NDA protection. You stay with us because the monthly work is worth it — never because you’re locked in.'
     }
 ];

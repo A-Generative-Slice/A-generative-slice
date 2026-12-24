@@ -128,22 +128,19 @@ export const CareersSection = () => {
     };
 
     return (
-        <section className="pt-28 pb-24 sm:pt-32 sm:pb-28 px-5 sm:px-8 lg:px-12 bg-[var(--paper)]">
+        <section className="pt-24 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[var(--paper)]">
             <div className="max-w-4xl mx-auto">
-                <div className="pb-10 mb-12 border-b border-[var(--rule-strong)]">
-                    <div className="inline-flex items-center gap-2 font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-4">
+                <div className="pb-8 mb-10 border-b border-[var(--rule)]">
+                    <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[var(--signal)] mb-3">
                         <Briefcase className="w-3.5 h-3.5" aria-hidden="true" />
                         Careers · Chennai Studio
                     </div>
-                    <h1 className="display-hero font-extrabold text-[var(--ink)] mb-5">
-                        Join our embedded{' '}
-                        <em className="font-editorial italic font-normal text-[var(--signal)]">
-                            AI &amp; Tech Wing
-                        </em>{' '}
-                        team.
+                    <h1 className="display-hero font-extrabold text-[var(--ink)] mb-4">
+                        Build real systems inside{' '}
+                        <span className="text-[var(--signal)]">real companies.</span>
                     </h1>
                     <p className="text-[var(--ink-secondary)] text-base sm:text-lg max-w-2xl">
-                        We hire high-agency builders, automators, and creative technologists who want to work on real client companies from day one.
+                        We hire builders, automators, and creative thinkers who want hands-on ownership from day one.
                     </p>
                 </div>
 

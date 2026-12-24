@@ -176,34 +176,34 @@ export const ProductsSection = () => {
     );
 
     return (
-        <section id="products" className="pt-28 pb-24 sm:pt-32 sm:pb-28 px-5 sm:px-8 lg:px-12 bg-[var(--paper)]">
-            <div className="max-w-[1380px] mx-auto">
+        <section id="products" className="pt-24 pb-20 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-10 bg-[var(--paper)]">
+            <div className="max-w-7xl mx-auto">
                 {/* Header */}
-                <div className="pb-12 mb-14 border-b border-[var(--rule-strong)] max-w-4xl">
-                    <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--signal)] mb-4">
-                        In-House Technology Stack
+                <div className="pb-10 mb-12 border-b border-[var(--rule)] max-w-4xl">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--signal)] mb-3">
+                        In-House Tools
                     </p>
-                    <h1 className="display-hero font-extrabold text-[var(--ink)] mb-5">
+                    <h1 className="display-hero font-extrabold text-[var(--ink)] mb-4">
                         The Slice Suite —{' '}
-                        <em className="font-editorial italic font-normal text-[var(--signal)]">
-                            internal engines
-                        </em>{' '}
-                        powering every AI Wing.
+                        <span className="text-[var(--signal)]">
+                            in-house engines
+                        </span>{' '}
+                        behind our speed.
                     </h1>
                     <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
-                        Why does our Dedicated AI Wing move faster than traditional agencies? Because we already built and battle-tested seven proprietary automation engines that we deploy directly inside our partner companies.
+                        Why can we ship automations in weeks instead of months? Because we already built seven in-house engines that plug straight into client companies.
                     </p>
                 </div>
 
                 {/* 7 Flagship Engines */}
-                <h2 className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)] mb-6">
-                    Seven Proprietary Automation &amp; Product Engines
+                <h2 className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)] mb-5">
+                    Seven In-House Automation Engines
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[var(--rule)] mb-20">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-20">
                     {sliceProducts.map((product, idx) => (
                         <article
                             key={product.id}
-                            className={`border-r border-b border-[var(--rule)] bg-[var(--paper-elevated)] p-7 sm:p-8 flex flex-col justify-between hover:border-[var(--signal)] transition-colors ${
+                            className={`rounded-3xl border border-[var(--rule)] bg-[var(--paper-elevated)] p-7 sm:p-8 flex flex-col justify-between hover:border-[var(--signal)] transition-colors ${
                                 idx === 0 ? 'md:col-span-2' : ''
                             }`}
                         >

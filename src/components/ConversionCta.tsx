@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Phone } from 'lucide-react';
+import { ArrowRight, MessageCircle, Phone } from 'lucide-react';
 import { companyContacts } from '../data/config';
+import { STUDIO_VISUALS } from '../data/aiWingData';
 
 interface ConversionCtaProps {
     eyebrow?: string;
@@ -8,53 +9,57 @@ interface ConversionCtaProps {
     text?: string;
 }
 
-/* Shared editorial studio CTA band used across Chennai hubs, insights, and inner pages. */
 export const ConversionCta = ({
-    eyebrow = 'Free Business AI Audit · Dedicated Monthly AI Wing · Chennai Studio',
-    title = 'Ready to plug in your dedicated AI & Tech Wing?',
-    text = 'Tell us the manual bottlenecks, content gaps, or lead follow-ups slowing your company down. Start with a free audit and get a clear monthly plan tailored to your team.'
+    eyebrow = 'Free First Walk-Through · Chennai Studio',
+    title = 'Ready to hand off your company’s tech & AI?',
+    text = 'Tell us what slows your team down — daily videos, lead follow-ups, or messy spreadsheets. Start with a quick free walk-through.'
 }: ConversionCtaProps) => {
     return (
-        <section className="surface-obsidian border border-[var(--obsidian-rule)] p-8 sm:p-12 lg:p-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <section className="rounded-3xl surface-obsidian p-7 sm:p-10 lg:p-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-7">
-                    <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#FF5C00] mb-4">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#FF5C00] mb-2">
                         {eyebrow}
                     </p>
-                    <h2 className="display-section font-extrabold text-[var(--obsidian-ink)] mb-4">
-                        {title}
-                    </h2>
-                    <p className="text-sm sm:text-base text-[var(--obsidian-muted)] leading-relaxed max-w-[54ch]">
+                    <h2 className="display-section font-extrabold text-white mb-3">{title}</h2>
+                    <p className="text-sm sm:text-base text-[var(--obsidian-muted)] leading-relaxed max-w-xl mb-6">
                         {text}
                     </p>
-                </div>
-
-                <div className="lg:col-span-5 flex flex-col gap-3">
-                    <Link to="/contact/" className="studio-btn-signal w-full">
-                        Book a Free AI Audit
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="flex flex-wrap gap-3">
+                        <Link to="/contact/" className="studio-btn-signal">
+                            Book Free Walk-Through
+                            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
                         <a
                             href={companyContacts.whatsappAuditUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 border border-[var(--obsidian-rule)] text-[var(--obsidian-ink)] hover:border-[#FF5C00] hover:text-[#FF5C00] text-xs font-mono-label uppercase tracking-[0.1em] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 min-h-[50px] px-5 py-3 rounded-xl border border-white/20 text-white text-sm font-bold hover:border-[#FF5C00] hover:text-[#FF5C00] transition-colors"
                         >
-                            WhatsApp Us
-                            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                            WhatsApp
                         </a>
                         <a
                             href={companyContacts.phones.telHref}
-                            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 border border-[var(--obsidian-rule)] text-[var(--obsidian-ink)] hover:border-[#FF5C00] hover:text-[#FF5C00] text-xs font-mono-label uppercase tracking-[0.1em] transition-colors"
+                            className="inline-flex items-center justify-center gap-2 min-h-[50px] px-5 py-3 rounded-xl border border-white/20 text-white text-sm font-bold hover:border-[#FF5C00] hover:text-[#FF5C00] transition-colors"
                         >
-                            <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                            <Phone className="w-4 h-4" aria-hidden="true" />
                             {companyContacts.phones.primary}
                         </a>
                     </div>
-                    <p className="font-mono-label text-[10px] uppercase tracking-[0.12em] text-[var(--obsidian-muted)] pt-2">
-                        {companyContacts.address.line1}, {companyContacts.address.area} · {companyContacts.address.stateZip}
-                    </p>
+                </div>
+                <div className="lg:col-span-5 flex justify-center">
+                    <picture className="block w-40 sm:w-48 animate-prop-float">
+                        <source srcSet={STUDIO_VISUALS.propRocket.webp} type="image/webp" />
+                        <img
+                            src={STUDIO_VISUALS.propRocket.png}
+                            alt={STUDIO_VISUALS.propRocket.alt}
+                            width={STUDIO_VISUALS.propRocket.width}
+                            height={STUDIO_VISUALS.propRocket.height}
+                            loading="lazy"
+                            className="w-full h-auto object-contain"
+                        />
+                    </picture>
                 </div>
             </div>
         </section>

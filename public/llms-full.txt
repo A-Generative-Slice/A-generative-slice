@@ -18,19 +18,19 @@
   - Scope is tailored privately to each company’s divisions and pain points (no rigid public price tiers).
   - Clients retain full ownership of their domains, accounts, code, and data.
 
-## 2. Three Specialist Divisions of Our AI Wing
-1. **Rio — Brand, Website & Daily AI Content Wing**:
-   - High-conversion business websites & ordering portals
-   - Automated daily AI video and social content pipelines
-   - Ongoing SEO, local Chennai visibility, and Meta Ads campaign execution
-2. **Jax — Lead Generation, Client Pitching & Conversion Wing**:
-   - Verified B2B lead discovery and personalized daily client pitching
-   - WhatsApp Business API and bilingual Tamil/English conversion assistants
-   - Instant lead follow-up, quote generation, and CRM pipeline routing
-3. **Arlo — Internal Operations & Deep Tech Wing**:
-   - Full-company process audits across Planning, Design, BOQ, Accounts, HR, and Operations
-   - Multi-team workflow automation and internal business applications
-   - Custom ERPs, vision-OCR document processing, and private/offline AI systems
+## 2. Three Core Areas Our Monthly AI Wing Runs
+1. **Content, Websites & Growth**:
+   - Fast company websites & custom ordering stores
+   - Daily AI video and social media content pipelines
+   - Local Chennai SEO, Google visibility, and Meta Ads
+2. **Leads, Client Pitching & Sales Follow-Up**:
+   - Finding verified B2B/local buyers and automated daily pitching
+   - WhatsApp Business API and Tamil/English sales reply flows
+   - Instant inquiry follow-ups, quote generation, and CRM tracking
+3. **Team Operations & Internal Automation**:
+   - Hands-on audits across Planning, Design, BOQ, Accounts, HR, and Operations
+   - Multi-team workflow automation and custom internal tools
+   - Trading ERPs, document OCR, and private/offline AI tools
 
 ## 3. Active Monthly AI Wing Partners
 1. **LiteLab Design Consultants LLP** (https://www.litelab.in/):

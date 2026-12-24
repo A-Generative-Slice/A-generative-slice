@@ -348,7 +348,7 @@ export const ChennaiHubPage = () => {
                                 <p className="text-xs font-bold uppercase tracking-widest text-black/40 dark:text-white/40 mb-3">Areas we serve</p>
                                 <div className="flex flex-wrap gap-2">
                                     {AREAS.map((a) => (
-                                        <span key={a} className="px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-[#0a0a0a] text-xs font-semibold text-black/60 dark:text-white/60">
+                                        <span key={a} className="px-3 py-1.5 rounded-full border border-[var(--rule)] bg-[var(--paper)] text-xs font-semibold text-[var(--ink-secondary)]">
                                             {a}
                                         </span>
                                     ))}
