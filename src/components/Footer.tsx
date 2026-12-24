@@ -103,6 +103,17 @@ export const Footer = () => {
                                     {companyContacts.emails.primary}
                                 </a>
                             </p>
+                            <p className="pt-1">
+                                <a
+                                    href={companyContacts.googleReviewUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="editorial-link font-mono-label text-[11px] uppercase tracking-[0.1em] text-[var(--signal)]"
+                                >
+                                    Verified on Google · Leave a Review
+                                    <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                                </a>
+                            </p>
                         </address>
                     </div>
 

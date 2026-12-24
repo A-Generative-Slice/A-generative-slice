@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "sitemap": "node scripts/generate-sitemap.js",
+    "indexnow": "node scripts/ping-indexnow.js",
     "build": "tsc -b && node scripts/generate-sitemap.js && vite build && node scripts/generate-routes.js && cp dist/index.html dist/404.html && node scripts/prerender.js",
     "lint": "eslint .",
     "preview": "vite preview",

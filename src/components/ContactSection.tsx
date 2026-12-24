@@ -115,6 +115,22 @@ export const ContactSection = () => {
                                     {companyContacts.address.hours}
                                 </dd>
                             </div>
+                            <div className="py-4 flex items-baseline justify-between gap-4">
+                                <dt className="font-mono-label text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                                    Google Profile
+                                </dt>
+                                <dd className="text-right">
+                                    <a
+                                        href={companyContacts.googleReviewUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="editorial-link font-mono-label text-xs text-[var(--signal)]"
+                                    >
+                                        Leave a Google Review
+                                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                    </a>
+                                </dd>
+                            </div>
                         </dl>
 
                         <div className="w-full h-[240px] overflow-hidden border border-[var(--rule)]">

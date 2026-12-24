@@ -46,3 +46,8 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Ping IndexNow (Bing & ChatGPT Search)
+        continue-on-error: true
+        run: |
+          sleep 15
+          npm run indexnow

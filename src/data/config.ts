@@ -17,9 +17,9 @@ export const companyContacts = {
         encodeURIComponent(
             "Hi A Generative Slice! I'd like to book a free Business AI Audit to see how your dedicated AI Wing can help our company."
         ),
-    mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=' +
-        encodeURIComponent('No: 144, Valluvar Kottam High Rd, Nungambakkam, Chennai, Tamil Nadu 600034'),
+    googlePlaceId: 'ChIJe2hSqp1nUjoRsJ4PWE7ZEBs',
+    mapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJe2hSqp1nUjoRsJ4PWE7ZEBs',
+    googleReviewUrl: 'https://g.page/r/CbCeD1hO2RAbECE/review',
     address: {
         line1: 'No: 144, Valluvar Kottam High Rd',
         area: 'Nungambakkam, Chennai',
