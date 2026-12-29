@@ -38,17 +38,28 @@ export const companyContacts = {
 export const buildWhatsAppFallbackUrl = (summary: string) =>
     `${companyContacts.whatsappUrl}?text=${encodeURIComponent(summary)}`;
 
+const appsScriptUrl = (import.meta.env.VITE_APPS_SCRIPT_URL || '').trim();
+
 export const formConfig = {
     /**
      * Active lead submission provider.
-     * Options: 'web3forms' | 'supabase' | 'zoho_crm' | 'formspree' | 'emailjs'
+     * Automatically uses 'google_apps_script' when VITE_APPS_SCRIPT_URL is configured
+     * (free Zoho Mail forwarding + PDF attachments + Google Sheet/Drive backup).
+     * Options: 'google_apps_script' | 'web3forms' | 'supabase' | 'zoho_crm' | 'formspree' | 'emailjs'
      */
-    provider: 'web3forms' as 'supabase' | 'zoho_crm' | 'formspree' | 'web3forms' | 'emailjs',
+    provider: (appsScriptUrl ? 'google_apps_script' : 'web3forms') as
+        | 'google_apps_script'
+        | 'supabase'
+        | 'zoho_crm'
+        | 'formspree'
+        | 'web3forms'
+        | 'emailjs',
 
     businessEmail: companyContacts.emails.primary,
     founderEmail: companyContacts.emails.primary,
     mediaEmail: companyContacts.emails.primary,
 
+    appsScriptUrl,
     formspreeId: import.meta.env.VITE_FORMSPREE_ID || 'xdkogvnp',
     web3formsAccessKey: import.meta.env.VITE_WEB3FORMS_KEY || '562ef4ca-1ebd-4356-9173-fce4e646cc42',
 

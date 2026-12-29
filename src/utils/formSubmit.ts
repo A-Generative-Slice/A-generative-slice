@@ -28,6 +28,29 @@ export interface SubmitOptions {
     formType?: string;
 }
 
+const MAX_APPS_SCRIPT_FILE_BYTES = 10 * 1024 * 1024;
+
+const fileToBase64Payload = (field: string, file: File) =>
+    new Promise<{ field: string; filename: string; mimeType: string; base64: string }>((resolve, reject) => {
+        if (file.size > MAX_APPS_SCRIPT_FILE_BYTES) {
+            reject(new Error(`"${file.name}" exceeds the 10 MB upload limit.`));
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+            const result = typeof reader.result === 'string' ? reader.result : '';
+            const base64 = result.includes(',') ? result.split(',')[1] : result;
+            resolve({
+                field,
+                filename: file.name,
+                mimeType: file.type || 'application/pdf',
+                base64
+            });
+        };
+        reader.onerror = () => reject(new Error(`Could not read "${file.name}".`));
+        reader.readAsDataURL(file);
+    });
+
 export const submitForm = async (
     data: LeadFormData | FormData | Record<string, unknown>,
     options?: SubmitOptions
@@ -256,6 +279,61 @@ export const submitForm = async (
             return {
                 success: res.ok,
                 error: res.ok ? undefined : 'Email delivery service returned an error.'
+            };
+        }
+
+        // 6. Google Apps Script Provider (Free Zoho Mail + PDF Attachments + Sheet/Drive Backup)
+        if (provider === 'google_apps_script') {
+            if (!formConfig.appsScriptUrl) {
+                return { success: false, error: 'Google Apps Script endpoint is not configured.' };
+            }
+
+            const fields: Record<string, string> = {};
+            const fileEntries: Array<{ field: string; file: File }> = [];
+
+            if (payload instanceof FormData) {
+                payload.forEach((value, key) => {
+                    if (value instanceof File && value.size > 0) {
+                        fileEntries.push({ field: key, file: value });
+                    } else if (typeof value === 'string') {
+                        fields[key] = value;
+                    }
+                });
+            } else {
+                Object.entries(payload).forEach(([key, value]) => {
+                    if (value instanceof File && value.size > 0) {
+                        fileEntries.push({ field: key, file: value });
+                    } else if (value !== null && value !== undefined) {
+                        fields[key] = String(value);
+                    }
+                });
+            }
+
+            const files = await Promise.all(
+                fileEntries.map(({ field, file }) => fileToBase64Payload(field, file))
+            );
+
+            // Use text/plain to bypass CORS preflight on Google Apps Script web apps
+            const res = await fetch(formConfig.appsScriptUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                redirect: 'follow',
+                body: JSON.stringify({
+                    formType: metadata.formType,
+                    subject: metadata.subject,
+                    submittedAt: metadata.submittedAt,
+                    sourceUrl: metadata.sourceUrl,
+                    fields,
+                    files
+                })
+            });
+
+            const json = (await res.json().catch(() => null)) as { success?: boolean; error?: string } | null;
+            const ok = res.ok && json?.success === true;
+
+            return {
+                success: ok,
+                error: ok ? undefined : json?.error || 'Form delivery failed. Please message us on WhatsApp.'
             };
         }
 
