@@ -5,28 +5,28 @@ import { useJsonLd, faqPage } from '../utils/seo';
 
 const HOME_FAQS = [
     {
-        q: 'What do you actually run for my business every month?',
-        a: 'Think of us as your own AI and tech department without hiring four full-time roles. Depending on what hurts most, we run daily AI videos, your website, local SEO, Meta Ads, client pitching, WhatsApp follow-ups, and internal multi-team automations — and stay reachable every week.'
+        q: 'What do you actually do in a simple sentence?',
+        a: 'We step into your business like an extra tech and AI department. We find whatever eats the most hours every week, like PPT decks, Tally entries, daily reels, outreach emails, or order tracking, and build simple systems that run fast.'
     },
     {
-        q: 'What kind of companies work best with A Generative Slice?',
-        a: 'Growing businesses (typically 5 to 50+ people) with real daily headaches — inconsistent content, slow lead follow-ups, or staff stuck in repetitive Excel, PDF, and email work. Right now we work monthly with LiteLab Design Consultants, NAS Design & Construction, and Your Huckleberry.'
+        q: 'Can you share real examples of what you automate?',
+        a: 'At LiteLab Design Consultants, our PPT pipeline cut three people’s full-day deck work down to 20 minutes, and our Excel-to-Tally workflow compressed 15 days of manual entry into one prompt. At NAS Design & Construction, we publish one researched 2D or 3D reel daily and hit 20,000 reach in Month 1. At Your Huckleberry, we run their ordering website, kitchen admin panel, local SEO, and roughly 80 pitch emails a day.'
     },
     {
-        q: 'Do my staff or I need to understand AI or coding?',
-        a: 'Not at all. We work in plain English (and Tamil whenever your team prefers). Everything runs inside clean browser screens, WhatsApp, or your existing sheets — and when something needs a tweak, you just message us.'
+        q: 'I have zero clue about AI or coding. Can I still call you?',
+        a: 'Yes, please do. Calls are free and we genuinely enjoy explaining how things work in plain English or Tamil. You can ask any rough question and leave with a clearer picture.'
     },
     {
-        q: 'Why aren’t fixed prices listed on the website?',
-        a: 'Because a 35-person lighting firm automating three internal teams needs a very different setup from a bakery running daily videos and Meta Ads. We start with a free Business AI Audit and share a clear monthly scope privately.'
+        q: 'Why are prices not listed on the website?',
+        a: 'A 35-person lighting firm running Tally and PPT pipelines needs something completely different from a 10-person cake kitchen sending 80 daily pitches. We review your work first and share a clear monthly scope privately.'
     },
     {
-        q: 'Can we start with just one problem first?',
-        a: 'Yes. Most partners start with one clear bottleneck — like daily video content, a new ordering site, or one messy department workflow — see results in the first month, and expand from there.'
+        q: 'Can we start with just one slow task first?',
+        a: 'Yes. Most partners begin with one clear pain point in Month 1, see it save real hours or bring leads, and expand from there.'
     },
     {
         q: 'Who owns our website, ad accounts, and tools?',
-        a: 'You do. Every domain, ad account, spreadsheet, and custom tool stays under your name with NDA protection. You stay because the monthly work pays off — never because you are locked in.'
+        a: 'You do. Every domain, ad account, spreadsheet, and custom repository stays under your name with NDA protection on request.'
     }
 ];
 

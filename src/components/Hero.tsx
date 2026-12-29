@@ -124,7 +124,7 @@ export const Hero = () => {
                     transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}
                     className="text-black/70 dark:text-white/70 text-lg sm:text-2xl max-w-3xl mx-auto leading-relaxed font-medium"
                 >
-                    Daily AI videos, fast websites, non-stop client pitching, and internal team automation — one hands-on studio plugged into your business every month.
+                    We step inside your business and automate the slow work. Websites, daily 2D and 3D reels, 80 pitch emails a day, and jobs that took days done in minutes.
                 </motion.p>
             </div>
 

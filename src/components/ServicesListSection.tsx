@@ -25,7 +25,7 @@ const WING_COMPARISON = [
         dimension: 'Ownership',
         inHouse: 'Process knowledge walks out when staff resign',
         oneOffAgency: 'Assets often locked inside agency-controlled accounts',
-        aiWing: '100% yours — domains, ad accounts, repos, and data stay with you'
+        aiWing: '100% yours. Domains, ad accounts, repos, and data stay with you'
     }
 ];
 
@@ -90,7 +90,7 @@ export const ServicesListSection = () => {
                         </span>
                     </h1>
                     <p className="text-black/60 dark:text-white/60 text-lg leading-relaxed">
-                        Instead of buying disconnected one-off builds, pick the pillar causing the biggest headache right now. Each category has its own deep-dive page explaining what we run every month and how the first 30 days unfold.
+                        Pick the pillar slowing your business down right now. Each page breaks down what we run every month, real client results, and how the first 30 days unfold.
                     </p>
                 </div>
 
@@ -251,10 +251,10 @@ export const ServicesListSection = () => {
                             </motion.h2>
 
                             <p className="text-black/70 dark:text-white/60 text-lg mb-6 leading-relaxed">
-                                Every growing company has different bottlenecks — so we never slap generic price boxes on a website.
+                                Every growing company has different slow tasks, so we keep monthly scopes private and match them to the work you actually need.
                             </p>
                             <p className="text-black/60 dark:text-white/50 text-base mb-8 leading-relaxed">
-                                We sit down for a friendly walk-through (in Nungambakkam or on a quick call), point out the fastest 30-day win, and send a tailored monthly plan privately with zero pressure.
+                                Even if you have zero AI knowledge, call us or drop by Nungambakkam. Walking through your setup and answering questions is always free.
                             </p>
 
                             <div className="space-y-4">
@@ -268,7 +268,7 @@ export const ServicesListSection = () => {
                                     <div className="w-10 h-10 rounded-full bg-orange-500/10 flex items-center justify-center text-orange-500">
                                         <MailOpen className="w-5 h-5" />
                                     </div>
-                                    <span className="text-sm font-semibold text-black/80 dark:text-white/80">Private Tailored Scope · NDA on Request</span>
+                                    <span className="text-sm font-semibold text-black/80 dark:text-white/80">Private Monthly Scope · NDA on Request</span>
                                 </div>
                             </div>
                         </div>
@@ -328,7 +328,7 @@ export const ServicesListSection = () => {
                                         value={consultFormData.projectIdea}
                                         onChange={(e) => setConsultFormData({ ...consultFormData, projectIdea: e.target.value })}
                                         className="w-full bg-white dark:bg-[#111] border border-black/10 dark:border-white/10 rounded-2xl px-5 py-4 text-black dark:text-white placeholder-black/30 dark:placeholder-white/30 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/50 transition-all resize-none"
-                                        placeholder="Daily videos, website, slow WhatsApp follow-ups, Excel/BOQ work..."
+                                        placeholder="Daily reels, website, Tally/PPT automation, pitch emails..."
                                     />
                                 </div>
 

@@ -80,7 +80,7 @@ export const ProjectsSection = () => {
                         For
                     </motion.h1>
                     <p className="text-[#64748B] dark:text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
-                        Our three current monthly AI Wing partners first — followed by six production systems we shipped earlier across Chennai.
+                        Our three active monthly AI Wing partners first, followed by six earlier production systems shipped across Chennai.
                     </p>
                 </div>
 
@@ -251,7 +251,7 @@ export const ProjectsSection = () => {
                                 </span>
                             </h3>
                             <p className="text-[#64748B] dark:text-white/60 text-sm max-w-xl mx-auto">
-                                Share what is slowing your team down right now. We reply directly with honest next steps — no public price boxes, no pushy sales scripts.
+                                Share what is slowing your team down right now. Even with zero AI knowledge, we reply directly with honest next steps.
                             </p>
                         </div>
 

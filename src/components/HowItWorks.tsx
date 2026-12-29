@@ -7,21 +7,21 @@ export const HowItWorks = () => {
             num: "01",
             title: "Free Walk-Through",
             subtitle: "Zero Sales Pressure",
-            description: "We sit down in Chennai or on a quick call, look at how your teams actually work day to day, and spot the 2–3 bottlenecks costing the most time or leads.",
+            description: "Call us or meet in Chennai, even if you have no clue where to start with AI. We look at your daily routine and spot the 2 or 3 tasks eating the most hours.",
             icon: <LayoutTemplate className="w-8 h-8 text-orange-500" />
         },
         {
             num: "02",
             title: "First 30-Day Win",
             subtitle: "Real Relief Fast",
-            description: "No bloated six-month decks. We tackle your biggest headache first — daily AI videos, a fast website, WhatsApp pitching, or cleaning up slow Excel and BOQ sheets.",
+            description: "We fix the loudest slow job first. Daily 2D and 3D reels, a website with order tracking, automated pitching, or PPT and Tally pipelines.",
             icon: <Code className="w-8 h-8 text-orange-500" />
         },
         {
             num: "03",
             title: "Monthly Tech Wing",
             subtitle: "We Stay & Keep Building",
-            description: "We stay plugged into your business every month — keeping content, ads, pitching, and internal tools running smoothly while automating the next task on your list.",
+            description: "We stay plugged into your business every month. Content, ads, pitching, and internal tools keep running smoothly while we automate the next slow task.",
             icon: <Rocket className="w-8 h-8 text-orange-500" />
         }
     ];

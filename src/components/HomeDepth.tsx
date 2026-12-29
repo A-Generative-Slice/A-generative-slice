@@ -137,7 +137,7 @@ export const HomeDepth = () => {
                             transition={{ delay: 0.2 }}
                             className="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed"
                         >
-                            Three companies currently rely on us month after month — alongside six earlier production systems shipped across catering, manufacturing, trading, travel, and exhibitions.
+                            Three companies rely on us month after month right now, alongside six earlier production systems shipped across catering, manufacturing, trading, travel, and exhibitions.
                         </motion.p>
                     </div>
 
@@ -207,13 +207,13 @@ export const HomeDepth = () => {
                         </h2>
                         <div className="space-y-4 text-black/60 dark:text-white/60 leading-relaxed">
                             <p>
-                                Real business workflows in Chennai do not look like neat SaaS demos: inquiries land as WhatsApp voice notes, supplier bills are photographed on phones, staff switch between Tamil and English mid-sentence, and venues occasionally lose signal.
+                            Real business workflows in Chennai rarely look like neat demos. Inquiries land as WhatsApp voice notes, supplier bills are photographed on phones, staff switch between Tamil and English mid-sentence, and venues occasionally lose signal.
                             </p>
                             <p>
-                                Being in Nungambakkam means direct accountability. You can walk through progress with Mohammed in person or over WhatsApp — no offshore handoffs, no ticket queues, and no rotating account managers.
+                                Working from Nungambakkam means direct accountability. You walk through progress with Mohammed in person or on WhatsApp, with no offshore handoffs or ticket queues.
                             </p>
                             <p>
-                                And because we stay plugged in monthly instead of disappearing after launch, every website, ad flow, and internal tool keeps adapting as your team grows.
+                                We stay plugged in every month, so every website, ad flow, and internal tool keeps adapting as your team grows.
                             </p>
                         </div>
                     </motion.div>
@@ -230,10 +230,10 @@ export const HomeDepth = () => {
                             <div className="sm:col-span-8">
                                 <ul className="space-y-5">
                                     {[
-                                        { t: 'Free Business AI Audit', d: 'We map your bottlenecks first — zero sales pressure.' },
-                                        { t: 'Private tailored scope', d: 'No generic public price boxes; only what helps your team.' },
-                                        { t: 'First 30-day win', d: 'Tackle the loudest pain point fast before expanding.' },
-                                        { t: 'Full ownership', d: 'Domains, ad accounts, repos, and data stay 100% yours.' }
+                                        { t: 'Free walk-through call', d: 'Call even with zero AI knowledge. We map your slow work first.' },
+                                        { t: 'Private monthly scope', d: 'Matched to the work your team actually needs.' },
+                                        { t: 'First 30-day win', d: 'Fix the slowest task first before expanding further.' },
+                                        { t: 'Full ownership', d: 'Domains, ad accounts, repos, and data stay yours.' }
                                     ].map((step, i) => (
                                         <li key={step.t} className="flex gap-3.5">
                                             <span className="w-7 h-7 rounded-full bg-orange-500/10 border border-orange-500/25 flex items-center justify-center shrink-0 font-mono text-[11px] font-bold text-orange-600 dark:text-orange-400">
@@ -330,10 +330,10 @@ export const HomeDepth = () => {
                                     <BookOpen className="w-3 h-3" /> Scoping guide · 10 min
                                 </span>
                                 <p className="font-black text-black dark:text-white leading-snug mb-2 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                                    How to scope &amp; evaluate an AI or software partner in Chennai
+                                    How to scope and evaluate an AI or software partner in Chennai
                                 </p>
                                 <p className="text-sm text-black/55 dark:text-white/55 leading-relaxed">
-                                    What drives scope, how to compare proposals, and when a monthly AI Wing beats a one-off build.
+                                    What drives scope, how to compare proposals, and how a monthly AI Wing works.
                                 </p>
                             </Link>
                             <Link to="/insights/ai-automation-real-estate-chennai/" className="group border border-black/5 dark:border-white/10 rounded-2xl p-6 hover:border-orange-500/40 hover:shadow-md transition-all duration-300">

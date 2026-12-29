@@ -76,7 +76,7 @@ export const ContactSection = () => {
                         transition={{ delay: 0.2 }}
                         className="text-black/60 dark:text-white/60 text-lg max-w-xl mx-auto"
                     >
-                        Tell us what is slowing your team down — content, pitching, WhatsApp follow-ups, or manual Excel work. Drop by our Nungambakkam office or message us directly on WhatsApp.
+                        Tell us what is slowing your team down, from daily reels and pitching to PPT and Tally work. Even if you have zero AI knowledge, call us free or visit our Nungambakkam office.
                     </motion.p>
                 </div>
 

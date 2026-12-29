@@ -1,6 +1,6 @@
 # A Generative Slice
 
-> A Generative Slice is a Chennai-based studio (Nungambakkam) that plugs into growing businesses as their dedicated monthly AI & Tech Wing — handling daily AI video and websites, client pitching and WhatsApp sales, and internal team automation.
+> A Generative Slice is a Chennai-based studio in Nungambakkam that steps inside growing businesses as their dedicated monthly AI & Tech Wing. We turn slow manual work into fast daily systems across content, websites, client pitching, and internal operations.
 
 ## Studio Details
 - **Founder**: Mohammed Hussain (@smdhussain06)
@@ -11,18 +11,18 @@
 - **Phone / WhatsApp**: +91 78128 91494
 - **Google Business Profile**: https://www.google.com/maps/place/?q=place_id:ChIJe2hSqp1nUjoRsJ4PWE7ZEBs (Reviews: https://g.page/r/CbCeD1hO2RAbECE/review)
 - **GitHub**: https://github.com/A-Generative-Slice
-- **How We Work**: Free initial walk-through, NDA on request, custom monthly partnership scoped privately (no public fixed price tiers).
+- **How We Work**: Free initial walk-through call even for founders with zero AI background, NDA on request, private monthly scope with no public fixed prices.
 
-## Three Core AI Wing Categories
-- [Websites, Daily AI Video & Local Growth](https://agenerativeslice.com/services/content-web/): Fast company websites, ordering stores, daily AI video pipelines, local SEO, and Meta Ads.
-- [Client Pitching, Leads & WhatsApp Sales](https://agenerativeslice.com/services/leads-sales/): Buyer research, personalized outreach, Tamil/English WhatsApp Business API sales replies, and follow-up flows.
-- [Multi-Team Ops & Internal AI Automation](https://agenerativeslice.com/services/team-automation/): Workflow audits and internal tools across Planning, Design, BOQ, Accounts, HR, and Operations.
+## Three Core AI Wing Pillars
+- [Websites, Daily Reels & Local Growth](https://agenerativeslice.com/services/content-web/): Fast websites, ordering stores, kitchen admin panels, 1 researched 2D/3D animated reel per day, local SEO, and Meta Ads.
+- [Client Pitching, Leads & WhatsApp Sales](https://agenerativeslice.com/services/leads-sales/): Verified prospect lists, ~80 daily personalized pitch emails, Tamil/English WhatsApp Business API replies, and timed follow-ups.
+- [Multi-Team Ops & Internal AI Automation](https://agenerativeslice.com/services/team-automation/): Brand-template PPT deck pipelines, Excel-to-Tally automation, installation and spec sheets, LightRite Academy work, custom plugins, and AI capacity advisory.
 
 ## Active Monthly Partners
 Full overview at https://agenerativeslice.com/projects/ :
-- **LiteLab Design Consultants LLP** (https://www.litelab.in/): 6+ months working inside a ~35-person architectural lighting team across Chennai, Bengaluru, Hyderabad, Dubai, Milan, and Colombo — automating workflows across 3 teams.
-- **NAS Design & Construction** (https://nasdesignconstruction.com/): Built their website and operate their daily AI video and social content pipeline.
-- **Your Huckleberry** (https://yourhuckleberry.in/): Built their eggless bakery ordering store and handle ongoing local SEO, client pitching, and Meta Ads.
+- **LiteLab Design Consultants LLP** (https://www.litelab.in/): 6 months embedded inside a 35-person international lighting consultancy (Chennai, Bengaluru, Dubai & global offices). Built a brand-template PPT pipeline cutting 3 people's full-day work to 20 minutes from one prompt, Excel-to-Tally accounts automation compressing 15 days of manual entry into a single run, plus installation/spec sheets, LightRite Academy work, plugins, and AI token-capacity consulting.
+- **NAS Design & Construction** (https://nasdesignconstruction.com/): Built their website, SEO setup, linked lead forms, and Instagram, YouTube, and Facebook pages. Publish 1 custom researched 2D/3D animated reel daily, reaching 20,000 people in Month 1, moving into paid ad campaigns.
+- **Your Huckleberry** (https://yourhuckleberry.in/): Built the ordering website and kitchen admin panel for a 10-person cake kitchen, drove local SEO growth, and send around 80 personalized pitch emails per day (including Christmas hamper campaigns).
 
 ## Earlier Shipped Systems
 - [Sree Ambal Catering](https://agenerativeslice.com/insights/sree-ambal-catering/): Offline-first banquet inventory PWA in Tamil and English.
@@ -31,9 +31,9 @@ Full overview at https://agenerativeslice.com/projects/ :
 
 ## Other Pages
 - [Services Hub](https://agenerativeslice.com/services/)
-- [In-House Engines — Slice Suite](https://agenerativeslice.com/products/)
+- [In-House Engines (Slice Suite)](https://agenerativeslice.com/products/)
 - [Chennai Local Hub](https://agenerativeslice.com/chennai/)
 - [Insights & Playbooks](https://agenerativeslice.com/insights/)
-- [AI & Humans — Free Student Workshops](https://agenerativeslice.com/ai-for-humans/)
+- [AI & Humans Free Student Workshops](https://agenerativeslice.com/ai-for-humans/)
 - [Book a Free Business AI Audit](https://agenerativeslice.com/contact/)
 - [Full Details](https://agenerativeslice.com/llms-full.txt)

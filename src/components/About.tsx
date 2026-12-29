@@ -42,7 +42,7 @@ export const About = () => {
                             </div>
                             <h3 className="text-2xl font-black text-black dark:text-white mb-4">Partnerships, Not Hit-and-Run Projects</h3>
                             <p className="text-black/60 dark:text-white/60 leading-relaxed">
-                                Too many businesses juggle three disconnected vendors or overpay for one-off software that quietly stops working. Founded by Mohammed Hussain (MSME <strong>UDYAM-TN-02-0471493</strong>), we plug into growing companies every month — starting with a <strong>Free Business AI Audit</strong>, NDAs on request, and full client ownership of every domain, account, and repository.
+                                Too many businesses juggle three disconnected vendors or overpay for one-off software that quietly stops working. Founded by Mohammed Hussain (MSME <strong>UDYAM-TN-02-0471493</strong>), we plug into growing companies every month, starting with a <strong>Free Business AI Audit</strong>, NDAs on request, and full client ownership of every domain, account, and repository.
                             </p>
                         </div>
                     </motion.div>

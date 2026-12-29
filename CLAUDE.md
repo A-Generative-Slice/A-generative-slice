@@ -52,6 +52,17 @@ A-generative-slice/
 
 ---
 
+## ✍️ 5. Copywriting Rules (Non-Negotiable)
+
+- **Plain, direct sentences.** Maximum 1 em dash (`—`) per 500 words across prose. Prefer periods or commas.
+- **No filler brackets or parenthetical asides.** Never emit `[insert ...]` placeholders or unnecessary `(...)` explanations. Put real facts directly in the sentence.
+- **Ban AI clichés and contrast crutches.** Avoid: `delve`, `tapestry`, `game-changer`, `seamless`, `frictionless`, `effortless`, `elevate`, `unlock`, `pivotal`, `bespoke`, `holistic`, `robust`, `cutting-edge`, `high-agency`, `end-to-end`, `tailored`, `bottlenecks`, `it's worth noting`, `at its core`, `not just X, but Y`, `instead of`, `rather than`.
+- **Facts only.** Anchor claims in verified client proof (e.g., LiteLab PPT deck pipeline 3 people-days to 20 min; Tally Excel prompt; NAS Design 1 reel/day, 20K Month-1 reach; Your Huckleberry ~80 daily pitch emails + kitchen admin panel). Never invent stats or quotes.
+- **No echoed reassurance or gatekeeping.** Say "no public pricing" or "you own everything" once per page max. Keep the door open to curious callers with zero AI background; do not add harsh "Not a fit" walls.
+- **Apply the Deletion Test.** Cut any phrase that adds no number, mechanism, or concrete outcome.
+
+---
+
 ## 💡 4. Cross-Repository Relationships
 
 - **Documentation & Legal Contracts**: Managed in `SliceDAM` (`documentation-and-management`), containing all client agreements (Litelab, Askans Group, etc.), financial statements, and statutory filings.

@@ -13,7 +13,7 @@ interface ConversionCtaProps {
 export const ConversionCta = ({
     eyebrow = 'Free Business AI Audit · Monthly Partnership · Chennai Studio',
     title = 'Plug a dedicated AI Wing into your team',
-    text = 'Tell us what is slowing your week down. We walk through your current setup for free, point out the fastest wins, and share a clear monthly scope privately — zero sales pressure.'
+    text = 'Tell us what slows your week down. Even if you have zero AI background, the first call is free and we will explain your easiest wins in plain language.'
 }: ConversionCtaProps) => {
     return (
         <motion.div

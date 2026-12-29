@@ -55,19 +55,19 @@ export const ACTIVE_PARTNERS: ActivePartner[] = [
         id: 'litelab',
         name: 'LiteLab Design Consultants LLP',
         shortName: 'LiteLab',
-        industry: 'Architectural Lighting Consultancy (~35 people)',
-        location: 'Chennai · Bengaluru · Hyderabad · Dubai · Milan · Colombo',
-        tenure: '6+ Months Together',
+        industry: 'International Lighting Consultancy, 35 people',
+        location: 'Chennai, Bengaluru, Dubai & global offices',
+        tenure: '6 Months Embedded',
         logo: litelabLogo,
         url: 'https://www.litelab.in/',
         summary:
-            'We work directly inside their 35-person lighting practice — sitting with Planning, Design, BOQ, Content, Accounts, and HR to automate slow manual work across 3 teams.',
+            'We work directly inside their 35-person lighting practice across Design, Accounts, HR, and Planning. Automations built there turn multi-day manual jobs into single-prompt runs.',
         whatWeRun: [
-            'Automated day-to-day workflows across 3 separate project teams',
-            'Built custom internal tools for BOQ, design handoffs, mail, accounts & HR',
-            'Ongoing weekly tech support as their offices continue growing'
+            'Brand-template PPT deck pipeline: 3 people’s full-day work cut to 20 minutes from one prompt',
+            'Excel-to-Tally accounts workflow compressing 15 days of manual entry into a single run',
+            'Installation sheets, spec sheets, LightRite Academy, plugins, and AI capacity consulting'
         ],
-        scopeTags: ['Team Automation', 'Internal Tools', 'Multi-Division']
+        scopeTags: ['PPT Pipeline', 'Tally Automation', 'Multi-Team Ops']
     },
     {
         id: 'nas-design',
@@ -75,35 +75,35 @@ export const ACTIVE_PARTNERS: ActivePartner[] = [
         shortName: 'NAS Design',
         industry: 'Architecture & Turnkey Civil Studio',
         location: 'Nungambakkam, Chennai',
-        tenure: 'Active · Expanding Monthly',
+        tenure: '20K Reach in Month 1',
         logo: nasLogo,
         url: 'https://nasdesignconstruction.com/',
         summary:
-            'We built their main website and run their daily AI video pipeline — publishing fresh videos consistently so prospective buyers keep seeing their work.',
+            'Built their website, SEO setup, linked lead forms, and Instagram, YouTube, and Facebook pages. We publish one researched 2D or 3D animated reel every day, reaching 20,000 people in Month 1.',
         whatWeRun: [
-            'Designed and launched their architecture & construction website',
-            'Built and operate an automated daily AI video & social pipeline',
-            'Expanding our monthly scope together right after Month 1'
+            'Website, local SEO, and inquiry forms wired directly to social channels',
+            '1 custom 2D/3D animated reel daily based on real audience research',
+            'Moving directly into paid ad campaigns after Month 1 traction'
         ],
-        scopeTags: ['Website', 'Daily AI Video', 'Local Growth']
+        scopeTags: ['Website & SEO', 'Daily 2D/3D Reels', 'Paid Ads']
     },
     {
         id: 'your-huckleberry',
         name: 'Your Huckleberry',
         shortName: 'Your Huckleberry',
-        industry: 'Boutique Eggless Bakery & Patisserie',
+        industry: 'Eggless Cake Kitchen, 10 people',
         location: 'Thousand Lights, Chennai',
-        tenure: 'Active · Expanding into Meta Ads',
+        tenure: '80 Pitch Emails Daily',
         logo: huckleberryLogo,
         url: 'https://yourhuckleberry.in/',
         summary:
-            'We built their custom cake ordering store, keep improving their local Google ranking, run automated client pitching, and are now adding Meta Ads.',
+            'Built their ordering website and a kitchen admin panel that analyzes incoming orders. We also drive local SEO and send around 80 custom pitch emails a day for seasonal campaigns like Christmas hampers.',
         whatWeRun: [
-            'Built their eggless bakery ordering store & WhatsApp checkout flow',
-            'Ongoing local SEO, Google visibility & automated client pitching',
-            'Stepping into Meta Ads to turn local searches into daily orders'
+            'Ordering website paired with a kitchen admin panel for order analysis',
+            'Ongoing local SEO pulling new Chennai buyers directly to the store',
+            'Around 80 personalized outreach emails per day, expanding into Meta Ads'
         ],
-        scopeTags: ['Ordering Store', 'Local SEO', 'Pitching & Ads']
+        scopeTags: ['Kitchen Admin', 'Local SEO', 'Daily Email Pitching']
     }
 ];
 
@@ -125,7 +125,7 @@ export const EARLIER_SYSTEMS: EarlierSystem[] = [
         client: 'Sree Ambal Catering',
         sector: 'Hospitality & Catering',
         deliverable: 'Offline-First Banquet Inventory PWA',
-        summary: 'Bilingual Tamil & English stock app that keeps working inside zero-signal wedding halls across Tamil Nadu.',
+        summary: 'Bilingual Tamil and English stock app that keeps working inside zero-signal wedding halls across Tamil Nadu.',
         detail: 'Replaced paper registers with IndexedDB local sync, mandatory photo bill auditing, and a 200+ item master catalog.',
         logo: sreeAmbalLogo,
         link: 'https://a-generative-slice.github.io/sree-ambal-inventory/',
@@ -147,7 +147,7 @@ export const EARLIER_SYSTEMS: EarlierSystem[] = [
         client: 'Arusuvai Arasu',
         sector: 'Wedding Catering',
         deliverable: '60-Second Banquet Quote Generator',
-        summary: 'Turned 24–48 hour manual banquet estimates into branded PDF quotes generated in under a minute.',
+        summary: 'Turned 24 to 48 hour manual banquet estimates into branded PDF quotes generated in under a minute.',
         detail: 'Calculates headcount, hall logistics, and tiered menus consistently during peak wedding booking seasons.',
         link: 'https://a-generative-slice.github.io/arusuvaiarasu/'
     },
@@ -203,290 +203,290 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     {
         slug: 'content-web',
         shortLabel: 'Websites & Daily AI Video',
-        eyebrow: 'AI Wing Pillar 01 · Content, Web & Visibility',
-        title: 'Websites, Daily AI Video &',
+        eyebrow: 'Pillar 01 · Content, Web & Visibility',
+        title: 'Websites, Daily Reels &',
         highlight: 'Local Growth',
         summary:
-            'Most businesses post twice a month and run a slow brochure site that fails to turn visitors into calls. We build a crisp, fast web presence and run a steady daily content and local visibility engine for you.',
+            'We build fast websites, link your inquiry forms straight to social channels, and ship one custom 2D or 3D animated reel every day based on audience research. At NAS Design & Construction, that hit 20,000 reach in Month 1.',
         character: 'director',
         bestFor: [
-            'Architecture, interior, and construction studios that want steady visual proof online',
-            'Bakeries, clinics, caterers, and retail brands relying on local Google & Instagram discovery',
-            'Founders tired of chasing video editors, web freelancers, and ad managers separately'
+            'Architecture, interior, and construction firms that need steady visual proof across Instagram, YouTube, and Facebook',
+            'Bakeries, clinics, caterers, and local shops that want buyers finding them on Google first',
+            'Founders tired of splitting website edits, reels, SEO, and ads across three separate freelancers'
         ],
         whatWeRun: [
             {
-                title: 'Fast Company Websites & Landing Pages',
+                title: 'Fast Websites & Linked Lead Forms',
                 description:
-                    'Mobile-first React sites built to load quickly, explain what you actually do in plain language, and send buyers straight to WhatsApp or a booking call.'
+                    'Mobile-first sites that load fast, explain what you do in plain English, and route inquiries directly to WhatsApp or your team.'
             },
             {
-                title: 'Ordering Stores & Interactive Showcases',
+                title: 'Ordering Stores & Admin Panels',
                 description:
-                    'Custom catalogs, cake builders, service selectors, or 3D project showcases that handle real inquiries cleanly without bloated plugins.'
+                    'Online catalogs and kitchen or order admin dashboards like the one running Your Huckleberry, giving you live order visibility.'
             },
             {
-                title: 'Daily AI Video & Social Pipeline',
+                title: 'Daily 2D & 3D Animated Reels',
                 description:
-                    'Consistent short-form reels, project explainers, and brand posts produced and scheduled daily so your audience never goes cold.'
+                    'We research who actually buys from you first, then produce one original animated reel per day. No recycled templates or obvious stock clips.'
             },
             {
-                title: 'Local Google SEO & Profile Hygiene',
+                title: 'Social Channel Setup & Publishing',
                 description:
-                    'Clean site structure, accurate Chennai local pages, verified Google Business Profile links, and content written for real customers — never keyword spam.'
+                    'Instagram, YouTube, and Facebook pages built cleanly and updated every day so your brand stays active while you handle clients.'
             },
             {
-                title: 'Meta Ads Wired to WhatsApp',
+                title: 'Local Google SEO',
                 description:
-                    'Targeted local campaigns paired directly with fast WhatsApp follow-up, so ad spend turns into conversations instead of ignored form rows.'
+                    'Clean page structure, verified Google Business Profile links, and clear writing built around the services people actually search for in Chennai.'
             },
             {
-                title: 'Ongoing Tweaks Every Month',
+                title: 'Meta Ads Preparation & Management',
                 description:
-                    'New offers, updated project photos, seasonal campaigns, and speed fixes handled directly — no re-quoting every tiny text edit.'
+                    'Once your site and content prove traction, we launch targeted local ad campaigns straight to WhatsApp conversations.'
             }
         ],
         first30Days: [
-            { week: 'Week 1', title: 'Audit & Direction', detail: 'Review your current site, Instagram, Google listing, and best-selling offers. Lock a visual style and weekly content calendar.' },
-            { week: 'Week 2', title: 'Foundation & Creative Setup', detail: 'Build or sharpen core landing pages, connect WhatsApp & analytics, and produce the first batch of AI video templates.' },
-            { week: 'Week 3', title: 'Daily Publishing Goes Live', detail: 'Start consistent daily posting across reels/socials alongside clean local SEO improvements on your site and Google profile.' },
-            { week: 'Week 4', title: 'Review & Scale', detail: 'Check what drove real calls and DMs, cut what fell flat, and plan Month 2 — including Meta Ads once the landing flow is ready.' }
+            { week: 'Week 1', title: 'Audience Research & Setup', detail: 'Study your buyers, current site, Google listing, and socials. Set the animation style and hook angles.' },
+            { week: 'Week 2', title: 'Site, Forms & First Batch', detail: 'Ship or sharpen landing pages, connect lead forms, and produce the first batch of custom 2D/3D reels.' },
+            { week: 'Week 3', title: 'Daily Publishing Live', detail: 'Publish one reel per day across Instagram, YouTube, and Facebook alongside ongoing local SEO updates.' },
+            { week: 'Week 4', title: 'Review & Paid Ads', detail: 'Check real reach and inquiries from Month 1, sharpen the top topics, and roll into ad campaigns.' }
         ],
         beforeAfter: [
             {
                 label: 'Social consistency',
-                before: 'Last post was three weeks ago because nobody had time to shoot, edit, or write captions.',
-                after: 'Fresh, on-brand videos and posts go out steadily on schedule without pulling you off client work.'
+                before: 'Last post went up three weeks ago because nobody had time to research, edit, or upload.',
+                after: 'One researched 2D or 3D reel ships every single day. NAS Design reached 20,000 people in Month 1.'
             },
             {
-                label: 'Website inquiries',
-                before: 'Visitors open a slow page, feel confused about what you offer, and leave without calling.',
-                after: 'Clear plain-English copy, fast mobile load, and one-tap WhatsApp/audit buttons everywhere.'
+                label: 'Online ordering',
+                before: 'Orders scatter across DMs and phone notes with no clear way to track totals.',
+                after: 'A clean website paired with an admin panel analyzes orders in one place.'
             },
             {
-                label: 'Vendor friction',
-                before: 'One person builds the site, another shoots reels, a third runs ads — nobody talks to each other.',
-                after: 'One Chennai studio running the entire front-of-house digital stack under one monthly rhythm.'
+                label: 'Coordination',
+                before: 'One vendor owns the site, another cuts videos, and a third manages ads.',
+                after: 'One Chennai studio runs the site, daily content, SEO, and ad prep together.'
             }
         ],
-        honestNoteTitle: 'A straight note on AI video & SEO',
+        honestNoteTitle: 'Why we skip generic AI reel templates',
         honestNoteBody: [
-            'AI video works best when it is grounded in your real projects, real products, and honest brand voice — not generic stock visuals that look like every competitor on Instagram.',
-            'Same with SEO: we do not stuff awkward city keywords into unreadable paragraphs or promise overnight #1 rankings. Clear structure, real client proof, steady helpful content, and a verified local presence compound cleanly over months.'
+            'Most low-effort AI videos look cheap and hurt a real company’s reputation within seconds. We start with audience research for your specific trade, then animate clean 2D and 3D visuals that fit your actual projects.',
+            'Same with SEO. Clear pages, verified local details, and steady useful content compound reliably over time.'
         ],
         proofPartnerIds: ['nas-design', 'your-huckleberry'],
         faqs: [
             {
-                q: 'Do we have to film raw videos every week?',
-                a: 'No. We can work with existing project photos, past clips, product shots, and quick voice notes — and only ask for fresh phone footage when it genuinely adds trust.'
+                q: 'How many videos actually go out each month?',
+                a: 'For active daily content partners like NAS Design & Construction, we produce and post one reel every day across their active channels.'
             },
             {
-                q: 'Will the website belong to us if we stop later?',
-                a: 'Yes. Your domain, hosting, analytics, ad accounts, and source repository stay under your ownership from day one.'
+                q: 'Do my staff need to shoot footage every week?',
+                a: 'No. We build 2D and 3D animated reels from your project details, photos, and research. Fresh phone clips are a bonus whenever you have them.'
             },
             {
-                q: 'Can you manage both our website and daily Instagram reels?',
-                a: 'Yes — that is exactly how we work with partners like NAS Design & Construction. Having one team run both keeps offers, visuals, and links perfectly aligned.'
+                q: 'Can you run paid ads after organic content starts working?',
+                a: 'Yes. We usually prove the landing page and daily reels first, then plug in Meta Ads. That is the exact progression running at NAS Design and Your Huckleberry.'
             },
             {
-                q: 'Do you list fixed monthly prices?',
-                a: 'No, because launching a bakery store plus Meta Ads is completely different from running daily architecture videos. We walk through your goals first and send a clean private scope.'
+                q: 'What if I have zero clue about marketing or AI yet?',
+                a: 'Call us anyway. Talking through your setup is free, and we enjoy breaking things down in plain English or Tamil with zero pressure.'
             }
         ]
     },
     {
         slug: 'leads-sales',
         shortLabel: 'Pitching & WhatsApp Sales',
-        eyebrow: 'AI Wing Pillar 02 · Outreach & Conversion',
+        eyebrow: 'Pillar 02 · Outreach & Conversion',
         title: 'Client Pitching, Leads &',
         highlight: 'WhatsApp Sales',
         summary:
-            'Getting attention means little if inquiries cool off overnight or nobody has time to pitch new clients. We build clean outreach workflows and fast Tamil/English WhatsApp follow-ups so good leads actually turn into booked calls and orders.',
+            'We find real prospects, run daily personalized outreach like the ~80 pitch emails per day running for Your Huckleberry, and reply to incoming WhatsApp questions fast in Tamil or English.',
         character: 'megaphone',
         bestFor: [
-            'B2B service companies, suppliers, and studios that depend on steady corporate or partner outreach',
-            'Local businesses receiving inquiries on WhatsApp and Instagram DMs after working hours',
-            'Sales teams losing warm prospects simply because follow-ups slip through the cracks'
+            'Bakeries, caterers, and suppliers pitching corporates, events, or seasonal hampers every week',
+            'B2B studios and service firms that want consistent outreach running in the background',
+            'Teams losing evening WhatsApp inquiries because nobody replies until the next afternoon'
         ],
         whatWeRun: [
             {
-                title: 'Verified Buyer Research',
+                title: 'Verified Prospect Research',
                 description:
-                    'Finding real decision-makers in your target niche and city — verifying contact details so outreach reaches real inboxes instead of bouncing.'
+                    'Finding real decision-makers in your target city and category, checking addresses so outreach lands in real inboxes.'
             },
             {
-                title: 'Personalized Client Pitching',
+                title: 'Daily Personalized Email Pitching',
                 description:
-                    'Short, human-sounding email and message sequences tailored to each company’s actual profile, with human review before sensitive campaigns go out.'
+                    'Consistent campaigns like Your Huckleberry’s ~80 emails per day for seasonal offers such as Christmas hampers, customized per recipient.'
             },
             {
                 title: 'WhatsApp Business API Replies',
                 description:
-                    'Instant, helpful responses in Tamil and English — answering common questions, sharing catalogs, capturing order details, and routing hot leads to your phone.'
+                    'Fast replies in Tamil and English that answer routine questions, share catalogs, collect order specs, and pass hot leads to you.'
             },
             {
-                title: 'Polite Automatic Follow-Ups',
+                title: 'Timed Follow-Up Nudges',
                 description:
-                    'Respectful timed nudges when someone asks for pricing or a brochure and gets busy, so warm conversations stop dying after one message.'
+                    'Polite follow-ups when someone asks for a brochure or menu and gets busy, keeping active deals moving.'
             },
             {
-                title: 'Proposal & Quote Speed-Ups',
+                title: 'Fast Quotes & Pitch Decks',
                 description:
-                    'Simple calculators and deck builders so prospects receive clean branded quotes in minutes rather than waiting two days.'
+                    'Calculators and automated deck generators so prospects get polished proposals quickly while interest is fresh.'
             },
             {
-                title: 'Simple Pipeline Visibility',
+                title: 'Order & Inquiry Tracking',
                 description:
-                    'One uncluttered tracker showing who inquired, who replied, what is pending, and which campaigns actually produce paying customers.'
+                    'Simple admin views showing who inquired, who ordered, and which outreach campaigns drove real revenue.'
             }
         ],
         first30Days: [
-            { week: 'Week 1', title: 'Map Your Ideal Buyer & Flow', detail: 'Study your past best clients, current WhatsApp threads, and common objections so outreach speaks like your team.' },
-            { week: 'Week 2', title: 'Clean Lists & Reply Playbook', detail: 'Build verified target lists, draft natural pitch messages, and map Tamil/English WhatsApp flows with human handoff rules.' },
-            { week: 'Week 3', title: 'Controlled Launch', detail: 'Start outreach in steady healthy batches and switch on fast WhatsApp inquiry replies with live monitoring.' },
-            { week: 'Week 4', title: 'Tighten Based on Real Replies', detail: 'Refine subject lines, follow-up timing, and handoff triggers using actual prospect conversations.' }
+            { week: 'Week 1', title: 'Audit Past Buyers & Threads', detail: 'Review past clients, seasonal offers, and real WhatsApp threads so every message sounds like your team.' },
+            { week: 'Week 2', title: 'Verify Lists & Write Sequences', detail: 'Build clean target lists, authenticate email sending, and draft natural Tamil/English reply flows.' },
+            { week: 'Week 3', title: 'Launch Daily Outreach', detail: 'Start steady daily email pitching alongside live WhatsApp inquiry capture and handoff alerts.' },
+            { week: 'Week 4', title: 'Adjust From Real Replies', detail: 'Double down on messages drawing real bookings and fine-tune follow-up timing.' }
         ],
         beforeAfter: [
             {
-                label: 'Evening inquiries',
-                before: 'A prospect messages at 8 PM, gets a reply the next afternoon, and already booked someone else.',
-                after: 'Instant helpful reply within seconds, key details collected, and ready for your team to close.'
+                label: 'Daily pitching',
+                before: 'Outreach only happens when bookings slow down and someone sends a frantic batch of emails.',
+                after: 'Around 80 personalized pitches go out daily on schedule, keeping corporate and seasonal inquiries steady.'
             },
             {
-                label: 'New client pipeline',
-                before: 'Outreach only happens when business gets quiet and someone spends a frantic Sunday sending emails.',
-                after: 'Steady, researched pitching runs every single week in the background.'
+                label: 'Evening WhatsApp chats',
+                before: 'A buyer messages at 8 PM, waits until tomorrow afternoon, and books another supplier.',
+                after: 'Helpful replies go out within seconds, gather key details, and hand ready buyers to your phone.'
             },
             {
-                label: 'Quote turnaround',
-                before: 'Staff re-type PDF quotes manually and lose deals while competitors respond faster.',
-                after: 'Structured calculators and clean templates produce accurate proposals in minutes.'
+                label: 'Proposal speed',
+                before: 'Staff spend hours assembling custom decks or banquet estimates by hand.',
+                after: 'Brand templates turn proposals and quotes around in minutes.'
             }
         ],
-        honestNoteTitle: 'What we never do with outreach',
+        honestNoteTitle: 'Clean outreach, zero spam dumps',
         honestNoteBody: [
-            'We do not buy sketchy bulk email dumps or blast identical spam templates that wreck your domain reputation. Sending fewer, better-researched pitches that read like a real founder wrote them gets far better replies and keeps your brand respected.',
-            'On WhatsApp, automation handles the repetitive front half — FAQs, catalogs, order capture, and reminders — and steps aside smoothly whenever a real human conversation should take over.'
+            'Buying cheap bulk email dumps ruins your sender reputation fast. We build smaller, verified lists and write short emails relevant to the actual recipient, like corporate hamper pitches ahead of festive dates.',
+            'On WhatsApp, automation handles routine questions and order capture, then hands custom or urgent conversations straight to a human.'
         ],
         proofPartnerIds: ['your-huckleberry', 'nas-design'],
         faqs: [
             {
-                q: 'Does WhatsApp automation work in Tamil as well as English?',
-                a: 'Yes. We already run local-language conversational ordering in production (such as Sarvam AI WhatsApp ordering for Rose Chemicals), and flows switch comfortably between Tamil, English, and Tanglish.'
+                q: 'How many outreach emails do you typically run?',
+                a: 'At Your Huckleberry we send around 80 custom pitch emails per day, keeping volume steady so domains stay healthy and replies stay high quality.'
             },
             {
-                q: 'Will automated emails land in spam?',
-                a: 'Not when set up properly. We authenticate domains, verify recipient emails, ramp volume steadily, and write concise personalized messages instead of bloated promotional blasts.'
+                q: 'Does WhatsApp automation handle Tamil and English?',
+                a: 'Yes. Rose Chemicals runs live local-language conversational ordering built with Sarvam AI, and flows handle Tamil, English, and Tanglish.'
             },
             {
-                q: 'Can my sales staff jump into a WhatsApp chat anytime?',
-                a: 'Yes. Any reply flagged as urgent, custom, or high-value hands off immediately to your team so you stay fully in control of closing.'
+                q: 'Can my team step into any chat manually?',
+                a: 'Any time. Custom quotes or urgent buyers alert your staff right away so you stay in charge of closing.'
             },
             {
-                q: 'How is this scoped?',
-                a: 'We start with a free Business AI Audit looking at your current lead volume and sales cycle, then propose a clear monthly scope privately.'
+                q: 'I have never done outbound pitching before. Can I still call?',
+                a: 'Of course. Give us a free call, tell us what you sell, and we will map out who to pitch and how it works in plain language.'
             }
         ]
     },
     {
         slug: 'team-automation',
         shortLabel: 'Multi-Team Automation',
-        eyebrow: 'AI Wing Pillar 03 · Internal Ops & Private AI',
+        eyebrow: 'Pillar 03 · Internal Ops & Private AI',
         title: 'Multi-Team Ops &',
         highlight: 'Internal AI Automation',
         summary:
-            'Once a team crosses 5 to 50 people, hours quietly disappear into copying numbers between PDFs, emails, WhatsApp groups, and Excel sheets. We sit with each department, find the real bottlenecks, and build simple internal tools your staff actually enjoys using.',
+            'We step inside 5 to 50+ person companies, sit with each department, and automate slow daily chores. At LiteLab, that cut 3 people’s full-day PPT work to 20 minutes and compressed 15 days of Tally entry into a single prompt.',
         character: 'laptopOps',
         bestFor: [
-            'Growing teams (5–50+ staff) drowning in duplicate Excel entry, PDFs, and email handoffs',
-            'Architecture, engineering, manufacturing, distribution, and trading businesses with multi-step workflows',
-            'Founders who want clean operational visibility without forcing everyone into rigid bloated software'
+            'Companies spending full days on client pitch decks, spec sheets, installation sheets, or brand collateral',
+            'Accounts teams manually entering Excel transaction sheets into Tally every month',
+            'Growing practices wanting practical AI plugins, internal academies, and clear cost advice across departments'
         ],
         whatWeRun: [
             {
-                title: 'Department-by-Department Audits',
+                title: 'Brand-Template PPT Pipelines',
                 description:
-                    'We talk directly to the people doing the work every day — spotting manual copy-paste loops, approval bottlenecks, and recurring errors.'
+                    'Extracts your official brand template assets and turns one prompt into an analyzed, image-ready presentation. At LiteLab, 3 people’s day of work now takes 20 minutes.'
             },
             {
-                title: 'PDF, Invoice & BOQ Automation',
+                title: 'Excel-to-Tally Accounts Automation',
                 description:
-                    'Reading messy supplier invoices, PDFs, and schedules with OCR and AI extraction so staff review clean structured data instead of typing row by row.'
+                    'Drop transaction spreadsheets in and draft entries straight into Tally from a single prompt, clearing 15-day manual backlogs rapidly.'
             },
             {
-                title: 'Internal Portals & Shared Dashboards',
+                title: 'Spec Sheets, Installation Sheets & Plugins',
                 description:
-                    'Simple role-based web apps and offline-ready PWAs tailored around your real workflow, usable even on weak mobile networks.'
+                    'Repeatable pipelines for technical documentation, custom software plugins, and structured deliverables across engineering and design teams.'
             },
             {
-                title: 'Mail, Billing & HR Flow Connections',
+                title: 'Internal Portals & Academies',
                 description:
-                    'Triage shared mailboxes, connect Zoho/Google Workspace/Tally exports, automate routine follow-ups, and cut duplicate admin entry.'
+                    'Custom apps, offline-ready field PWAs, and training portals like our work on LightRite Academy and kitchen admin dashboards.'
             },
             {
-                title: 'Document-Grounded Internal AI',
+                title: 'AI Tooling & Token Capacity Advisory',
                 description:
-                    'Private assistants trained strictly on your own SOPs, specs, catalogs, or project files — built with Gemini, LangChain, or self-hosted Ollama where privacy demands it.'
+                    'Straight answers on which AI tools are worth paying for, how token limits scale, and hands-on training so staff actually use what is built.'
             },
             {
-                title: 'Long-Term Maintenance & Evolution',
+                title: 'Ongoing Fixes & New Automations',
                 description:
-                    'Teams change every quarter. Because we stay plugged in monthly, tools adapt as new staff join or new divisions open.'
+                    'As new issues pop up across HR, Accounts, Design, or Planning, we fix them inside the same ongoing monthly rhythm.'
             }
         ],
         departmentList: [
-            { team: 'Planning & Design', example: 'Clean project handoff checklists, revision tracking, and structured brief intake.' },
-            { team: 'BOQ & Estimation', example: 'Turning supplier sheets and drawings into consistent, repeatable quote drafts faster.' },
-            { team: 'Accounts & Billing', example: 'OCR invoice capture, payment follow-up reminders, and cleaner ledger exports.' },
-            { team: 'HR & Admin', example: 'Shared inbox triage, onboarding checklists, and routine document generation.' },
-            { team: 'Field & Venues', example: 'Offline-first mobile apps for stock, photos, and dispatches in low-signal sites.' },
-            { team: 'Management', example: 'Clear weekly summaries without chasing five department heads for status updates.' }
+            { team: 'Design & Content', example: 'One-prompt PPT decks with extracted brand assets and automated image generation.' },
+            { team: 'Accounts & Tally', example: 'Excel transaction sheets drafted straight into Tally from a single prompt.' },
+            { team: 'Technical Docs', example: 'Automated installation sheets, product spec sheets, and custom CAD/workflow plugins.' },
+            { team: 'HR & Branding', example: 'Internal templates, festive gift box/voucher workflows, and admin automation.' },
+            { team: 'Training & Academy', example: 'Internal learning portals such as LightRite Academy and team AI onboarding.' },
+            { team: 'Advisory', example: 'Practical guidance on CAD/video animation workflows, IoT customization, and AI token budgets.' }
         ],
         first30Days: [
-            { week: 'Week 1', title: 'Shadow Real Workflows', detail: 'Review actual spreadsheets, PDFs, and WhatsApp threads with your team — no guesswork from a slide deck.' },
-            { week: 'Week 2', title: 'Ship One High-Pain Fix', detail: 'Start with the single task burning the most staff hours and deliver a working internal prototype fast.' },
-            { week: 'Week 3', title: 'Train & Run Alongside Staff', detail: 'Roll out gently in plain English/Tamil, collect honest feedback from daily users, and remove friction points.' },
-            { week: 'Week 4', title: 'Plan Next Department Win', detail: 'Once Team 1 is saving real hours, queue up the next bottleneck on a steady monthly cadence.' }
+            { week: 'Week 1', title: 'Sit With Your Teams', detail: 'Look directly at real Excel sheets, Tally files, PPT templates, and CAD/video processes.' },
+            { week: 'Week 2', title: 'Build the Biggest Time-Saver', detail: 'Pick the single task burning the most staff hours and ship a working pipeline quickly.' },
+            { week: 'Week 3', title: 'Staff Rollout & Plugins', detail: 'Walk your team through the workflow in plain English or Tamil and smooth out daily edge cases.' },
+            { week: 'Week 4', title: 'Move to the Next Department', detail: 'Once Team 1 saves real hours, tackle the next slow job across Accounts, Design, HR, or Ops.' }
         ],
         beforeAfter: [
             {
-                label: 'Daily data entry',
-                before: 'Staff spend hours re-typing numbers from photographed bills, PDFs, and email attachments into Excel.',
-                after: 'Tools extract, structure, and double-check details in seconds so staff only review exceptions.'
+                label: 'Client PPT decks',
+                before: 'Three team members spend a full working day assembling images and formatting one deck.',
+                after: 'Brand template assets plus one prompt deliver the draft presentation in about 20 minutes.'
             },
             {
-                label: 'Cross-team handoffs',
-                before: 'Tasks vanish inside long WhatsApp threads and nobody knows whose desk a file is waiting on.',
-                after: 'Clear shared status across teams with automatic nudges before deadlines slip.'
+                label: 'Tally accounting',
+                before: 'Accounts staff spend up to 15 days keying transaction rows from Excel into Tally by hand.',
+                after: 'Drop in the Excel sheet and draft directly into Tally from one prompt.'
             },
             {
-                label: 'Institutional memory',
-                before: 'Key workflows live only inside one employee’s head and walk out the door when they resign.',
-                after: 'Reliable tools and documented processes owned 100% by the company.'
+                label: 'AI adoption',
+                before: 'Departments test random paid tools with no guidance on token limits or real ROI.',
+                after: 'One hands-on partner advises every team on tools, capacity, and practical daily use.'
             }
         ],
-        honestNoteTitle: 'Privacy, ownership & staff adoption',
+        honestNoteTitle: 'Built around tools your staff already knows',
         honestNoteBody: [
-            'Internal company data is sensitive. We sign NDAs up front, keep databases and APIs inside accounts your company owns, and can deploy self-hosted models (such as Ollama) when files should not leave your control.',
-            'Even better software fails if your staff hates opening it. We keep screens dead simple — if your team can use WhatsApp and Excel, they can use what we ship.'
+            'You rarely need to throw away Tally, Excel, PowerPoint, or CAD to move faster. Most big time savings come from connecting those exact files with clean, reliable pipelines.',
+            'We sign NDAs upfront and keep accounts, code, and company data inside your own control.'
         ],
         proofPartnerIds: ['litelab'],
         faqs: [
             {
-                q: 'Will we have to replace Excel, Tally, or Zoho overnight?',
-                a: 'No. We usually integrate cleanly with the tools your team already relies on and only replace the broken manual gaps around them.'
+                q: 'Can you automate Tally from Excel safely?',
+                a: 'Yes. Accounts keeps full review control while the pipeline drafts entries directly from your structured Excel sheets, cutting weeks of repetitive typing.'
             },
             {
-                q: 'Can you automate more than one department at a time?',
-                a: 'Yes — with LiteLab Design Consultants (~35 people), we have worked across Planning, Design, BOQ, Content, Accounts, and HR over 6+ months. We still roll out one clear win at a time so nobody gets overwhelmed.'
+                q: 'How does the 20-minute PPT pipeline keep our brand look?',
+                a: 'We extract your real brand fonts, layouts, and template assets upfront so every generated deck looks like your studio designed it.'
             },
             {
-                q: 'How is confidential business data protected?',
-                a: 'We sign NDAs before discovery, deploy on infrastructure owned by your company, and restrict AI assistants strictly to your own files.'
+                q: 'Do you help us pick the right AI plans and token limits?',
+                a: 'Yes. Advising teams on model choices, token capacity, and practical employee training is a core part of our monthly work at LiteLab.'
             },
             {
-                q: 'Do you charge hourly for maintenance tweaks?',
-                a: 'No. Ongoing monthly partners get continuous support, tweaks, and new workflow additions within a clean agreed monthly scope.'
+                q: 'We only have a rough idea of what is slow. Can we still talk?',
+                a: 'Absolutely. Reach out for a free chat and we will walk through your day-to-day work together to spot the easiest wins first.'
             }
         ]
     }

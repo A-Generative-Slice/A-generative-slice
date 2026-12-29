@@ -1,9 +1,9 @@
-# A Generative Slice — Full Context
+# A Generative Slice: Full Context
 
 ## Overview
 A Generative Slice is an MSME-registered studio in Nungambakkam, Chennai (`UDYAM-TN-02-0471493`), founded and led by Mohammed Hussain (`@smdhussain06`).
 
-Rather than selling one-off disconnected builds and disappearing, A Generative Slice embeds inside growing companies (typically 5 to 50+ people) as their **Dedicated Monthly AI & Tech Wing** — handling the technical, content, outreach, and internal automation work that founders and staff don't have time to run themselves.
+We step inside growing companies as their Dedicated Monthly AI & Tech Wing. We locate whatever eats the most hours every week (decks, Tally entries, daily reels, outreach emails, websites, order tracking) and build practical systems that keep running every day.
 
 ## Contact & Verification
 - **Website**: https://agenerativeslice.com/
@@ -12,31 +12,31 @@ Rather than selling one-off disconnected builds and disappearing, A Generative S
 - **Office**: No: 144, Valluvar Kottam High Rd, Nungambakkam, Chennai, Tamil Nadu 600034, India (13.05692° N, 80.24248° E)
 - **Hours**: Monday to Friday, 9:00 AM to 7:00 PM IST
 - **Google Business Profile**: https://www.google.com/maps/place/?q=place_id:ChIJe2hSqp1nUjoRsJ4PWE7ZEBs (Reviews: https://g.page/r/CbCeD1hO2RAbECE/review)
-- **Pricing Policy**: No rigid public price tiers. Every partnership begins with a free initial Business AI Audit and NDA on request, followed by a private monthly scope matched to actual workload.
+- **Pricing Policy**: No rigid public price tiers. Every partnership starts with a free walk-through call (open even to founders with zero AI knowledge) and NDA on request, followed by a private monthly scope matched to actual work.
 
 ## Service Pillars
-1. **Websites, Daily AI Video & Local Growth** (`/services/content-web/`)
-   - Fast company websites, ordering stores, daily AI reels and video content, local Google SEO, and Meta Ads wired to WhatsApp.
+1. **Websites, Daily Reels & Local Growth** (`/services/content-web/`)
+   - Fast websites, linked lead forms, ordering stores, kitchen/order admin panels, 1 custom researched 2D/3D animated reel per day, local Google SEO, and Meta Ads.
 2. **Client Pitching, Leads & WhatsApp Sales** (`/services/leads-sales/`)
-   - Buyer research, personalized outreach and pitching, WhatsApp Business API replies (Tamil & English), and polite automated follow-ups.
+   - Verified buyer lists, ~80 daily personalized pitch emails, Tamil/English WhatsApp Business API replies, and timed follow-ups.
 3. **Multi-Team Ops & Internal AI Automation** (`/services/team-automation/`)
-   - Hands-on audits across Planning, Design, BOQ, Accounts, HR, and Operations to turn slow PDF/Excel/email chores into reliable internal tools.
+   - Brand-template PPT deck pipelines, Excel-to-Tally accounting automation, installation and spec sheets, LightRite Academy work, custom plugins, and AI token-capacity consulting across Design, Accounts, HR, and Planning.
 
 ## Active Monthly Partners
-- **LiteLab Design Consultants LLP** (https://www.litelab.in/): 6+ months working alongside a ~35-person architectural lighting practice (Chennai, Bengaluru, Hyderabad, Dubai, Milan, Colombo) — automating day-to-day workflows across 3 teams spanning Planning, Design, BOQ, Content, Accounts, and HR.
-- **NAS Design & Construction** (https://nasdesignconstruction.com/): Website built and maintained plus daily AI video and social content pipeline; expanding monthly scope.
-- **Your Huckleberry** (https://yourhuckleberry.in/): Eggless bakery ordering store plus ongoing local SEO, automated client pitching, and Meta Ads.
+- **LiteLab Design Consultants LLP** (https://www.litelab.in/): 6 months embedded inside a 35-person international lighting consultancy (Chennai, Bengaluru, Dubai & global offices). Delivered a PPT pipeline turning 3 people's full-day work into 20 minutes from one prompt, Excel-to-Tally automation compressing 15 days of manual entry into a single run, installation/spec sheets, LightRite Academy work, plugins, and ongoing AI advisory.
+- **NAS Design & Construction** (https://nasdesignconstruction.com/): Website, local SEO, linked forms, and Instagram, YouTube, and Facebook pages. Publish 1 custom researched 2D/3D animated reel per day, hitting 20,000 reach in Month 1 and moving into paid ads.
+- **Your Huckleberry** (https://yourhuckleberry.in/): Ordering website and kitchen admin panel for a 10-person eggless cake kitchen, local SEO growth, and ~80 daily custom pitch emails (including seasonal Christmas hamper pushes).
 
 ## Earlier Shipped Systems (6)
 - **Sree Ambal Catering**: Offline-first PWA banquet inventory in Tamil and English for remote wedding venues.
 - **Rose Chemicals**: B2B chemical distribution portal with Razorpay reconciliation and Sarvam AI WhatsApp ordering.
 - **Arusuvai Arasu**: 60-second banquet quotation builder outputting branded PDF proposals.
-- **Project Mald**: Multi-warehouse trading ERP with Tesseract OCR + Gemini invoice parsing.
+- **Project Mald**: Multi-warehouse trading ERP with Tesseract OCR and Gemini invoice parsing.
 - **NAS Internationals**: Visa consulting portal with AI pre-flight document auditing.
 - **Velvet Trunk**: Interactive SVG floorplan booth reservation engine with automated invoicing.
 
 ## In-House Engines (Slice Suite)
-Internal tools maintained at https://agenerativeslice.com/products/ to accelerate client delivery: Slice3D, SliceLeads, SliceMail, SliceInbox, SlicePPT, SliceDAM, and SliceClass.
+Internal tools maintained at https://agenerativeslice.com/products/ to speed up client delivery: Slice3D, SliceLeads, SliceMail, SliceInbox, SlicePPT, SliceDAM, and SliceClass.
 
 ## Chennai Service Pages
 - https://agenerativeslice.com/chennai/
@@ -48,7 +48,7 @@ Internal tools maintained at https://agenerativeslice.com/products/ to accelerat
 - https://agenerativeslice.com/chennai/ai-chatbots/
 
 ## Insights & Community
-- https://agenerativeslice.com/insights/custom-software-cost-chennai/ (scoping & evaluation guide — no rigid public prices)
+- https://agenerativeslice.com/insights/custom-software-cost-chennai/
 - https://agenerativeslice.com/insights/ai-automation-real-estate-chennai/
 - https://agenerativeslice.com/insights/sree-ambal-catering/
 - https://agenerativeslice.com/insights/rose-chemicals/

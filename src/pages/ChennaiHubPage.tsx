@@ -22,25 +22,25 @@ const SERVICE_ICONS: Record<string, typeof Bot> = {
 
 const SERVICE_BLURBS: Record<string, string> = {
     'ai-automation': 'Agentic workflows, document OCR and follow-up systems that remove the repetitive work from your day. Live in one to three weeks.',
-    'custom-software': 'Portals, dashboards, PWAs and internal tools engineered around how your business actually runs — not forced into a template.',
+    'custom-software': 'Portals, dashboards, PWAs and internal tools built around how your business actually runs.',
     'web-development': 'Fast, conversion-focused websites, 3D showcases and e-commerce built with React, Vite and TypeScript. Designed to be found.',
     'erp-crm': 'Trading ERPs with vision-OCR invoicing, multi-currency FX, inventory and automated credit recovery. Custom-built, milestone-delivered.',
     'whatsapp-automation': 'Official WhatsApp Business API ordering, lead follow-up and support flows in Tamil and English, with compliant templates.',
-    'ai-chatbots': 'RAG-grounded assistants for your website, WhatsApp and internal tools — answers from your own documents, not hallucinations.'
+    'ai-chatbots': 'RAG-grounded assistants for your website, WhatsApp and internal tools, answering strictly from your own documents.'
 };
 
 const HUB_FAQS = [
     {
         q: 'How does working with your Chennai studio start?',
-        a: 'Every engagement begins with a free Business AI Audit — a walk-through of how your teams work day to day. Instead of rigid public price boxes, we send a clear, tailored monthly scope privately once we understand your real workload.'
+        a: 'Every engagement begins with a free walk-through call of how your teams work day to day. We then send a clear monthly scope privately once we understand your real workload.'
     },
     {
         q: 'How quickly do we see results?',
-        a: 'We start with your single biggest bottleneck — whether daily AI videos, a fast website, WhatsApp lead follow-ups, or automating Excel/BOQ chores — so you feel real relief in Month 1 before expanding.'
+        a: 'We start with your single biggest slow job, whether daily 2D/3D reels, a fast website, email pitching, or PPT and Tally pipelines, so you feel real relief in Month 1.'
     },
     {
         q: 'Do you only work with businesses in Chennai?',
-        a: 'No. Our studio is headquartered in Nungambakkam, Chennai, and we meet local clients in person whenever helpful, while running monthly workflows remotely for multi-city teams like LiteLab across Chennai, Bengaluru, Hyderabad, Dubai, Milan, and Colombo.'
+        a: 'No. Our studio is headquartered in Nungambakkam, Chennai, and we meet local clients in person whenever helpful, while running monthly workflows remotely for multi-city teams like LiteLab across Chennai, Bengaluru, Dubai, and global offices.'
     },
     {
         q: 'Who owns the website, accounts, and tools?',
@@ -48,7 +48,7 @@ const HUB_FAQS = [
     },
     {
         q: 'Can you build workflows that work in Tamil?',
-        a: 'Yes. Several of our production systems handle Tamil and English side by side — including multilingual catalogs for Sree Ambal Catering and conversational WhatsApp ordering for Rose Chemicals powered by Sarvam AI.'
+        a: 'Yes. Several of our production systems handle Tamil and English side by side, including multilingual catalogs for Sree Ambal Catering and conversational WhatsApp ordering for Rose Chemicals powered by Sarvam AI.'
     }
 ];
 
@@ -140,10 +140,10 @@ export const ChennaiHubPage = () => {
                             className="space-y-5 text-left"
                         >
                             <p className="text-black/70 dark:text-white/70 text-lg leading-relaxed">
-                                A Generative Slice is a dedicated AI &amp; Tech Wing headquartered in Nungambakkam, Chennai, led by Mohammed Hussain. We plug into growing companies every month — spanning daily AI videos, websites, client pitching, WhatsApp automation, and multi-team internal systems — with three active monthly partners and six earlier shipped systems.
+                                A Generative Slice is a dedicated AI &amp; Tech Wing headquartered in Nungambakkam, Chennai, led by Mohammed Hussain. We work inside growing companies every month across daily 2D and 3D reels, websites, client pitching, WhatsApp automation, and internal pipelines, backed by three active monthly partners and six earlier shipped systems.
                             </p>
                             <p className="text-black/60 dark:text-white/60 text-base leading-relaxed">
-                                This hub maps our specialized Chennai capabilities. Every partnership starts with a free Business AI Audit and a clear private monthly scope — zero jargon walls and zero generic public price boxes.
+                                This hub maps our specialized Chennai capabilities. Even if you have zero AI knowledge, start with a free call and ask anything.
                             </p>
                         </motion.div>
                     </div>
@@ -225,19 +225,19 @@ export const ChennaiHubPage = () => {
                         </h2>
                         <div className="space-y-4 text-[15px] leading-relaxed text-black/60 dark:text-white/60">
                             <p>
-                                Most agencies bill by the hour and vanish after launch. We work as your ongoing tech wing instead — mapping your real workflows first, delivering practical Month 1 wins, and staying reachable on phone and WhatsApp while keeping 100% of accounts, domains, and code under your ownership.
+                                Most agencies bill by the hour and vanish after launch. We stay on as your ongoing tech wing, mapping your real workflows first, delivering Month 1 wins, and staying reachable on phone and WhatsApp while accounts, domains, and code remain yours.
                             </p>
                             <p>
-                                We also build like a product laboratory, not a body shop. Our own Slice Suite — seven open-core products including Slice3D, SliceLeads, SliceMail and SliceClass — means the patterns we sell you are patterns we run ourselves. When we automate document reading, lead follow-up or mailbox triage for a client, we are deploying capabilities already proven in our own stack, on real infrastructure, with real users.
+                                We also maintain our own internal tools, the seven Slice Suite engines including Slice3D, SliceLeads, SliceMail, and SliceClass. When we automate document reading, outreach, or mailbox triage for a partner, we build on patterns already running inside our own stack.
                             </p>
                             <p>
-                                And we understand how this city does business. A trading house near Parrys Corner, a manufacturer in the Ambattur industrial estate, a services firm on the OMR corridor and a banquet caterer serving remote venues along ECR all run on different rhythms. We have shipped systems for Chennai businesses at every one of those ends — in Tamil and English, on WhatsApp and on the web — so the system we scope for you fits your reality instead of forcing your reality into a template.
+                                And we understand how this city does business. A trading house near Parrys Corner, a manufacturer in Ambattur, a services firm on OMR, and a banquet caterer serving venues along ECR all run on different rhythms. We ship in Tamil and English, on WhatsApp and the web, matching how your team already works.
                             </p>
                         </div>
                         <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {[
                                 'Free first consultation and honest scoping',
-                                'Private tailored monthly scope (no rigid public prices)',
+                                'Private monthly scope with zero public price boxes',
                                 'Milestone delivery you can demo and test',
                                 'Tamil and English systems where it matters',
                                 'You own the code, data and infrastructure',
@@ -261,7 +261,7 @@ export const ChennaiHubPage = () => {
                         Real systems running in real Chennai businesses
                     </h2>
                     <p className="text-black/60 dark:text-white/60 leading-relaxed max-w-3xl mx-auto mb-10">
-                        Sree Ambal Catering coordinates banquet inventory across remote venues with an offline-first PWA and a Tamil/English catalog. Rose Chemicals takes B2B orders through conversational WhatsApp powered by Sarvam AI. Arusuvai Arasu produces a banquet quotation in about 60 seconds and turns it into a PDF proposal. Project Mald runs a full trading ERP with vision-OCR invoice reading, multi-currency FX and automated credit recovery. These are production systems with daily users — not mockups.
+                        Sree Ambal Catering coordinates banquet inventory across remote venues with an offline-first PWA and a Tamil/English catalog. Rose Chemicals takes B2B orders through conversational WhatsApp powered by Sarvam AI. Arusuvai Arasu produces a banquet quotation in about 60 seconds and turns it into a PDF proposal. Project Mald runs a full trading ERP with vision-OCR invoice reading, multi-currency FX and automated credit recovery. Every system here runs daily with real users.
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <Link to="/projects/" className="group bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-2xl p-6 shadow-sm hover:border-orange-500/40 hover:shadow-md transition-all duration-300">
@@ -343,7 +343,7 @@ export const ChennaiHubPage = () => {
                             </div>
                             <div>
                                 <p className="text-sm text-black/60 dark:text-white/60 leading-relaxed mb-5">
-                                    We meet clients in person at the Nungambakkam studio or at their place of business, and we serve the whole city — from the trading houses of Parrys Corner and Koyambedu to the IT corridor on OMR, the industrial estates of Guindy and Ambattur, and the hospitality businesses along ECR. Remote delivery works exactly the same way: calls, WhatsApp and milestone demos.
+                                    We meet clients in person at the Nungambakkam studio or at their place of business, serving the whole city from Parrys Corner and Koyambedu to OMR, Guindy, Ambattur, and ECR. Remote delivery works the same way through calls, WhatsApp, and live demos.
                                 </p>
                                 <p className="text-xs font-bold uppercase tracking-widest text-black/40 dark:text-white/40 mb-3">Areas we serve</p>
                                 <div className="flex flex-wrap gap-2">
