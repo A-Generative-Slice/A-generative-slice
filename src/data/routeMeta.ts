@@ -40,8 +40,20 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     description: 'AI chatbot development in Chennai: document-grounded assistants for websites, WhatsApp, and internal divisions built with Gemini, LangChain, and Ollama.'
   },
   '/insights': {
-    title: 'Insights — AI Playbooks & Case Studies | A Generative Slice',
-    description: 'Practical AI automation playbooks, scoping frameworks, and real client case studies from A Generative Slice, Chennai.'
+    title: 'Insights — AI Case Studies & Playbooks | A Generative Slice',
+    description: 'Deep case studies from LiteLab, NAS Design & Construction, and Your Huckleberry, plus practical AI playbooks written in plain language.'
+  },
+  '/insights/litelab-ppt-tally-autocad-ai': {
+    title: 'LiteLab Case Study: PPT Decks, Tally & AutoCAD BOQ Automation',
+    description: 'Six months embedded inside LiteLab Design Consultants LLP: turning 3 people’s full-day PPT work into 20 minutes, compressing 15 days of Tally entry into one prompt, and linking AI prompting to AutoCAD BOQs.'
+  },
+  '/insights/nas-design-3-audience-reel-system': {
+    title: 'NAS Design Case Study: 20,000 Reach in Month 1 With 3-Audience Reels',
+    description: 'How A Generative Slice built NAS Design & Construction’s website, SEO, social channels, and daily 3-audience animation framework to hit 20,000 reach in Month 1 without generic AI video templates.'
+  },
+  '/insights/your-huckleberry-ordering-crm-pitching': {
+    title: 'Your Huckleberry Case Study: 3D Ordering Website, Kitchen CRM & 80 Daily Pitches',
+    description: 'How A Generative Slice built a 3D-animated ordering website with scan-and-verify checkout, a kitchen CRM, local SEO, and ~80 daily corporate pitch emails for a 10-person cake kitchen.'
   },
   '/insights/custom-software-cost-chennai': {
     title: 'How to Scope & Evaluate an AI or Software Partner in Chennai',

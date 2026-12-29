@@ -2,9 +2,16 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-    ArrowRight, Calendar, Check, MailOpen, Phone, Send, Sparkles, Boxes, Layers
+    ArrowRight, Calendar, Check, MailOpen, Phone, Send, Sparkles, Boxes, Layers,
+    Film, Megaphone, Cpu
 } from 'lucide-react';
-import { CHARACTER_ACCENTS, SERVICE_CATEGORIES } from '../data/servicesData';
+import { SERVICE_CATEGORIES } from '../data/servicesData';
+
+const PILLAR_ICONS = {
+    'content-web': Film,
+    'leads-sales': Megaphone,
+    'team-automation': Cpu
+} as const;
 import { buildWhatsAppFallbackUrl } from '../data/config';
 import { submitForm } from '../utils/formSubmit';
 
@@ -97,7 +104,7 @@ export const ServicesListSection = () => {
                 {/* 3 Core Category Cards with subtle cherry-on-top character accents */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-24">
                     {SERVICE_CATEGORIES.map((cat, i) => {
-                        const char = CHARACTER_ACCENTS[cat.character];
+                        const Icon = PILLAR_ICONS[cat.slug];
                         return (
                             <div
                                 key={cat.slug}
@@ -113,15 +120,8 @@ export const ServicesListSection = () => {
                                                 {cat.shortLabel}
                                             </h2>
                                         </div>
-                                        <div className="w-16 h-20 shrink-0 -mt-1 -mr-1 flex items-end justify-center">
-                                            <img
-                                                src={char.src}
-                                                alt={char.alt}
-                                                width={char.width}
-                                                height={char.height}
-                                                loading="lazy"
-                                                className="max-h-20 w-auto object-contain drop-shadow-[0_8px_14px_rgba(0,0,0,0.18)] group-hover:scale-105 transition-transform duration-300"
-                                            />
+                                        <div className="w-12 h-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0 group-hover:bg-orange-500 group-hover:border-orange-500 transition-all duration-300">
+                                            <Icon className="w-5 h-5 text-orange-500 group-hover:text-white transition-colors" />
                                         </div>
                                     </div>
 
@@ -204,19 +204,19 @@ export const ServicesListSection = () => {
                     </Link>
 
                     <Link
-                        to="/chennai/"
+                        to="/insights/"
                         className="group rounded-3xl p-7 bg-white dark:bg-[#111111] border border-black/5 dark:border-white/10 hover:border-orange-500/40 transition-all flex items-start gap-4"
                     >
                         <div className="w-12 h-12 rounded-2xl bg-orange-500/10 text-orange-500 flex items-center justify-center shrink-0">
                             <Layers className="w-6 h-6" />
                         </div>
                         <div className="min-w-0">
-                            <p className="text-[11px] font-bold uppercase tracking-widest text-orange-500 mb-1">Local Specialties</p>
+                            <p className="text-[11px] font-bold uppercase tracking-widest text-orange-500 mb-1">Deep Case Studies</p>
                             <h3 className="text-lg font-black text-black dark:text-white mb-1 group-hover:text-orange-500 transition-colors">
-                                Explore our Chennai Hub
+                                Read our partner breakdowns
                             </h3>
                             <p className="text-xs text-black/60 dark:text-white/60 leading-relaxed">
-                                Looking for ERP, WhatsApp API, RAG chatbots, or custom software specifics in Chennai? Browse the six dedicated local pages.
+                                Full write-ups covering LiteLab’s PPT/Tally/AutoCAD workflows, NAS Design’s 20K Month 1 reel framework, and Your Huckleberry’s CRM and pitching engine.
                             </p>
                         </div>
                     </Link>

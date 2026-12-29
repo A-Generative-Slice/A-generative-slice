@@ -57,28 +57,17 @@ export const ProjectsSection = () => {
             <div className="max-w-6xl mx-auto">
                 {/* Header */}
                 <div className="text-center mb-16">
-                    <motion.div
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 text-orange-500 font-bold tracking-widest uppercase text-xs mb-4"
-                    >
+                    <div className="inline-flex items-center gap-2 text-orange-500 font-bold tracking-widest uppercase text-xs mb-4">
                         <Sparkles className="w-3.5 h-3.5" />
                         Active Monthly Partners &amp; Shipped Systems
-                    </motion.div>
-                    <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.08 }}
-                        className="text-4xl md:text-5xl font-black text-[#0F172A] dark:text-white mb-6 tracking-tight font-heading"
-                    >
+                    </div>
+                    <h1 className="text-4xl md:text-5xl font-black text-[#0F172A] dark:text-white mb-6 tracking-tight font-heading">
                         Real Businesses We Run{' '}
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5C00] to-[#FF8C1A]">
                             AI &amp; Tech
                         </span>{' '}
                         For
-                    </motion.h1>
+                    </h1>
                     <p className="text-[#64748B] dark:text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
                         Our three active monthly AI Wing partners first, followed by six earlier production systems shipped across Chennai.
                     </p>
@@ -95,67 +84,82 @@ export const ProjectsSection = () => {
                         </span>
                     </div>
 
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-7">
-                        {ACTIVE_PARTNERS.map((partner, idx) => (
-                            <motion.div
+                    <div className="space-y-7">
+                        {ACTIVE_PARTNERS.map((partner) => (
+                            <div
                                 key={partner.id}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.35, delay: idx * 0.07 }}
-                                className="rounded-3xl border border-orange-500/20 bg-white dark:bg-[#111111] p-8 flex flex-col justify-between shadow-xl shadow-black/5 dark:shadow-none hover:border-[#FF5C00]/50 transition-all duration-300"
+                                className="rounded-3xl border border-orange-500/20 bg-white dark:bg-[#111111] p-8 md:p-10 shadow-xl shadow-black/5 dark:shadow-none hover:border-[#FF5C00]/50 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
                             >
-                                <div>
-                                    <div className="flex items-center justify-between gap-4 mb-5">
-                                        <div className="w-14 h-14 rounded-2xl bg-[#fafafa] border border-black/5 p-2 flex items-center justify-center shrink-0">
+                                <div className="lg:col-span-5">
+                                    <div className="flex items-center gap-4 mb-5">
+                                        <div className="w-16 h-16 rounded-2xl bg-[#fafafa] border border-black/5 p-2 flex items-center justify-center shrink-0">
                                             <img src={partner.logo} alt={partner.name} className="w-full h-full object-contain" />
                                         </div>
-                                        <span className="px-3 py-1 rounded-full bg-orange-500/10 text-[10px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
-                                            {partner.tenure}
-                                        </span>
+                                        <div className="flex flex-col gap-1">
+                                            <span className="inline-block w-fit px-3 py-1 rounded-full bg-orange-500/10 text-[10px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+                                                {partner.tenure}
+                                            </span>
+                                            <span className="text-xs font-bold text-black/60 dark:text-white/60">
+                                                {partner.headlineMetric}
+                                            </span>
+                                        </div>
                                     </div>
 
                                     <p className="text-[11px] font-bold uppercase tracking-widest text-[#FF5C00] mb-1">
                                         {partner.industry}
                                     </p>
-                                    <h3 className="text-2xl font-black text-[#0F172A] dark:text-white tracking-tight mb-1">
+                                    <h3 className="text-2xl md:text-3xl font-black text-[#0F172A] dark:text-white tracking-tight mb-1">
                                         {partner.name}
                                     </h3>
                                     <p className="text-xs text-[#64748B] dark:text-white/45 mb-4">
                                         {partner.location}
                                     </p>
-                                    <p className="text-sm text-[#0F172A]/75 dark:text-white/70 leading-relaxed mb-5">
+                                    <p className="text-sm sm:text-base text-[#0F172A]/75 dark:text-white/70 leading-relaxed mb-5">
                                         {partner.summary}
                                     </p>
 
-                                    <ul className="space-y-2.5 mb-6 pt-4 border-t border-black/5 dark:border-white/5">
-                                        {partner.whatWeRun.map((item) => (
-                                            <li key={item} className="flex items-start gap-2 text-xs text-[#0F172A]/80 dark:text-white/75 leading-relaxed">
-                                                <CheckCircle2 className="w-4 h-4 text-[#FF5C00] shrink-0 mt-0.5" />
-                                                <span>{item}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-
-                                <div className="pt-4 border-t border-black/5 dark:border-white/5 flex items-center justify-between gap-2 flex-wrap">
                                     <div className="flex flex-wrap gap-1.5">
                                         {partner.scopeTags.map((tag) => (
-                                            <span key={tag} className="px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/5 text-[10px] font-semibold text-black/60 dark:text-white/60">
+                                            <span key={tag} className="px-2.5 py-1 rounded-full bg-black/5 dark:bg-white/5 text-[10px] font-semibold text-black/65 dark:text-white/65">
                                                 {tag}
                                             </span>
                                         ))}
                                     </div>
-                                    <a
-                                        href={partner.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF5C00] text-white font-bold text-xs hover:bg-[#FF8C1A] transition-all shadow-md shadow-[#FF5C00]/20"
-                                    >
-                                        Visit Live <ArrowUpRight className="w-3.5 h-3.5" />
-                                    </a>
                                 </div>
-                            </motion.div>
+
+                                <div className="lg:col-span-7 flex flex-col justify-between h-full lg:border-l lg:border-black/5 lg:dark:border-white/10 lg:pl-8">
+                                    <div>
+                                        <p className="text-[11px] font-bold uppercase tracking-widest text-black/45 dark:text-white/45 mb-4">
+                                            What we run every month
+                                        </p>
+                                        <ul className="space-y-3 mb-7">
+                                            {partner.whatWeRun.map((item) => (
+                                                <li key={item} className="flex items-start gap-2.5 text-sm text-[#0F172A]/80 dark:text-white/75 leading-relaxed">
+                                                    <CheckCircle2 className="w-4 h-4 text-[#FF5C00] shrink-0 mt-1" />
+                                                    <span>{item}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    <div className="pt-5 border-t border-black/5 dark:border-white/5 flex flex-wrap items-center gap-3">
+                                        <Link
+                                            to={partner.caseStudyTo}
+                                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF5C00] text-white font-bold text-xs hover:bg-[#FF8C1A] transition-all shadow-md shadow-[#FF5C00]/20"
+                                        >
+                                            <BookOpen className="w-3.5 h-3.5" /> Read Full Case Study
+                                        </Link>
+                                        <a
+                                            href={partner.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl border border-black/15 dark:border-white/15 text-[#0F172A] dark:text-white font-bold text-xs hover:border-[#FF5C00]/50 transition-all"
+                                        >
+                                            Visit Live Site <ArrowUpRight className="w-3.5 h-3.5" />
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                         ))}
                     </div>
                 </div>

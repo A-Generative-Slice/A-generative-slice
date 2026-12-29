@@ -2,6 +2,231 @@ import type { InsightEntry } from './contentTypes';
 
 export const INSIGHTS: InsightEntry[] = [
     {
+        slug: 'litelab-ppt-tally-autocad-ai',
+        kind: 'case-study',
+        client: 'LiteLab Design Consultants LLP',
+        industry: 'Architectural Lighting Consultancy',
+        title: 'LiteLab Case Study: PPT Decks, Tally & AutoCAD BOQ Automation',
+        h1: 'How We Automated PPT Decks, Tally Entry, and AutoCAD BOQs Inside a 35-Person Lighting Firm',
+        description: 'Six months embedded inside LiteLab Design Consultants LLP: turning 3 people’s full-day PPT work into 20 minutes, compressing 15 days of Tally entry into one prompt, and linking AI prompting to AutoCAD BOQs.',
+        kicker: 'Case Study · Active Monthly Partner',
+        date: '2026-12-29',
+        readMins: 8,
+        intro: [
+            'LiteLab Design Consultants LLP is an international architectural lighting consultancy with around 35 people working across Chennai, Bengaluru, Dubai, and global project offices. When A Generative Slice first walked in, the conversation started around websites. An internal IT team already owned their web build, which forced an honest look at where hours actually disappeared inside the company.',
+            'That turning point reshaped our entire studio. Over six months embedded directly alongside LiteLab’s CEO Iftikar Ilyas, the design head and his three-person team, the accounts and HR lead, and the AutoCAD and IoT engineering team, we built repeatable AI pipelines tied to the exact tools they already opened every day.'
+        ],
+        challenge: [
+            'Client pitch decks ate enormous design bandwidth. The design head and a three-person crew spent a full working day sourcing visuals, matching brand layouts, and assembling a single project presentation.',
+            'Accounting and HR work relied heavily on manual spreadsheet transfers. Transaction sheets in Excel took up to 15 days of repetitive manual entry into Tally, pulling senior attention away from higher-value finance and operations decisions.',
+            'AutoCAD and project engineering teams handled complex lighting layouts, IoT customizations, installation sheets, and BOQ costing references across tight client deadlines. Looking up specs and drafting BOQs manually repeated the same cognitive work on every project.'
+        ],
+        solution: [
+            'For the design team, we extracted LiteLab’s official brand template assets and built a single-prompt presentation pipeline. Feed in the project brief and one prompt analyzes the requirements, generates matching visual imagery, and outputs a clean formatted deck ready for client review.',
+            'For accounts and HR, we built an Excel-to-Tally workflow. Staff drop a structured transaction Excel file in, trigger a single prompt, and review drafted Tally entries with full human oversight. We also supported HR, CRM, and day-to-day customer tracking routines for the same leadership desk.',
+            'For the AutoCAD and IoT team, we connected AI prompting workflows directly to AutoCAD so engineers can analyze drawings, draft BOQs, and reference costing logic faster. Alongside those three core pipelines, we shipped installation sheet and spec sheet flows, worked on LightRite Academy, delivered custom plugins, and advised teams on AI tool pricing and token capacity limits.'
+        ],
+        results: [
+            { value: '20 min', label: 'PPT draft turnaround, down from 3 people working a full day' },
+            { value: '1 prompt', label: 'Excel-to-Tally drafting run, down from 15 days of manual entry' },
+            { value: '3 teams', label: 'Design, Accounts & HR, and AutoCAD engineering automated together' },
+            { value: '6 months', label: 'Embedded monthly partnership with ongoing plugins and AI advisory' }
+        ],
+        stack: ['Python', 'AutoCAD Integration', 'Tally Automation', 'Excel Pipelines', 'Image Generation', 'Brand Asset Extraction', 'Custom Plugins', 'AI Token Advisory'],
+        sections: [
+            {
+                id: 'why-websites-were-not-the-answer',
+                title: 'Why stepping past the website request changed everything',
+                paragraphs: [
+                    'Early agencies often push a new website even when a company already has a team handling web work. Sitting down with LiteLab’s CEO and listening to department leads made the real priority obvious: recurring internal tasks were burning full working days across multiple offices.',
+                    'Spending time inside design reviews, accounts desks, and AutoCAD conversations uncovered problems no discovery form would ever reveal. The highest-leverage automations rarely look flashy in a screenshot. They simply give experienced staff their week back.'
+                ]
+            },
+            {
+                id: 'talking-to-staff-before-automating',
+                title: 'Keeping existing software teams already trust',
+                paragraphs: [
+                    'Nobody inside LiteLab had to abandon PowerPoint, Excel, Tally, or AutoCAD. By anchoring every pipeline inside the file formats and templates staff already used, adoption stayed fast and review control stayed with department heads.',
+                    'We also treated AI tool cost as an engineering decision. Advising leadership on which plans justify the bill and how token capacity scales kept experiments practical as more teams began using automated workflows.'
+                ]
+            },
+            {
+                id: 'extending-to-docs-and-academy',
+                title: 'Compounding value inside a monthly partnership',
+                paragraphs: [
+                    'Once the deck and Tally workflows proved themselves, additional wins stacked naturally: installation sheets, spec sheets, video animation process consulting, festive branding items like custom gift boxes and vouchers, and LightRite Academy work.',
+                    'That steady rhythm explains why an embedded monthly tech wing produces deeper gains over six months than isolated one-off projects.'
+                ]
+            }
+        ],
+        faqs: [
+            {
+                q: 'Did the PPT pipeline replace the design team?',
+                a: 'No. It removed hours of repetitive layout and asset assembly so the design head and three designers can focus on lighting direction, storytelling, and final polish.'
+            },
+            {
+                q: 'Does accounts still verify Tally entries?',
+                a: 'Yes. The Excel-to-Tally workflow drafts entries rapidly from a single prompt while accounts keeps full review and approval control before closing books.'
+            },
+            {
+                q: 'Can this approach work outside lighting consultancies?',
+                a: 'Yes. Architecture studios, MEP contractors, interior firms, trading companies, and manufacturing offices share the same mix of client decks, Excel/Tally sheets, and technical documentation.'
+            }
+        ],
+        related: [
+            { label: 'Multi-Team Ops & Internal AI Automation', to: '/services/team-automation/' },
+            { label: 'NAS Design 20K Month-1 reel playbook', to: '/insights/nas-design-3-audience-reel-system/' },
+            { label: 'Active monthly partners', to: '/projects/' },
+            { label: 'Book a free walk-through', to: '/contact/' }
+        ]
+    },
+    {
+        slug: 'nas-design-3-audience-reel-system',
+        kind: 'case-study',
+        client: 'NAS Design & Construction',
+        industry: 'Architecture & Turnkey Civil Studio',
+        title: 'NAS Design Case Study: 20,000 Reach in Month 1 With 3-Audience Reels',
+        h1: 'How We Hit 20,000 Reach in Month 1 Using Custom 2D and 3D Reels',
+        description: 'How A Generative Slice built NAS Design & Construction’s website, SEO, social channels, and daily 3-audience animation framework to hit 20,000 reach in Month 1 without generic AI video templates.',
+        kicker: 'Case Study · Active Monthly Partner',
+        date: '2026-12-29',
+        readMins: 7,
+        intro: [
+            'Most construction and architecture studios post sporadically or upload obvious AI-generated video templates that look identical to every competitor feed. For NAS Design & Construction in Nungambakkam, Chennai, we set out to build a daily content and web system that earns trust across three very different buyer types.',
+            'Starting in Month 1, we launched their website, SEO foundation, linked inquiry forms, and Instagram, YouTube, and Facebook pages. Pairing daily publishing with researched 2D and 3D animations drove 20,000 reach in the very first month before any paid ad spend began.'
+        ],
+        challenge: [
+            'Construction buyers do not all evaluate a studio the same way. A homeowner browsing Instagram needs simple, fast clarity. An architect wants smart technical detail. A corporate decision-maker looks for scale and visual credibility.',
+            'Generic AI video generators flatten all three audiences into glossy, low-credibility clips that industry peers ignore immediately. Daily consistency only works when each video matches what the real viewer cares about.'
+        ],
+        solution: [
+            'We mapped the studio’s target market into three distinct audiences and built a dedicated animation format for each group, all anchored in NAS Design’s own brand color palette.',
+            'For architects and interior designers, we created custom 2D floorplan animations paired with clean kinetic typography. That format required zero generic AI video clips, stood out sharply in feeds, and fueled organic shares from knowledgeable peers.',
+            'For single-home buyers, we produced fast, easy-to-follow motion and image-swap reels paired with trending audio so everyday families grasped design ideas quickly. For corporate and large-ticket prospects, we built 3D render animations showing structural scale and finished quality.',
+            'Behind the scenes, the website, local SEO setup, and inquiry forms link directly into those social channels so viewers have a clean path to contact the team as paid ad campaigns roll out.'
+        ],
+        results: [
+            { value: '20,000', label: 'Organic reach hit inside Month 1 before launching paid ads' },
+            { value: '1 reel / day', label: 'Consistent daily publishing across Instagram, YouTube, and Facebook' },
+            { value: '3 formats', label: 'Custom 2D floorplans, homeowner motion reels, and 3D render animations' },
+            { value: 'Ad-ready', label: 'Website, SEO, and linked lead forms prepared for paid campaigns' }
+        ],
+        stack: ['React', 'Local SEO', '2D Floorplan Animation', 'Typography Motion', '3D Render Animation', 'Instagram Reels', 'YouTube Shorts', 'Facebook', 'Meta Ads Prep'],
+        sections: [
+            {
+                id: 'three-audience-breakdown',
+                title: 'Breaking down the 3-audience animation framework',
+                paragraphs: [
+                    'Audience research determines whether daily posting compounds or turns into noise. Every week mixes topics intentionally across three clear buckets so no single group gets bored and peer shares lift discovery.',
+                    'The surprise standout during Month 1 was the 2D floorplan animation series built strictly in the studio’s brand palette. Because architects and engineers immediately recognized the craft and real layout logic, those reels drew fast organic reach and anchored the page’s visual identity.'
+                ],
+                bullets: [
+                    'Architects and interior designers: custom 2D floorplan and typographic animations built for technical peer trust.',
+                    'Individual homebuyers: quick, readable motion reels paired with music to turn complex build steps into clear hooks.',
+                    'Corporate and commercial buyers: 3D render animations demonstrating scale, finish quality, and execution confidence.'
+                ]
+            },
+            {
+                id: 'why-foundation-precedes-ads',
+                title: 'Why the website and organic proof came before paid ads',
+                paragraphs: [
+                    'Running Meta Ads toward an empty Instagram profile and a weak website wastes budget fast. Completing the site, linked lead forms, SEO foundation, and a full month of daily reels gave NAS Design real proof before putting ad spend behind the best-performing topics.'
+                ]
+            }
+        ],
+        faqs: [
+            {
+                q: 'Do you rely on raw AI text-to-video tools for these reels?',
+                a: 'No. We use researched 2D floorplan animation, clean typographic motion, structured image-swap reels, and 3D render visuals so videos look sharp and credible for real construction buyers.'
+            },
+            {
+                q: 'Why post on Instagram, YouTube, and Facebook together?',
+                a: 'Once a reel is researched and animated in NAS Design’s brand palette, distributing across all three channels captures homeowners, peers, and older property decision-makers without extra production drag.'
+            },
+            {
+                q: 'Can this 3-audience system work for other industries?',
+                a: 'Yes. Clinics, manufacturers, interior studios, hospitality brands, and education firms all sell to distinct viewer segments that respond to different visual formats.'
+            }
+        ],
+        related: [
+            { label: 'Websites, Daily Reels & Local Growth', to: '/services/content-web/' },
+            { label: 'Your Huckleberry ordering & pitching case study', to: '/insights/your-huckleberry-ordering-crm-pitching/' },
+            { label: 'Active monthly partners', to: '/projects/' },
+            { label: 'Book a free walk-through', to: '/contact/' }
+        ]
+    },
+    {
+        slug: 'your-huckleberry-ordering-crm-pitching',
+        kind: 'case-study',
+        client: 'Your Huckleberry',
+        industry: 'Custom Cake Kitchen & Patisserie',
+        title: 'Your Huckleberry Case Study: 3D Ordering Website, Kitchen CRM & 80 Daily Pitches',
+        h1: 'Building a Lean Cake Ordering System, Kitchen CRM, and 80/Day Corporate Pitching Engine',
+        description: 'How A Generative Slice built a 3D-animated ordering website with scan-and-verify checkout, a kitchen CRM, local SEO, and ~80 daily corporate pitch emails for a 10-person cake kitchen.',
+        kicker: 'Case Study · Active Monthly Partner',
+        date: '2026-12-29',
+        readMins: 6,
+        intro: [
+            'Your Huckleberry is a 10-person custom eggless cake kitchen in Thousand Lights, Chennai, with three chefs, dedicated delivery transport, and an in-house content team that had already earned a strong Instagram following. Demand and content strength were already there.',
+            'What held growth back was operational clarity and proactive corporate outreach. We built a lean 3D-animated ordering website paired with direct payment verification, a kitchen admin CRM tracking every order step, steady local SEO, and an automated outreach engine sending roughly 80 event-timed pitches per day.'
+        ],
+        challenge: [
+            'Managing custom cake orders across chefs, delivery timing, and incoming customer messages creates friction quickly once daily order volume climbs.',
+            'A heavy off-the-shelf e-commerce stack adds unnecessary fees and rigid checkout complexity for a custom cake kitchen where orders depend on flavor options, dates, and manual payment checks.',
+            'Strong Instagram content drove organic buzz, yet corporate bulk orders for office celebrations and seasonal gifting like Christmas hampers still needed consistent daily outreach.'
+        ],
+        solution: [
+            'We shipped a fast ordering website featuring smooth 3D-style cake flow animations and a clean direct checkout flow. Customers scan and pay online, and the kitchen team verifies the payment and updates order progress directly inside the system without bloated third-party store overhead.',
+            'Behind the storefront sits a kitchen admin panel and lightweight CRM that snapshots each order from payment verification through baking and dispatch, giving the founder and chefs one clear daily view.',
+            'On the growth side, ongoing local SEO pulls new Chennai buyers straight to the store, while an automated pitching workflow sends around 80 custom email pitches per day timed to upcoming events and festive campaigns like Christmas hampers.'
+        ],
+        results: [
+            { value: '~80 / day', label: 'Customized corporate and seasonal pitch emails dispatched daily' },
+            { value: '10 people', label: 'Chefs, transport, and content aligned around one kitchen admin CRM' },
+            { value: 'Lean checkout', label: 'Scan-and-verify online ordering without heavy e-commerce bloat' },
+            { value: 'Next phase', label: 'Expanding strong SEO and outreach traction into Meta Ads' }
+        ],
+        stack: ['React 19', 'TypeScript', '3D Flow Animations', 'Tailwind CSS', 'Kitchen Admin CRM', 'QR Payment Verification', 'Local SEO', 'Automated Email Pitching'],
+        sections: [
+            {
+                id: 'why-lean-verification-beats-bloat',
+                title: 'Why lightweight scan-and-verify checkout fits custom kitchens',
+                paragraphs: [
+                    'Custom bakeries sell one-of-a-kind cake designs, flexible pickup windows, and festive hampers. Forcing buyers through a generic multi-page retail cart slows down mobile orders and piles on platform fees.',
+                    'A crisp 3D product flow paired with scan-to-pay verification and status snapshots keeps the customer experience fast while giving kitchen staff full control over production capacity.'
+                ]
+            },
+            {
+                id: 'event-based-email-pitching',
+                title: 'Pairing Instagram strength with daily corporate outreach',
+                paragraphs: [
+                    'Relying only on social media leaves revenue tied to algorithm swings. Sending roughly 80 researched, event-timed emails every day ahead of occasions like Christmas hampers builds a direct corporate sales channel alongside organic Instagram orders.',
+                    'With the website, admin CRM, local SEO, and daily email engine running together, Your Huckleberry is now preparing to add Meta Ads to multiply local reach during peak cake and gifting windows.'
+                ]
+            }
+        ],
+        faqs: [
+            {
+                q: 'Does a custom bakery need a full-scale retail e-commerce platform?',
+                a: 'Usually not. A fast ordering site with direct scan-and-verify payment and a focused kitchen admin CRM handles custom specs, verification, and order snapshots far more cleanly.'
+            },
+            {
+                q: 'Who receives the roughly 80 daily pitch emails?',
+                a: 'Corporate offices, event coordinators, and local decision-makers matched to upcoming celebrations and seasonal gifting windows such as Christmas hampers.'
+            },
+            {
+                q: 'Can this setup extend to paid ads later?',
+                a: 'Yes. Because order tracking and local SEO are already wired inside the site and CRM, turning on Meta Ads connects straight into a clean conversion flow.'
+            }
+        ],
+        related: [
+            { label: 'Client Pitching, Leads & WhatsApp Sales', to: '/services/leads-sales/' },
+            { label: 'LiteLab PPT, Tally & AutoCAD case study', to: '/insights/litelab-ppt-tally-autocad-ai/' },
+            { label: 'Active monthly partners', to: '/projects/' },
+            { label: 'Book a free walk-through', to: '/contact/' }
+        ]
+    },
+    {
         slug: 'custom-software-cost-chennai',
         kind: 'guide',
         title: 'How to Scope & Evaluate an AI or Software Partner in Chennai',

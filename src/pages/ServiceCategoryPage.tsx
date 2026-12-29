@@ -2,15 +2,21 @@ import { useMemo } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-    ArrowRight, ArrowUpRight, CheckCircle2, ChevronRight, Layers, ShieldCheck, Sparkles
+    ArrowRight, ArrowUpRight, CheckCircle2, ChevronRight, Layers, ShieldCheck, Sparkles,
+    Film, Megaphone, Cpu
 } from 'lucide-react';
 import {
     ACTIVE_PARTNERS,
-    CHARACTER_ACCENTS,
     SERVICE_CATEGORIES,
     SERVICE_CATEGORY_MAP,
     type ServiceCategory
 } from '../data/servicesData';
+
+const PILLAR_ICONS = {
+    'content-web': Film,
+    'leads-sales': Megaphone,
+    'team-automation': Cpu
+} as const;
 import { breadcrumbList, faqPage, SITE, useJsonLd } from '../utils/seo';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { ConversionCta } from '../components/ConversionCta';
@@ -54,9 +60,9 @@ export const ServiceCategoryPage = () => {
 
     if (!data) return <Navigate to="/services/" replace />;
 
-    const accent = CHARACTER_ACCENTS[data.character];
     const proofPartners = ACTIVE_PARTNERS.filter((p) => data.proofPartnerIds.includes(p.id));
     const otherCategories = SERVICE_CATEGORIES.filter((c) => c.slug !== data.slug);
+    const PillarIcon = PILLAR_ICONS[data.slug];
 
     return (
         <div
@@ -109,17 +115,27 @@ export const ServiceCategoryPage = () => {
                             </div>
                         </div>
 
-                        {/* Cherry-on-the-top character accent */}
-                        <div className="lg:col-span-4 flex justify-center lg:justify-end">
-                            <div className="relative flex items-end justify-center w-44 sm:w-52">
-                                <div className="absolute bottom-2 inset-x-4 h-24 rounded-full bg-orange-500/15 blur-2xl pointer-events-none" />
-                                <img
-                                    src={accent.src}
-                                    alt={accent.alt}
-                                    width={accent.width}
-                                    height={accent.height}
-                                    className="relative z-10 max-h-64 w-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.22)]"
-                                />
+                        {/* Proof snapshot card */}
+                        <div className="lg:col-span-4">
+                            <div className="rounded-3xl bg-[#0a0a0a] dark:bg-[#0a0a0a] border border-black/10 dark:border-white/10 p-7 text-left shadow-xl relative overflow-hidden">
+                                <div className="absolute inset-0 bg-[radial-gradient(circle_at_90%_0%,rgba(255,92,0,0.22),transparent_60%)] pointer-events-none" />
+                                <div className="relative z-10">
+                                    <div className="w-11 h-11 rounded-2xl bg-orange-500/15 border border-orange-500/30 flex items-center justify-center mb-5">
+                                        <PillarIcon className="w-5 h-5 text-orange-400" />
+                                    </div>
+                                    <p className="text-[10px] font-bold uppercase tracking-widest text-orange-400 mb-2">
+                                        Verified Client Result
+                                    </p>
+                                    <p className="text-4xl font-black text-white tracking-tight mb-1">
+                                        {data.snapshotValue}
+                                    </p>
+                                    <p className="text-sm font-bold text-white/85 mb-3">
+                                        {data.snapshotLabel}
+                                    </p>
+                                    <p className="text-xs text-white/55 leading-relaxed">
+                                        {data.snapshotNote}
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -303,7 +319,13 @@ export const ServiceCategoryPage = () => {
                                         Visit <ArrowUpRight className="w-3.5 h-3.5" />
                                     </a>
                                 </div>
-                                <p className="text-sm text-black/65 dark:text-white/65 leading-relaxed">{partner.summary}</p>
+                                <p className="text-sm text-black/65 dark:text-white/65 leading-relaxed mb-4">{partner.summary}</p>
+                                <Link
+                                    to={partner.caseStudyTo}
+                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 dark:text-orange-400 hover:underline"
+                                >
+                                    Read full case study <ArrowRight className="w-3.5 h-3.5" />
+                                </Link>
                             </div>
                         ))}
                     </div>

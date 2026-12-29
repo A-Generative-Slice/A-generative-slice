@@ -6,7 +6,6 @@ import {
 } from 'lucide-react';
 import {
     ACTIVE_PARTNERS,
-    CHARACTER_ACCENTS,
     SERVICE_CATEGORIES
 } from '../data/servicesData';
 
@@ -18,8 +17,6 @@ const PILLAR_ICONS = {
 
 /* Homepage depth: 3 AI Wing pillars, active monthly partners, local advantage, manifesto, insights. */
 export const HomeDepth = () => {
-    const auditChar = CHARACTER_ACCENTS.audit;
-
     return (
         <>
             {/* Three Core AI Wing Pillars */}
@@ -100,8 +97,8 @@ export const HomeDepth = () => {
                         <Link to="/services/" className="inline-flex items-center gap-2 text-orange-600 dark:text-orange-400 hover:gap-3 transition-all">
                             Full AI Wing overview <ArrowRight className="w-4 h-4" />
                         </Link>
-                        <Link to="/chennai/" className="inline-flex items-center gap-2 text-black/60 dark:text-white/60 hover:text-orange-500 transition-colors">
-                            Browse Chennai specialties <ArrowRight className="w-4 h-4" />
+                        <Link to="/projects/" className="inline-flex items-center gap-2 text-black/60 dark:text-white/60 hover:text-orange-500 transition-colors">
+                            View active partners <ArrowRight className="w-4 h-4" />
                         </Link>
                     </div>
                 </div>
@@ -192,7 +189,7 @@ export const HomeDepth = () => {
                 </div>
             </section>
 
-            {/* Local advantage + subtle cherry-on-the-top character accent */}
+            {/* Local advantage */}
             <section className="py-24 px-6">
                 <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <motion.div
@@ -226,39 +223,24 @@ export const HomeDepth = () => {
                         className="relative bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-3xl p-8 md:p-10 shadow-sm overflow-hidden"
                     >
                         <h3 className="font-black text-black dark:text-white tracking-tight text-lg mb-6">What you always get</h3>
-                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
-                            <div className="sm:col-span-8">
-                                <ul className="space-y-5">
-                                    {[
-                                        { t: 'Free walk-through call', d: 'Call even with zero AI knowledge. We map your slow work first.' },
-                                        { t: 'Private monthly scope', d: 'Matched to the work your team actually needs.' },
-                                        { t: 'First 30-day win', d: 'Fix the slowest task first before expanding further.' },
-                                        { t: 'Full ownership', d: 'Domains, ad accounts, repos, and data stay yours.' }
-                                    ].map((step, i) => (
-                                        <li key={step.t} className="flex gap-3.5">
-                                            <span className="w-7 h-7 rounded-full bg-orange-500/10 border border-orange-500/25 flex items-center justify-center shrink-0 font-mono text-[11px] font-bold text-orange-600 dark:text-orange-400">
-                                                {i + 1}
-                                            </span>
-                                            <span>
-                                                <span className="block font-bold text-black dark:text-white text-sm mb-0.5">{step.t}</span>
-                                                <span className="block text-xs text-black/55 dark:text-white/55 leading-relaxed">{step.d}</span>
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                            {/* Subtle cherry-on-the-top character accent */}
-                            <div className="sm:col-span-4 flex justify-center sm:justify-end">
-                                <img
-                                    src={auditChar.src}
-                                    alt={auditChar.alt}
-                                    width={auditChar.width}
-                                    height={auditChar.height}
-                                    loading="lazy"
-                                    className="max-h-48 sm:max-h-56 w-auto object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.2)]"
-                                />
-                            </div>
-                        </div>
+                        <ul className="space-y-5">
+                            {[
+                                { t: 'Free walk-through call', d: 'Call even with zero AI knowledge. We map your slow work first.' },
+                                { t: 'Private monthly scope', d: 'Matched to the work your team actually needs.' },
+                                { t: 'First 30-day win', d: 'Fix the slowest task first before expanding further.' },
+                                { t: 'Full ownership', d: 'Domains, ad accounts, repos, and data stay yours.' }
+                            ].map((step, i) => (
+                                <li key={step.t} className="flex gap-3.5">
+                                    <span className="w-7 h-7 rounded-full bg-orange-500/10 border border-orange-500/25 flex items-center justify-center shrink-0 font-mono text-[11px] font-bold text-orange-600 dark:text-orange-400">
+                                        {i + 1}
+                                    </span>
+                                    <span>
+                                        <span className="block font-bold text-black dark:text-white text-sm mb-0.5">{step.t}</span>
+                                        <span className="block text-xs text-black/55 dark:text-white/55 leading-relaxed">{step.d}</span>
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
                         <div className="mt-7 pt-5 border-t border-black/5 dark:border-white/10 flex flex-wrap gap-2">
                             {['You own everything', 'Tamil + English', 'NDA on request', 'Direct WhatsApp'].map((chip) => (
                                 <span key={chip} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
@@ -325,26 +307,26 @@ export const HomeDepth = () => {
                             </Link>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <Link to="/insights/custom-software-cost-chennai/" className="group border border-black/5 dark:border-white/10 rounded-2xl p-6 hover:border-orange-500/40 hover:shadow-md transition-all duration-300">
+                            <Link to="/insights/litelab-ppt-tally-autocad-ai/" className="group border border-black/5 dark:border-white/10 rounded-2xl p-6 hover:border-orange-500/40 hover:shadow-md transition-all duration-300">
                                 <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-orange-600 dark:text-orange-400 mb-3">
-                                    <BookOpen className="w-3 h-3" /> Scoping guide · 10 min
+                                    <BookOpen className="w-3 h-3" /> Case study · 8 min
                                 </span>
                                 <p className="font-black text-black dark:text-white leading-snug mb-2 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                                    How to scope and evaluate an AI or software partner in Chennai
+                                    Automating PPT decks, Tally entry, and AutoCAD BOQs inside a 35-person lighting firm
                                 </p>
                                 <p className="text-sm text-black/55 dark:text-white/55 leading-relaxed">
-                                    What drives scope, how to compare proposals, and how a monthly AI Wing works.
+                                    How six months inside LiteLab cut full-day decks to 20 minutes and shrunk 15 days of manual Tally entry to one run.
                                 </p>
                             </Link>
-                            <Link to="/insights/ai-automation-real-estate-chennai/" className="group border border-black/5 dark:border-white/10 rounded-2xl p-6 hover:border-orange-500/40 hover:shadow-md transition-all duration-300">
+                            <Link to="/insights/nas-design-3-audience-reel-system/" className="group border border-black/5 dark:border-white/10 rounded-2xl p-6 hover:border-orange-500/40 hover:shadow-md transition-all duration-300">
                                 <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-orange-600 dark:text-orange-400 mb-3">
-                                    <BookOpen className="w-3 h-3" /> Industry playbook · 9 min
+                                    <BookOpen className="w-3 h-3" /> Content playbook · 7 min
                                 </span>
                                 <p className="font-black text-black dark:text-white leading-snug mb-2 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                                    AI automation for Chennai real estate: leads &amp; site visits
+                                    How we hit 20,000 reach in Month 1 using 3-audience 2D and 3D reels
                                 </p>
                                 <p className="text-sm text-black/55 dark:text-white/55 leading-relaxed">
-                                    Stop portal lead leakage with instant WhatsApp follow-up, Tamil AI qualification, and automated booking.
+                                    The research framework behind NAS Design’s daily reels for architects, homeowners, and corporate buyers.
                                 </p>
                             </Link>
                         </div>

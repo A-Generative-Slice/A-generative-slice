@@ -23,7 +23,6 @@ export const Navbar = ({ isDark, toggleTheme }: NavbarProps) => {
     const navLinks = [
         { name: 'Services', path: '/services' },
         { name: 'Partners', path: '/projects' },
-        { name: 'Chennai', path: '/chennai' },
         { name: 'Insights', path: '/insights' },
         { name: 'About', path: '/about' },
         { name: 'Contact', path: '/contact' }

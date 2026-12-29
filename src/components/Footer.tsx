@@ -1,4 +1,5 @@
 import { FaInstagram, FaLinkedin, FaGithub, FaWhatsapp } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logoImg from '../assets/logo.jpg';
@@ -39,11 +40,11 @@ export const Footer = () => {
         {
             heading: 'Guides & Proof',
             links: [
-                { label: 'WhatsApp Automation', to: '/chennai/whatsapp-automation/' },
-                { label: 'AI Chatbots', to: '/chennai/ai-chatbots/' },
-                { label: 'Insights & Playbooks', to: '/insights/' },
-                { label: 'How to Scope a Partner', to: '/insights/custom-software-cost-chennai/' },
-                { label: 'Sree Ambal Case Study', to: '/insights/sree-ambal-catering/' }
+                { label: 'LiteLab Case Study', to: '/insights/litelab-ppt-tally-autocad-ai/' },
+                { label: 'NAS Design 20K Playbook', to: '/insights/nas-design-3-audience-reel-system/' },
+                { label: 'Your Huckleberry Case Study', to: '/insights/your-huckleberry-ordering-crm-pitching/' },
+                { label: 'All Insights', to: '/insights/' },
+                { label: 'WhatsApp & AI Chatbots', to: '/chennai/whatsapp-automation/' }
             ]
         }
     ];
@@ -96,8 +97,12 @@ export const Footer = () => {
                         <FaLinkedin className="w-5 h-5" />
                     </a>
                     <a href="https://github.com/A-Generative-Slice" target="_blank" rel="noopener noreferrer"
-                        className="text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-colors" title="GitHub">
+                        className="text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-colors" title="GitHub" aria-label="GitHub">
                         <FaGithub className="w-5 h-5" />
+                    </a>
+                    <a href={companyContacts.socials.x} target="_blank" rel="noopener noreferrer"
+                        className="text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-colors" title="X (Twitter)" aria-label="X (Twitter)">
+                        <FaXTwitter className="w-5 h-5" />
                     </a>
                     <a href="https://wa.me/917812891494" target="_blank" rel="noopener noreferrer"
                         className="text-black/40 dark:text-white/40 hover:text-green-500 transition-colors" title="WhatsApp">

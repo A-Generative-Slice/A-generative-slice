@@ -6,6 +6,7 @@ import {
     Presentation, FolderKanban
 } from 'lucide-react';
 import { submitForm, type LeadFormData } from '../utils/formSubmit';
+import { buildWhatsAppFallbackUrl } from '../data/config';
 
 interface SliceProduct {
     id: string;
@@ -132,6 +133,7 @@ export const ProductsSection = () => {
         instagram: ''
     });
     const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+    const [errorMsg, setErrorMsg] = useState('');
 
     const handleInquireProduct = (productName: string) => {
         setFormData(prev => ({ ...prev, category: productName }));
@@ -144,8 +146,8 @@ export const ProductsSection = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setStatus('sending');
+        setErrorMsg('');
 
-        // Save backup to localStorage
         try {
             const existing = JSON.parse(localStorage.getItem('ags_prodx_leads') || '[]');
             existing.push({
@@ -157,30 +159,35 @@ export const ProductsSection = () => {
             console.error('Local backup error:', err);
         }
 
-        try {
-            await submitForm(formData, {
-                subject: `Product Inquiry: ${formData.category || 'Product Slice'} from ${formData.fullName} (${formData.company || 'Direct'})`,
-                formType: 'Product Inquiry'
-            });
-        } catch (err) {
-            console.warn('Remote sync skipped/failed:', err);
-        }
-
-        setStatus('sent');
-        setFormData({
-            fullName: '',
-            email: '',
-            phone: '',
-            company: '',
-            category: '',
-            message: '',
-            website: '',
-            landline: '',
-            linkedIn: '',
-            instagram: ''
+        const result = await submitForm(formData, {
+            subject: `Product Inquiry: ${formData.category || 'Product Slice'} from ${formData.fullName} (${formData.company || 'Direct'})`,
+            formType: 'Product Inquiry'
         });
-        setTimeout(() => setStatus('idle'), 5000);
+
+        if (result.success) {
+            setStatus('sent');
+            setFormData({
+                fullName: '',
+                email: '',
+                phone: '',
+                company: '',
+                category: '',
+                message: '',
+                website: '',
+                landline: '',
+                linkedIn: '',
+                instagram: ''
+            });
+            setTimeout(() => setStatus('idle'), 5000);
+        } else {
+            setStatus('error');
+            setErrorMsg(result.error || 'Could not send right now. Please tap WhatsApp below.');
+        }
     };
+
+    const fallbackHref = buildWhatsAppFallbackUrl(
+        `Hi A Generative Slice! Product inquiry: ${formData.category || '-'}. Name: ${formData.fullName || '-'}, Phone: ${formData.phone || '-'}, Notes: ${formData.message || '-'}`
+    );
 
     return (
         <section id="products" className="py-32 px-6 relative z-20 bg-[#fafafa] dark:bg-[#0a0a0a] overflow-hidden">
@@ -417,9 +424,18 @@ export const ProductsSection = () => {
                                 />
                             </div>
 
+                            {status === 'error' && (
+                                <div className="rounded-xl bg-rose-500/10 border border-rose-500/25 p-3 text-xs text-rose-600 dark:text-rose-400">
+                                    <p className="mb-1">{errorMsg}</p>
+                                    <a href={fallbackHref} target="_blank" rel="noopener noreferrer" className="font-bold underline">
+                                        Send this on WhatsApp instead →
+                                    </a>
+                                </div>
+                            )}
+
                             <button
                                 type="submit"
-                                disabled={status !== 'idle'}
+                                disabled={status === 'sending' || status === 'sent'}
                                 className={`w-full py-4 rounded-2xl font-black uppercase tracking-widest text-xs text-white flex items-center justify-center gap-3 transition-all duration-300 mt-6 shadow-xl ${
                                     status === 'sent' 
                                         ? 'bg-emerald-500' 

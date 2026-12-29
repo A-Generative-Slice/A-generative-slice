@@ -112,9 +112,27 @@ export const ROUTES = [
   },
   {
     path: '/insights',
-    title: 'Insights — AI Playbooks & Case Studies | A Generative Slice',
-    description: 'Practical AI automation playbooks, scoping frameworks, and real client case studies from A Generative Slice, Chennai.',
+    title: 'Insights — AI Case Studies & Playbooks | A Generative Slice',
+    description: 'Deep case studies from LiteLab, NAS Design & Construction, and Your Huckleberry, plus practical AI playbooks written in plain language.',
     priority: '0.8', changefreq: 'weekly', sitemap: true
+  },
+  {
+    path: '/insights/litelab-ppt-tally-autocad-ai',
+    title: 'LiteLab Case Study: PPT Decks, Tally & AutoCAD BOQ Automation',
+    description: 'Six months embedded inside LiteLab Design Consultants LLP: turning 3 people’s full-day PPT work into 20 minutes, compressing 15 days of Tally entry into one prompt, and linking AI prompting to AutoCAD BOQs.',
+    priority: '0.9', changefreq: 'monthly', sitemap: true
+  },
+  {
+    path: '/insights/nas-design-3-audience-reel-system',
+    title: 'NAS Design Case Study: 20,000 Reach in Month 1 With 3-Audience Reels',
+    description: 'How A Generative Slice built NAS Design & Construction’s website, SEO, social channels, and daily 3-audience animation framework to hit 20,000 reach in Month 1 without generic AI video templates.',
+    priority: '0.9', changefreq: 'monthly', sitemap: true
+  },
+  {
+    path: '/insights/your-huckleberry-ordering-crm-pitching',
+    title: 'Your Huckleberry Case Study: 3D Ordering Website, Kitchen CRM & 80 Daily Pitches',
+    description: 'How A Generative Slice built a 3D-animated ordering website with scan-and-verify checkout, a kitchen CRM, local SEO, and ~80 daily corporate pitch emails for a 10-person cake kitchen.',
+    priority: '0.9', changefreq: 'monthly', sitemap: true
   },
   {
     path: '/insights/custom-software-cost-chennai',

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, MessageSquare, MapPin, Clock, Mail, Phone, ExternalLink } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaInstagram, FaWhatsapp } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import { submitForm } from '../utils/formSubmit';
 import { buildWhatsAppFallbackUrl, companyContacts } from '../data/config';
 
@@ -273,7 +274,7 @@ export const ContactSection = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: 0.4 }}
-                    className="grid grid-cols-2 sm:grid-cols-4 gap-4"
+                    className="grid grid-cols-2 sm:grid-cols-5 gap-4"
                 >
                     <a href="https://wa.me/917812891494" target="_blank" rel="noopener noreferrer" 
                        className="group flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gray-50 dark:bg-[#111111] border border-black/5 dark:border-white/5 hover:border-green-500/50 hover:bg-green-500/5 transition-all">
@@ -285,13 +286,18 @@ export const ContactSection = () => {
                         <FaInstagram className="w-6 h-6 text-pink-500 group-hover:scale-110 transition-transform" />
                         <span className="text-black/70 dark:text-white/70 text-sm font-medium">Instagram</span>
                     </a>
+                    <a href={companyContacts.socials.x} target="_blank" rel="noopener noreferrer"
+                       className="group flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gray-50 dark:bg-[#111111] border border-black/5 dark:border-white/5 hover:border-black/50 dark:hover:border-white/50 hover:bg-black/5 dark:hover:bg-white/5 transition-all">
+                        <FaXTwitter className="w-6 h-6 text-black dark:text-white group-hover:scale-110 transition-transform" />
+                        <span className="text-black/70 dark:text-white/70 text-sm font-medium">X / Twitter</span>
+                    </a>
                     <a href="https://github.com/A-Generative-Slice" target="_blank" rel="noopener noreferrer"
                        className="group flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gray-50 dark:bg-[#111111] border border-black/5 dark:border-white/5 hover:border-black/50 dark:hover:border-white/50 hover:bg-black/5 dark:hover:bg-white/5 transition-all">
                         <FaGithub className="w-6 h-6 text-black dark:text-white group-hover:scale-110 transition-transform" />
                         <span className="text-black/70 dark:text-white/70 text-sm font-medium">GitHub</span>
                     </a>
                     <a href="https://www.linkedin.com/company/107795425" target="_blank" rel="noopener noreferrer"
-                       className="group flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gray-50 dark:bg-[#111111] border border-black/5 dark:border-white/5 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all">
+                       className="group flex flex-col items-center justify-center gap-2 p-4 rounded-2xl bg-gray-50 dark:bg-[#111111] border border-black/5 dark:border-white/5 hover:border-blue-500/50 hover:bg-blue-500/5 transition-all col-span-2 sm:col-span-1">
                         <FaLinkedin className="w-6 h-6 text-blue-500 group-hover:scale-110 transition-transform" />
                         <span className="text-black/70 dark:text-white/70 text-sm font-medium">LinkedIn</span>
                     </a>

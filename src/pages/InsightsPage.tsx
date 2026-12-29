@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { BookOpen, Briefcase, ArrowUpRight, ChevronRight, PenLine } from 'lucide-react';
 import { INSIGHTS } from '../data/insights';
 import { useJsonLd, SITE, breadcrumbList } from '../utils/seo';
@@ -47,47 +46,31 @@ export const InsightsPage = () => {
     useJsonLd('insights-crumbs', schemas.crumbs);
 
     return (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
+        <div>
             <section className="pt-32 pb-24 px-6 relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(251,146,60,0.07),transparent_60%)] pointer-events-none" />
                 <div className="max-w-5xl mx-auto relative z-10">
-                    <motion.nav
+                    <nav
                         aria-label="Breadcrumb"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
                         className="flex items-center justify-center gap-1.5 text-xs font-mono text-black/40 dark:text-white/40 mb-8"
                     >
                         <Link to="/" className="hover:text-orange-500 transition-colors">Home</Link>
                         <ChevronRight className="w-3 h-3" />
                         <span className="text-black/70 dark:text-white/70">Insights</span>
-                    </motion.nav>
+                    </nav>
 
                     <div className="text-center max-w-3xl mx-auto mb-12">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-orange-500/25 bg-orange-500/5 text-orange-600 dark:text-orange-400 font-bold tracking-widest uppercase text-xs mb-6"
-                        >
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-orange-500/25 bg-orange-500/5 text-orange-600 dark:text-orange-400 font-bold tracking-widest uppercase text-xs mb-6">
                             <PenLine className="w-3.5 h-3.5" />
                             Insights from the studio
-                        </motion.div>
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 }}
-                            className="text-4xl md:text-6xl font-black text-black dark:text-white mb-6 tracking-tight leading-[1.1]"
-                        >
-                            Guides & case studies,{' '}
+                        </div>
+                        <h1 className="text-4xl md:text-6xl font-black text-black dark:text-white mb-6 tracking-tight leading-[1.1]">
+                            Guides &amp; case studies,{' '}
                             <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">written honestly</span>
-                        </motion.h1>
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2 }}
-                            className="text-black/60 dark:text-white/60 text-lg leading-relaxed"
-                        >
-                            What software really costs in Chennai, how AI automation works for local industries, and what we actually built for real clients. Written for business owners, not developers — no jargon, no inflated numbers.
-                        </motion.p>
+                        </h1>
+                        <p className="text-black/60 dark:text-white/60 text-lg leading-relaxed">
+                            Real breakdowns from LiteLab, NAS Design &amp; Construction, and Your Huckleberry, plus practical playbooks written for business owners in plain language.
+                        </p>
                     </div>
 
                     {/* Filters */}
@@ -112,50 +95,41 @@ export const InsightsPage = () => {
                     </div>
 
                     {/* Cards */}
-                    <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <AnimatePresence mode="popLayout">
-                            {entries.map((e) => (
-                                <motion.div
-                                    key={e.slug}
-                                    layout
-                                    initial={{ opacity: 0, scale: 0.96 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.96 }}
-                                    transition={{ duration: 0.3 }}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        {entries.map((e) => (
+                            <div key={e.slug}>
+                                <Link
+                                    to={`/insights/${e.slug}/`}
+                                    className="group flex flex-col h-full bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-3xl p-8 shadow-sm hover:border-orange-500/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
                                 >
-                                    <Link
-                                        to={`/insights/${e.slug}/`}
-                                        className="group flex flex-col h-full bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-3xl p-8 shadow-sm hover:border-orange-500/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
-                                    >
-                                        <div className="flex items-center justify-between gap-3 mb-5">
-                                            <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border ${
-                                                e.kind === 'guide'
-                                                    ? 'border-orange-500/25 bg-orange-500/5 text-orange-600 dark:text-orange-400'
-                                                    : 'border-emerald-500/25 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400'
-                                            }`}>
-                                                {e.kind === 'guide' ? <BookOpen className="w-3 h-3" /> : <Briefcase className="w-3 h-3" />}
-                                                {e.kind === 'guide' ? 'Guide' : 'Case study'}
-                                            </span>
-                                            <span className="text-[11px] font-mono text-black/40 dark:text-white/40">{e.readMins} min read</span>
-                                        </div>
-                                        <h2 className="text-xl font-black text-black dark:text-white tracking-tight leading-snug mb-3 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                                            {e.title}
-                                        </h2>
-                                        <p className="text-sm text-black/55 dark:text-white/55 leading-relaxed mb-6 flex-grow">{e.description}</p>
-                                        <div className="flex items-center justify-between gap-3 pt-5 border-t border-black/5 dark:border-white/10">
-                                            <span className="text-xs font-semibold text-black/40 dark:text-white/40">{formatDate(e.date)}</span>
-                                            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 dark:text-orange-400">
-                                                Read <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                                            </span>
-                                        </div>
-                                    </Link>
-                                </motion.div>
-                            ))}
-                        </AnimatePresence>
-                    </motion.div>
+                                    <div className="flex items-center justify-between gap-3 mb-5">
+                                        <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest border ${
+                                            e.kind === 'guide'
+                                                ? 'border-orange-500/25 bg-orange-500/5 text-orange-600 dark:text-orange-400'
+                                                : 'border-emerald-500/25 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400'
+                                        }`}>
+                                            {e.kind === 'guide' ? <BookOpen className="w-3 h-3" /> : <Briefcase className="w-3 h-3" />}
+                                            {e.kind === 'guide' ? 'Guide' : 'Case study'}
+                                        </span>
+                                        <span className="text-[11px] font-mono text-black/40 dark:text-white/40">{e.readMins} min read</span>
+                                    </div>
+                                    <h2 className="text-xl font-black text-black dark:text-white tracking-tight leading-snug mb-3 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                                        {e.title}
+                                    </h2>
+                                    <p className="text-sm text-black/55 dark:text-white/55 leading-relaxed mb-6 flex-grow">{e.description}</p>
+                                    <div className="flex items-center justify-between gap-3 pt-5 border-t border-black/5 dark:border-white/10">
+                                        <span className="text-xs font-semibold text-black/40 dark:text-white/40">{formatDate(e.date)}</span>
+                                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 dark:text-orange-400">
+                                            Read <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                                        </span>
+                                    </div>
+                                </Link>
+                            </div>
+                        ))}
+                    </div>
 
                     <p className="mt-12 text-center text-sm text-black/50 dark:text-white/50">
-                        Want the short version instead?{' '}
+                        Want to talk through your own setup?{' '}
                         <Link to="/contact/" className="font-bold text-orange-600 dark:text-orange-400 hover:underline">
                             Book a free consultation
                         </Link>{' '}
@@ -163,6 +137,6 @@ export const InsightsPage = () => {
                     </p>
                 </div>
             </section>
-        </motion.div>
+        </div>
     );
 };

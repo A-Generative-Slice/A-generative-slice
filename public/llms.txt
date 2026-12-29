@@ -3,7 +3,7 @@
 > A Generative Slice is a Chennai-based studio in Nungambakkam that steps inside growing businesses as their dedicated monthly AI & Tech Wing. We turn slow manual work into fast daily systems across content, websites, client pitching, and internal operations.
 
 ## Studio Details
-- **Founder**: Mohammed Hussain (@smdhussain06)
+- **Founder**: Mohammed Hussain (@smdhussain06 on GitHub & X: https://x.com/smdhussain06)
 - **MSME Registration**: UDYAM-TN-02-0471493 (Govt. of India)
 - **Office**: No: 144, Valluvar Kottam High Rd, Nungambakkam, Chennai, Tamil Nadu 600034, India (13.05692° N, 80.24248° E)
 - **Website**: https://agenerativeslice.com/
@@ -30,6 +30,9 @@ Full overview at https://agenerativeslice.com/projects/ :
 - Arusuvai Arasu (60-second banquet quote builder), Project Mald (trading ERP with OCR invoice parsing), NAS Internationals (AI-assisted visa portal), and Velvet Trunk (interactive floorplan stall booking).
 
 ## Other Pages
+- [LiteLab Case Study](https://agenerativeslice.com/insights/litelab-ppt-tally-autocad-ai/): 3 people-days to 20 min PPT pipeline, Excel-to-Tally automation, and AutoCAD BOQ prompting.
+- [NAS Design 20K Month-1 Playbook](https://agenerativeslice.com/insights/nas-design-3-audience-reel-system/): 3-audience 2D floorplan and 3D render daily reel strategy.
+- [Your Huckleberry Case Study](https://agenerativeslice.com/insights/your-huckleberry-ordering-crm-pitching/): 3D ordering site with scan-and-verify checkout, kitchen CRM, and ~80 daily corporate pitch emails.
 - [Services Hub](https://agenerativeslice.com/services/)
 - [In-House Engines (Slice Suite)](https://agenerativeslice.com/products/)
 - [Chennai Local Hub](https://agenerativeslice.com/chennai/)

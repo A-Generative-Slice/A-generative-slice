@@ -1,40 +1,8 @@
-import directorWebp from '../assets/characters/pose-director.webp';
-import megaphoneWebp from '../assets/characters/pose-megaphone.webp';
-import laptopOpsWebp from '../assets/characters/pose-laptop-ops.webp';
-import auditClipboardWebp from '../assets/characters/pose-audit-clipboard.webp';
-
 import litelabLogo from '../assets/clients/litelab-logo.webp';
 import nasLogo from '../assets/clients/nas-design-logo.webp';
 import huckleberryLogo from '../assets/clients/huckleberry-logo.webp';
 import sreeAmbalLogo from '../assets/clients/sree-ambal-logo.webp';
 import roseChemicalsLogo from '../assets/clients/rose-chemicals-logo.webp';
-
-export const CHARACTER_ACCENTS = {
-    director: {
-        src: directorWebp,
-        width: 431,
-        height: 920,
-        alt: '3D studio character holding a clapperboard for daily AI video and websites'
-    },
-    megaphone: {
-        src: megaphoneWebp,
-        width: 503,
-        height: 920,
-        alt: '3D studio character holding an orange megaphone for client pitching and outreach'
-    },
-    laptopOps: {
-        src: laptopOpsWebp,
-        width: 458,
-        height: 920,
-        alt: '3D studio character working on a laptop for team workflow automation'
-    },
-    audit: {
-        src: auditClipboardWebp,
-        width: 378,
-        height: 920,
-        alt: '3D studio character with a clipboard ready for a free business AI audit'
-    }
-} as const;
 
 export interface ActivePartner {
     id: string;
@@ -45,6 +13,8 @@ export interface ActivePartner {
     tenure: string;
     logo: string;
     url: string;
+    caseStudyTo: string;
+    headlineMetric: string;
     summary: string;
     whatWeRun: string[];
     scopeTags: string[];
@@ -60,14 +30,17 @@ export const ACTIVE_PARTNERS: ActivePartner[] = [
         tenure: '6 Months Embedded',
         logo: litelabLogo,
         url: 'https://www.litelab.in/',
+        caseStudyTo: '/insights/litelab-ppt-tally-autocad-ai/',
+        headlineMetric: '3 people-days to 20 min PPT decks',
         summary:
-            'We work directly inside their 35-person lighting practice across Design, Accounts, HR, and Planning. Automations built there turn multi-day manual jobs into single-prompt runs.',
+            'Embedded across their Design, Accounts, HR, and AutoCAD engineering teams. What started as a website conversation turned into three separate automation pipelines plus ongoing AI capacity consulting.',
         whatWeRun: [
-            'Brand-template PPT deck pipeline: 3 people’s full-day work cut to 20 minutes from one prompt',
-            'Excel-to-Tally accounts workflow compressing 15 days of manual entry into a single run',
-            'Installation sheets, spec sheets, LightRite Academy, plugins, and AI capacity consulting'
+            'Brand-template PPT deck pipeline cutting 3 people’s full-day work to 20 minutes from one prompt',
+            'Excel-to-Tally accounts workflow compressing 15 days of manual entry into a single run, plus HR and CRM support',
+            'AutoCAD prompting bridge for faster BOQ analysis, drawing reference costing, and custom workflows',
+            'Installation sheets, spec sheets, LightRite Academy work, custom plugins, and AI token-capacity consulting'
         ],
-        scopeTags: ['PPT Pipeline', 'Tally Automation', 'Multi-Team Ops']
+        scopeTags: ['PPT Pipeline', 'Tally Automation', 'AutoCAD & BOQ']
     },
     {
         id: 'nas-design',
@@ -78,12 +51,15 @@ export const ACTIVE_PARTNERS: ActivePartner[] = [
         tenure: '20K Reach in Month 1',
         logo: nasLogo,
         url: 'https://nasdesignconstruction.com/',
+        caseStudyTo: '/insights/nas-design-3-audience-reel-system/',
+        headlineMetric: '20,000 organic reach in Month 1',
         summary:
-            'Built their website, SEO setup, linked lead forms, and Instagram, YouTube, and Facebook pages. We publish one researched 2D or 3D animated reel every day, reaching 20,000 people in Month 1.',
+            'Built their website, SEO setup, lead forms, and Instagram, YouTube, and Facebook presence. We split content across three buyer types and ship one custom 2D or 3D animated reel daily.',
         whatWeRun: [
-            'Website, local SEO, and inquiry forms wired directly to social channels',
-            '1 custom 2D/3D animated reel daily based on real audience research',
-            'Moving directly into paid ad campaigns after Month 1 traction'
+            'Website, local SEO, and lead-collection forms linked across social channels',
+            'Custom 2D floorplan and typographic animations built for architects and engineers',
+            'Trending motion reels for homebuyers plus 3D render animations for corporate projects',
+            '20,000 reach achieved in Month 1, now moving into paid ad campaigns'
         ],
         scopeTags: ['Website & SEO', 'Daily 2D/3D Reels', 'Paid Ads']
     },
@@ -96,14 +72,17 @@ export const ACTIVE_PARTNERS: ActivePartner[] = [
         tenure: '80 Pitch Emails Daily',
         logo: huckleberryLogo,
         url: 'https://yourhuckleberry.in/',
+        caseStudyTo: '/insights/your-huckleberry-ordering-crm-pitching/',
+        headlineMetric: '~80 custom pitch emails daily',
         summary:
-            'Built their ordering website and a kitchen admin panel that analyzes incoming orders. We also drive local SEO and send around 80 custom pitch emails a day for seasonal campaigns like Christmas hampers.',
+            'Built a 3D-animated ordering website with direct payment verification, a kitchen admin CRM tracking orders end to end, local SEO, and daily event-based corporate email pitching.',
         whatWeRun: [
-            'Ordering website paired with a kitchen admin panel for order analysis',
-            'Ongoing local SEO pulling new Chennai buyers directly to the store',
-            'Around 80 personalized outreach emails per day, expanding into Meta Ads'
+            '3D-animated cake ordering website with fast scan-and-verify online checkout',
+            'Kitchen admin panel and CRM tracking order status from verification to delivery',
+            'Ongoing local SEO pulling steady Chennai buyers directly to the site',
+            'Around 80 customized corporate pitch emails daily for events and Christmas hampers, expanding into Meta Ads'
         ],
-        scopeTags: ['Kitchen Admin', 'Local SEO', 'Daily Email Pitching']
+        scopeTags: ['Ordering CRM', 'Local SEO', 'Daily Email Pitching']
     }
 ];
 
@@ -187,7 +166,9 @@ export interface ServiceCategory {
     title: string;
     highlight: string;
     summary: string;
-    character: keyof typeof CHARACTER_ACCENTS;
+    snapshotValue: string;
+    snapshotLabel: string;
+    snapshotNote: string;
     bestFor: string[];
     whatWeRun: { title: string; description: string }[];
     departmentList?: { team: string; example: string }[];
@@ -208,7 +189,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         highlight: 'Local Growth',
         summary:
             'We build fast websites, link your inquiry forms straight to social channels, and ship one custom 2D or 3D animated reel every day based on audience research. At NAS Design & Construction, that hit 20,000 reach in Month 1.',
-        character: 'director',
+        snapshotValue: '20,000',
+        snapshotLabel: 'Organic reach in Month 1',
+        snapshotNote: '1 custom 2D/3D reel per day at NAS Design & Construction before paid ads.',
         bestFor: [
             'Architecture, interior, and construction firms that need steady visual proof across Instagram, YouTube, and Facebook',
             'Bakeries, clinics, caterers, and local shops that want buyers finding them on Google first',
@@ -302,7 +285,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         highlight: 'WhatsApp Sales',
         summary:
             'We find real prospects, run daily personalized outreach like the ~80 pitch emails per day running for Your Huckleberry, and reply to incoming WhatsApp questions fast in Tamil or English.',
-        character: 'megaphone',
+        snapshotValue: '~80 / day',
+        snapshotLabel: 'Custom pitch emails sent',
+        snapshotNote: 'Corporate and seasonal hamper outreach running daily for Your Huckleberry.',
         bestFor: [
             'Bakeries, caterers, and suppliers pitching corporates, events, or seasonal hampers every week',
             'B2B studios and service firms that want consistent outreach running in the background',
@@ -396,7 +381,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         highlight: 'Internal AI Automation',
         summary:
             'We step inside 5 to 50+ person companies, sit with each department, and automate slow daily chores. At LiteLab, that cut 3 people’s full-day PPT work to 20 minutes and compressed 15 days of Tally entry into a single prompt.',
-        character: 'laptopOps',
+        snapshotValue: '20 min',
+        snapshotLabel: 'PPT deck turnaround',
+        snapshotNote: 'Down from 3 people working a full day inside LiteLab Design Consultants.',
         bestFor: [
             'Companies spending full days on client pitch decks, spec sheets, installation sheets, or brand collateral',
             'Accounts teams manually entering Excel transaction sheets into Tally every month',
