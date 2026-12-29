@@ -1,8 +1,8 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import { SmoothScrollProvider } from './components/SmoothScrollProvider';
 import { ROUTE_META } from './data/routeMeta';
 
 const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m.HomePage })));
@@ -10,6 +10,7 @@ const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then((m) => ({ de
 const ProductsPage = lazy(() => import('./pages/ProductsPage').then((m) => ({ default: m.ProductsPage })));
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ServicesPage = lazy(() => import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage })));
+const ServiceCategoryPage = lazy(() => import('./pages/ServiceCategoryPage').then((m) => ({ default: m.ServiceCategoryPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const CareersPage = lazy(() => import('./pages/CareersPage').then((m) => ({ default: m.CareersPage })));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then((m) => ({ default: m.PrivacyPage })));
@@ -24,40 +25,40 @@ const AiForHumansPage = lazy(() => import('./pages/AiForHumansPage').then((m) =>
 
 const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Dedicated AI & Tech Wing for Businesses | A Generative Slice',
-    description: 'A Generative Slice plugs into your company as your dedicated monthly AI & Tech Wing in Chennai — handling AI content, client pitching, lead conversion, and multi-team automation.'
+    title: 'Dedicated AI & Tech Wing for Businesses in Chennai | A Generative Slice',
+    description: 'A Generative Slice plugs into your company as your dedicated monthly AI & Tech Wing in Chennai — covering daily AI videos, websites, client pitching, WhatsApp sales, and multi-team automation.'
   },
   '/products': {
-    title: 'Slice Suite In-House AI Engines — A Generative Slice',
-    description: 'Explore the seven proprietary automation engines powering our clients’ AI Wings: Slice3D, SliceLeads, SliceMail, SliceInbox, SlicePPT, SliceDAM, and SliceClass.'
+    title: 'Slice Suite In-House Engines — A Generative Slice',
+    description: 'The seven internal automation engines behind our clients’ AI Wings: Slice3D, SliceLeads, SliceMail, SliceInbox, SlicePPT, SliceDAM, and SliceClass.'
   },
   '/projects': {
-    title: 'Active AI Wing Partners & Client Work — A Generative Slice',
-    description: 'See our active monthly AI Wing partners — LiteLab Design Consultants, NAS Design & Construction, and Your Huckleberry — plus production systems built in Chennai.'
+    title: 'Active Partners & Earlier Client Systems — A Generative Slice',
+    description: 'Meet our active monthly AI Wing partners — LiteLab Design Consultants, NAS Design & Construction, and Your Huckleberry — plus six production systems built in Chennai.'
   },
   '/services': {
-    title: 'Dedicated Monthly AI Wing Services — A Generative Slice',
-    description: 'Your outsourced AI & Tech Wing covering daily AI video content, client pitching, WhatsApp lead conversion, websites, SEO, Meta Ads, and multi-team internal automation.'
+    title: 'Dedicated AI & Tech Wing Services — A Generative Slice',
+    description: 'Explore the three core pillars of our monthly AI & Tech Wing: websites & daily AI content, client pitching & WhatsApp sales, and multi-team internal automation.'
   },
   '/about': {
-    title: 'About Our Chennai AI Wing Studio — A Generative Slice',
-    description: 'Led by Mohammed Hussain in Nungambakkam, Chennai — MSME-registered studio operating as an embedded AI & Tech Wing for growing businesses.'
+    title: 'Our Story & Chennai Headquarters — A Generative Slice',
+    description: 'Led by Mohammed Hussain in Nungambakkam, Chennai — an MSME-registered studio operating as an embedded AI & Tech Wing for growing businesses.'
   },
   '/contact': {
     title: 'Book a Free Business AI Audit — A Generative Slice',
-    description: 'Schedule a free Business AI Audit with our Chennai studio. We map your company’s bottlenecks and propose a tailored monthly AI Wing partnership.'
+    description: 'Schedule a free Business AI Audit with our Chennai studio. We map your team’s bottlenecks and propose a tailored monthly AI Wing scope privately.'
   },
   '/careers': {
     title: 'Careers at Our Chennai AI Studio — A Generative Slice',
-    description: 'Join our high-agency team of AI automation engineers, full-stack builders, and creative technologists embedded inside real client companies.'
+    description: 'Join our team of AI automation engineers, full-stack builders, and creative technologists working directly inside growing client companies.'
   },
   '/privacy': {
     title: 'Privacy Policy — A Generative Slice',
-    description: 'How A Generative Slice collects, uses, and protects your data across contact forms, the Slice Suite, and authorized OAuth integrations with Meta, LinkedIn, X, Reddit, and Google.'
+    description: 'How A Generative Slice collects, uses, and protects your data across contact forms, internal tools, and authorized OAuth integrations.'
   },
   '/terms': {
     title: 'Terms of Service — A Generative Slice',
-    description: 'The terms governing A Generative Slice studio services, the Slice Suite products, and API-driven automations. Governed by the laws of Chennai, Tamil Nadu, India.'
+    description: 'The terms governing A Generative Slice AI & Tech Wing services, internal software, and API-driven automations under the laws of Chennai, Tamil Nadu, India.'
   },
   '/data-deletion': {
     title: 'Data Deletion Instructions — A Generative Slice',
@@ -72,9 +73,16 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
 
 const RouteFallback = () => (
   <div className="min-h-[60vh] flex items-center justify-center" role="status" aria-label="Loading page">
-    <span className="text-xs font-bold uppercase tracking-widest text-[var(--ink-muted)]">
-      Loading…
-    </span>
+    <motion.div
+      className="flex items-center gap-2"
+      initial={{ opacity: 0.4 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.6, repeat: Infinity, repeatType: 'reverse' }}
+    >
+      <span className="w-2.5 h-2.5 rounded-full bg-orange-500" />
+      <span className="w-2.5 h-2.5 rounded-full bg-orange-400" />
+      <span className="w-2.5 h-2.5 rounded-full bg-orange-300" />
+    </motion.div>
   </div>
 );
 
@@ -90,9 +98,10 @@ const AppContent = () => {
     }
   }, [isDark]);
 
-  // Dynamic SEO title, meta & canonical on route change.
+  // Dynamic SEO title, meta, canonical & scroll-to-top on route change.
   // Canonical form uses a trailing slash to match GitHub Pages' 301 target.
   useEffect(() => {
+    window.scrollTo(0, 0);
     const key = location.pathname.replace(/\/+$/, '') || '/';
     const seo = ROUTE_SEO[key] || ROUTE_SEO['/'];
     const canonical = `https://agenerativeslice.com${key === '/' ? '/' : key + '/'}`;
@@ -120,34 +129,33 @@ const AppContent = () => {
   }, [location.pathname]);
 
   return (
-    <SmoothScrollProvider>
-      <div className="studio-grain min-h-screen bg-[var(--paper)] text-[var(--ink)] transition-colors duration-300 flex flex-col">
-        <Navbar isDark={isDark} toggleTheme={() => setIsDark(!isDark)} />
-        <main className="flex-grow">
-          <Suspense fallback={<RouteFallback />}>
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/products" element={<ProductsPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/careers" element={<CareersPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/terms" element={<TermsPage />} />
-              <Route path="/data-deletion" element={<DataDeletionPage />} />
-              <Route path="/callback" element={<CallbackPage />} />
-              <Route path="/chennai" element={<ChennaiHubPage />} />
-              <Route path="/chennai/:slug" element={<CityPage />} />
-              <Route path="/insights" element={<InsightsPage />} />
-              <Route path="/insights/:slug" element={<InsightPage />} />
-              <Route path="/ai-for-humans" element={<AiForHumansPage />} />
-            </Routes>
-          </Suspense>
-        </main>
-        <Footer />
-      </div>
-    </SmoothScrollProvider>
+    <div className="min-h-screen bg-[#fafafa] dark:bg-[#0a0a0a] text-[#111] dark:text-white transition-colors duration-300 flex flex-col">
+      <Navbar isDark={isDark} toggleTheme={() => setIsDark(!isDark)} />
+      <main className="flex-grow">
+        <Suspense fallback={<RouteFallback />}>
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/products" element={<ProductsPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:slug" element={<ServiceCategoryPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/careers" element={<CareersPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/data-deletion" element={<DataDeletionPage />} />
+            <Route path="/callback" element={<CallbackPage />} />
+            <Route path="/chennai" element={<ChennaiHubPage />} />
+            <Route path="/chennai/:slug" element={<CityPage />} />
+            <Route path="/insights" element={<InsightsPage />} />
+            <Route path="/insights/:slug" element={<InsightPage />} />
+            <Route path="/ai-for-humans" element={<AiForHumansPage />} />
+          </Routes>
+        </Suspense>
+      </main>
+      <Footer />
+    </div>
   );
 };
 

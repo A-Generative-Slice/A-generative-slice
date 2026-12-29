@@ -9,114 +9,120 @@ export const Footer = () => {
         {
             heading: 'AI Wing',
             links: [
-                { label: 'What We Run', to: '/services/' },
-                { label: 'Client Work', to: '/projects/' },
+                { label: 'Services Overview', to: '/services/' },
+                { label: 'Websites & Daily AI Video', to: '/services/content-web/' },
+                { label: 'Pitching & WhatsApp Sales', to: '/services/leads-sales/' },
+                { label: 'Multi-Team Automation', to: '/services/team-automation/' },
+                { label: 'Active Partners & Work', to: '/projects/' }
+            ]
+        },
+        {
+            heading: 'Studio',
+            links: [
                 { label: 'About Us', to: '/about/' },
-                { label: 'Free Audit', to: '/contact/' },
-                { label: 'Careers', to: '/careers/' }
+                { label: 'In-House Engines (Slice Suite)', to: '/products/' },
+                { label: 'AI & Humans Workshops', to: '/ai-for-humans/' },
+                { label: 'Careers', to: '/careers/' },
+                { label: 'Book Free Audit', to: '/contact/' }
             ]
         },
         {
-            heading: 'Tools & Guides',
+            heading: 'Chennai',
             links: [
-                { label: 'In-House Slice Tools', to: '/products/' },
-                { label: 'Insights & Case Studies', to: '/insights/' },
-                { label: 'Free Student Workshops', to: '/ai-for-humans/' },
-                { label: 'Sree Ambal Case Study', to: '/insights/sree-ambal-catering/' },
-                { label: 'Rose Chemicals Case Study', to: '/insights/rose-chemicals/' }
+                { label: 'Chennai Hub', to: '/chennai/' },
+                { label: 'AI Automation', to: '/chennai/ai-automation/' },
+                { label: 'Custom Software', to: '/chennai/custom-software/' },
+                { label: 'Web Development', to: '/chennai/web-development/' },
+                { label: 'ERP & CRM', to: '/chennai/erp-crm/' }
             ]
         },
         {
-            heading: 'Chennai Local',
+            heading: 'Guides & Proof',
             links: [
-                { label: 'Chennai Studio Hub', to: '/chennai/' },
-                { label: 'AI Automation Chennai', to: '/chennai/ai-automation/' },
-                { label: 'Custom Software Chennai', to: '/chennai/custom-software/' },
-                { label: 'Web Development Chennai', to: '/chennai/web-development/' },
-                { label: 'ERP & CRM Chennai', to: '/chennai/erp-crm/' },
                 { label: 'WhatsApp Automation', to: '/chennai/whatsapp-automation/' },
-                { label: 'AI Chatbots Chennai', to: '/chennai/ai-chatbots/' }
+                { label: 'AI Chatbots', to: '/chennai/ai-chatbots/' },
+                { label: 'Insights & Playbooks', to: '/insights/' },
+                { label: 'How to Scope a Partner', to: '/insights/custom-software-cost-chennai/' },
+                { label: 'Sree Ambal Case Study', to: '/insights/sree-ambal-catering/' }
             ]
         }
     ];
-
     return (
-        <footer className="surface-elevated border-t border-[var(--rule)] pt-14 pb-10 px-4 sm:px-6 lg:px-10">
-            <div className="max-w-7xl mx-auto">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 mb-8 border-b border-[var(--rule)]">
-                    <div className="lg:col-span-4 space-y-4">
-                        <Link to="/" className="inline-flex items-center gap-3">
-                            <div className="w-9 h-9 rounded-xl overflow-hidden border border-[var(--rule-strong)]">
-                                <img src={logoImg} alt="A Generative Slice" width={36} height={36} loading="lazy" className="w-full h-full object-cover" />
-                            </div>
-                            <span className="font-display font-extrabold text-base text-[var(--ink)]">
-                                A Generative Slice
-                            </span>
-                        </Link>
-                        <p className="text-sm text-[var(--ink-secondary)] leading-relaxed max-w-sm">
-                            Your monthly AI &amp; Tech Wing in Chennai — running daily videos, websites, client pitching, WhatsApp sales, and team automation.
-                        </p>
-                        <address className="not-italic space-y-1.5 text-xs text-[var(--ink-secondary)]">
-                            <p>
-                                <a href={companyContacts.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--signal)]">
-                                    {companyContacts.address.line1}, {companyContacts.address.area}, {companyContacts.address.stateZip}
-                                </a>
-                            </p>
-                            <p>
-                                <a href={companyContacts.phones.telHref} className="font-bold text-[var(--ink)] hover:text-[var(--signal)]">
-                                    {companyContacts.phones.primary}
-                                </a>
-                                {' · '}
-                                <a href={`mailto:${companyContacts.emails.primary}`} className="hover:text-[var(--signal)]">
-                                    {companyContacts.emails.primary}
-                                </a>
-                            </p>
-                            <p className="text-[var(--ink-muted)]">MSME Registered · {companyContacts.msmeUdyam}</p>
-                            <p className="pt-1">
-                                <a href={companyContacts.googleReviewUrl} target="_blank" rel="noopener noreferrer" className="editorial-link font-bold text-[var(--signal)]">
-                                    Verified on Google · Leave a Review
-                                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                </a>
-                            </p>
-                        </address>
+        <footer className="py-12 px-6 border-t border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-[#050505]">
+            {/* Crawlable sitemap — always in the DOM, on every route */}
+            <nav aria-label="Sitemap" className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 mb-10 border-b border-black/5 dark:border-white/5">
+                {sitemap.map((col) => (
+                    <div key={col.heading}>
+                        <p className="text-[10px] font-black uppercase tracking-widest text-black/40 dark:text-white/40 mb-3">{col.heading}</p>
+                        <ul className="space-y-2">
+                            {col.links.map((l) => (
+                                <li key={l.to}>
+                                    <Link to={l.to} className="text-xs font-medium text-black/55 dark:text-white/50 hover:text-orange-500 dark:hover:text-orange-400 transition-colors duration-300">
+                                        {l.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
                     </div>
-
-                    <nav aria-label="Footer sitemap" className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
-                        {sitemap.map((col) => (
-                            <div key={col.heading}>
-                                <p className="text-xs font-extrabold uppercase tracking-wider text-[var(--ink-muted)] mb-3.5">
-                                    {col.heading}
-                                </p>
-                                <ul className="space-y-2.5">
-                                    {col.links.map((l) => (
-                                        <li key={l.to}>
-                                            <Link to={l.to} className="editorial-link text-sm text-[var(--ink-secondary)] hover:text-[var(--signal)]">
-                                                {l.label}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        ))}
-                    </nav>
+                ))}
+            </nav>
+            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 items-center gap-6">
+                {/* Brand Identity */}
+                <div className="flex flex-col items-center md:items-start gap-1">
+                    <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-lg overflow-hidden shadow-lg shadow-black/10 dark:shadow-white/10">
+                            <img src={logoImg} alt="A Generative Slice" className="w-full h-full object-cover" />
+                        </div>
+                        <span className="text-black/70 dark:text-white/70 font-black text-xs uppercase tracking-widest">A GENERATIVE SLICE</span>
+                    </div>
+                    <a
+                        href={companyContacts.googleReviewUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-orange-600 dark:text-orange-400 hover:underline mt-1"
+                    >
+                        Verified on Google · Leave a Review <ArrowUpRight className="w-3 h-3" />
+                    </a>
                 </div>
 
-                <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div className="flex items-center gap-5">
-                        <a href={companyContacts.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-[var(--ink-muted)] hover:text-[var(--signal)] p-1"><FaInstagram className="w-4 h-4" aria-hidden="true" /></a>
-                        <a href={companyContacts.socials.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-[var(--ink-muted)] hover:text-[var(--signal)] p-1"><FaLinkedin className="w-4 h-4" aria-hidden="true" /></a>
-                        <a href={companyContacts.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-[var(--ink-muted)] hover:text-[var(--signal)] p-1"><FaGithub className="w-4 h-4" aria-hidden="true" /></a>
-                        <a href={companyContacts.whatsappAuditUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="text-[var(--ink-muted)] hover:text-[var(--signal)] p-1"><FaWhatsapp className="w-4 h-4" aria-hidden="true" /></a>
-                    </div>
+                {/* Social Links - Perfectly Centered */}
+                <div className="flex items-center justify-center gap-6">
+                    <a href="https://www.instagram.com/a_generative_slice/" target="_blank" rel="noopener noreferrer"
+                        className="text-black/40 dark:text-white/40 hover:text-pink-500 transition-colors" title="Instagram">
+                        <FaInstagram className="w-5 h-5" />
+                    </a>
+                    <a href="https://www.linkedin.com/company/107795425" target="_blank" rel="noopener noreferrer"
+                        className="text-black/40 dark:text-white/40 hover:text-blue-500 transition-colors" title="LinkedIn">
+                        <FaLinkedin className="w-5 h-5" />
+                    </a>
+                    <a href="https://github.com/A-Generative-Slice" target="_blank" rel="noopener noreferrer"
+                        className="text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-colors" title="GitHub">
+                        <FaGithub className="w-5 h-5" />
+                    </a>
+                    <a href="https://wa.me/917812891494" target="_blank" rel="noopener noreferrer"
+                        className="text-black/40 dark:text-white/40 hover:text-green-500 transition-colors" title="WhatsApp">
+                        <FaWhatsapp className="w-5 h-5" />
+                    </a>
+                </div>
 
-                    <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-5 text-xs text-[var(--ink-muted)]">
-                        <nav aria-label="Legal" className="flex items-center gap-4 font-medium">
-                            <Link to="/privacy/" className="hover:text-[var(--ink)]">Privacy</Link>
-                            <Link to="/terms/" className="hover:text-[var(--ink)]">Terms</Link>
-                            <Link to="/data-deletion/" className="hover:text-[var(--ink)]">Data Deletion</Link>
-                        </nav>
-                        <p>© {new Date().getFullYear()} A Generative Slice · Chennai</p>
-                    </div>
+                {/* Legal & Copyright */}
+                <div className="flex flex-col items-center md:items-end gap-2.5">
+                    <nav aria-label="Legal" className="flex items-center gap-3 text-xs font-medium">
+                        <Link to="/privacy" className="text-black/40 dark:text-white/30 hover:text-black dark:hover:text-white transition-colors duration-300">
+                            Privacy Policy
+                        </Link>
+                        <span className="w-1 h-1 rounded-full bg-black/15 dark:bg-white/15" aria-hidden="true" />
+                        <Link to="/terms" className="text-black/40 dark:text-white/30 hover:text-black dark:hover:text-white transition-colors duration-300">
+                            Terms of Service
+                        </Link>
+                        <span className="w-1 h-1 rounded-full bg-black/15 dark:bg-white/15" aria-hidden="true" />
+                        <Link to="/data-deletion" className="text-black/40 dark:text-white/30 hover:text-black dark:hover:text-white transition-colors duration-300">
+                            Data Deletion
+                        </Link>
+                    </nav>
+                    <p className="text-black/40 dark:text-white/30 text-sm font-medium text-center md:text-right">
+                        © {new Date().getFullYear()} A Generative Slice. All rights reserved.
+                    </p>
                 </div>
             </div>
         </footer>

@@ -1,68 +1,55 @@
-# A Generative Slice — Comprehensive Knowledge Base (Dedicated AI & Tech Wing)
+# A Generative Slice — Full Context
 
-> Grounding reference for AI assistants, search systems, and prospective B2B partners evaluating A Generative Slice.
+## Overview
+A Generative Slice is an MSME-registered studio in Nungambakkam, Chennai (`UDYAM-TN-02-0471493`), founded and led by Mohammed Hussain (`@smdhussain06`).
 
-## 1. Company Overview
-- **Legal & Operating Name**: A Generative Slice
-- **Positioning**: Dedicated Embedded AI & Tech Wing for Growing Companies
-- **Official Domain**: https://agenerativeslice.com/
-- **Founder & Director**: Mohammed Hussain (GitHub: smdhussain06, Email: smdhussain@agenerativeslice.com)
-- **Govt. of India MSME Registration**: UDYAM-TN-02-0471493
-- **Headquarters**: No: 144, Valluvar Kottam High Rd, Nungambakkam, Chennai, Tamil Nadu 600034, India (13.05692° N, 80.24248° E)
+Rather than selling one-off disconnected builds and disappearing, A Generative Slice embeds inside growing companies (typically 5 to 50+ people) as their **Dedicated Monthly AI & Tech Wing** — handling the technical, content, outreach, and internal automation work that founders and staff don't have time to run themselves.
+
+## Contact & Verification
+- **Website**: https://agenerativeslice.com/
+- **Email**: smdhussain@agenerativeslice.com
 - **Phone / WhatsApp**: +91 78128 91494
+- **Office**: No: 144, Valluvar Kottam High Rd, Nungambakkam, Chennai, Tamil Nadu 600034, India (13.05692° N, 80.24248° E)
+- **Hours**: Monday to Friday, 9:00 AM to 7:00 PM IST
 - **Google Business Profile**: https://www.google.com/maps/place/?q=place_id:ChIJe2hSqp1nUjoRsJ4PWE7ZEBs (Reviews: https://g.page/r/CbCeD1hO2RAbECE/review)
-- **Studio Hours**: Monday to Friday, 9:00 AM to 7:00 PM IST
-- **Engagement Philosophy**:
-  - Rather than building one disconnected project and leaving, A Generative Slice consults deeply with a company and embeds as its permanent outsourced AI & Tech Wing on a stable monthly partnership.
-  - Every engagement begins with a 100% Free Business AI Audit across operational, content, and sales bottlenecks, protected by standard NDAs.
-  - Scope is tailored privately to each company’s divisions and pain points (no rigid public price tiers).
-  - Clients retain full ownership of their domains, accounts, code, and data.
+- **Pricing Policy**: No rigid public price tiers. Every partnership begins with a free initial Business AI Audit and NDA on request, followed by a private monthly scope matched to actual workload.
 
-## 2. Three Core Areas Our Monthly AI Wing Runs
-1. **Content, Websites & Growth**:
-   - Fast company websites & custom ordering stores
-   - Daily AI video and social media content pipelines
-   - Local Chennai SEO, Google visibility, and Meta Ads
-2. **Leads, Client Pitching & Sales Follow-Up**:
-   - Finding verified B2B/local buyers and automated daily pitching
-   - WhatsApp Business API and Tamil/English sales reply flows
-   - Instant inquiry follow-ups, quote generation, and CRM tracking
-3. **Team Operations & Internal Automation**:
-   - Hands-on audits across Planning, Design, BOQ, Accounts, HR, and Operations
-   - Multi-team workflow automation and custom internal tools
-   - Trading ERPs, document OCR, and private/offline AI tools
+## Service Pillars
+1. **Websites, Daily AI Video & Local Growth** (`/services/content-web/`)
+   - Fast company websites, ordering stores, daily AI reels and video content, local Google SEO, and Meta Ads wired to WhatsApp.
+2. **Client Pitching, Leads & WhatsApp Sales** (`/services/leads-sales/`)
+   - Buyer research, personalized outreach and pitching, WhatsApp Business API replies (Tamil & English), and polite automated follow-ups.
+3. **Multi-Team Ops & Internal AI Automation** (`/services/team-automation/`)
+   - Hands-on audits across Planning, Design, BOQ, Accounts, HR, and Operations to turn slow PDF/Excel/email chores into reliable internal tools.
 
-## 3. Active Monthly AI Wing Partners
-1. **LiteLab Design Consultants LLP** (https://www.litelab.in/):
-   - International architectural lighting design practice operating across Chennai, Bengaluru, Hyderabad, Dubai, Milan, and Colombo (~35-person team across Planning, Design, BOQ, Content Creation, Accounts, and HR).
-   - Embedded for 6+ months automating workflows across 3 teams and shipping multiple internal operational solutions continuously.
-2. **NAS Design & Construction** (https://nasdesignconstruction.com/):
-   - Architecture and turnkey civil engineering studio in Nungambakkam, Chennai.
-   - Engineered their corporate website and deployed an automated daily AI video & content creation pipeline publishing consistently every day, now expanding into a larger monthly growth partnership.
-3. **Your Huckleberry** (https://yourhuckleberry.in/):
-   - Boutique 100% eggless patisserie and cloud kitchen in Nungambakkam / Thousand Lights, Chennai.
-   - Built their live ordering storefront, running ongoing SEO and automated client pitching, and expanding into Meta Ads campaigns under a stable monthly partnership.
+## Active Monthly Partners
+- **LiteLab Design Consultants LLP** (https://www.litelab.in/): 6+ months working alongside a ~35-person architectural lighting practice (Chennai, Bengaluru, Hyderabad, Dubai, Milan, Colombo) — automating day-to-day workflows across 3 teams spanning Planning, Design, BOQ, Content, Accounts, and HR.
+- **NAS Design & Construction** (https://nasdesignconstruction.com/): Website built and maintained plus daily AI video and social content pipeline; expanding monthly scope.
+- **Your Huckleberry** (https://yourhuckleberry.in/): Eggless bakery ordering store plus ongoing local SEO, automated client pitching, and Meta Ads.
 
-## 4. Earlier Standalone Production Systems
-- **Sree Ambal Catering** (https://agenerativeslice.com/insights/sree-ambal-catering/): Offline-first banquet inventory PWA with bilingual Tamil/English catalog for remote venues.
-- **Rose Chemicals** (https://agenerativeslice.com/insights/rose-chemicals/): B2B chemical distribution portal paired with Sarvam AI conversational WhatsApp ordering.
-- **Arusuvai Arasu**: 60-second automated banquet quotation engine with branded PDF generation.
-- **Project Mald**: Multi-godown wholesale trading ERP with vision-OCR invoice parsing, multi-currency FX (MVR, USD, EUR), and automated credit follow-up.
-- **NAS Internationals** (https://nasinternationals.com/): Travel and visa consulting portal with AI document verification.
-- **Velvet Trunk**: Interactive SVG floorplan exhibition stall booking and automated vendor invoicing.
+## Earlier Shipped Systems (6)
+- **Sree Ambal Catering**: Offline-first PWA banquet inventory in Tamil and English for remote wedding venues.
+- **Rose Chemicals**: B2B chemical distribution portal with Razorpay reconciliation and Sarvam AI WhatsApp ordering.
+- **Arusuvai Arasu**: 60-second banquet quotation builder outputting branded PDF proposals.
+- **Project Mald**: Multi-warehouse trading ERP with Tesseract OCR + Gemini invoice parsing.
+- **NAS Internationals**: Visa consulting portal with AI pre-flight document auditing.
+- **Velvet Trunk**: Interactive SVG floorplan booth reservation engine with automated invoicing.
 
-## 5. In-House Slice Suite Engines (https://agenerativeslice.com/products/)
-Proprietary automation engines developed in-house and deployed inside partner companies:
-- **Slice3D**: Browser-native interactive 3D product showcases.
-- **SliceLeads**: Autonomous local B2B prospect discovery & verification.
-- **SliceMail**: Personalized B2B pitching & outreach with strict SPF/DKIM/DMARC deliverability.
-- **SliceInbox**: Shared team inbox triage and reply drafting.
-- **SlicePPT**: Executive 16:9 deck and BOQ presentation generator.
-- **SliceDAM**: Self-hosted contract, NDA, invoice, and document vault.
-- **SliceClass**: Private training & course portal with phone OTP login.
+## In-House Engines (Slice Suite)
+Internal tools maintained at https://agenerativeslice.com/products/ to accelerate client delivery: Slice3D, SliceLeads, SliceMail, SliceInbox, SlicePPT, SliceDAM, and SliceClass.
 
-## 6. Contact & Booking a Free Business AI Audit
-- **Contact Page**: https://agenerativeslice.com/contact/
-- **Official Email**: smdhussain@agenerativeslice.com
-- **Direct Phone / WhatsApp**: +91 78128 91494
-- **Address**: No: 144, Valluvar Kottam High Rd, Nungambakkam, Chennai, Tamil Nadu 600034, India
+## Chennai Service Pages
+- https://agenerativeslice.com/chennai/
+- https://agenerativeslice.com/chennai/ai-automation/
+- https://agenerativeslice.com/chennai/custom-software/
+- https://agenerativeslice.com/chennai/web-development/
+- https://agenerativeslice.com/chennai/erp-crm/
+- https://agenerativeslice.com/chennai/whatsapp-automation/
+- https://agenerativeslice.com/chennai/ai-chatbots/
+
+## Insights & Community
+- https://agenerativeslice.com/insights/custom-software-cost-chennai/ (scoping & evaluation guide — no rigid public prices)
+- https://agenerativeslice.com/insights/ai-automation-real-estate-chennai/
+- https://agenerativeslice.com/insights/sree-ambal-catering/
+- https://agenerativeslice.com/insights/rose-chemicals/
+- https://agenerativeslice.com/ai-for-humans/ (founder manifesto + free Tamil/English AI workshops for college students & freshers)

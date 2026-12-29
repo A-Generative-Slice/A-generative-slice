@@ -10,13 +10,14 @@ This file serves as the persistent memory and technical specification for AI ass
 - **Entity**: **A Generative Slice (AGS)**
 - **Domain**: [https://agenerativeslice.com](https://agenerativeslice.com)
 - **CEO & Managing Director**: **Mohammed Hussain** (`smdhussain06`, `smdhussain@agenerativeslice.com`)
-- **Core Offering**: **Dedicated Embedded AI & Tech Wing (Monthly Partnership)** — auditing client companies end-to-end and operating their full technical & growth side under three divisions: Brand/Web/Daily AI Content (**Rio**), Lead Gen/Client Pitching/Conversion (**Jax**), and Multi-Team Process Automation & Deep Tech (**Arlo**). **Strict Policy: NEVER display public budgets or pricing tiers on the website.**
-- **Active Monthly Partners**: LiteLab Design Consultants LLP (6+ months, 35-person multi-division practice), NAS Design & Construction (web + daily AI video content pipeline), Your Huckleberry (`yourhuckleberry.in`, web + SEO + automated pitching + Meta Ads).
+- **Core Offering**: **Dedicated AI & Tech Wing** — embedded monthly partnerships spanning (1) Websites, Daily AI Video & Local Growth, (2) Client Pitching, Leads & WhatsApp Sales, and (3) Multi-Team Ops & Internal AI Automation. Zero rigid public price tiers; starts with a free Business AI Audit.
+- **Active Monthly Partners**: LiteLab Design Consultants LLP, NAS Design & Construction, Your Huckleberry.
 - **MSME Registration**: `UDYAM-TN-02-0471493` (Micro-Enterprise, Govt. of India).
+- **Verified GBP Place ID**: `ChIJe2hSqp1nUjoRsJ4PWE7ZEBs`
 - **Brand Colors**:
-  - Primary Orange: `#FF8C1A`
-  - Dark Accent: `#D97008`
-  - Deep Slate/Navy: `#0f172a` / `#1e293b`
+  - Primary Orange: `#FF5C00` / `#FF8C1A`
+  - Surfaces: `#fafafa` (light) / `#0a0a0a` (dark)
+  - Fonts: `Montserrat` (headings) + `Poppins` / `Inter` (body)
 
 ---
 

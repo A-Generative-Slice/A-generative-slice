@@ -1,31 +1,28 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
-    Bot, Code2, Globe, Database, MessageCircle, MessagesSquare,
-    ArrowRight, ArrowUpRight, MapPin, BookOpen, Check, Sparkles, GraduationCap
+    ArrowRight, ArrowUpRight, MapPin, BookOpen, Check, Sparkles, GraduationCap,
+    Film, Megaphone, Cpu
 } from 'lucide-react';
+import {
+    ACTIVE_PARTNERS,
+    CHARACTER_ACCENTS,
+    SERVICE_CATEGORIES
+} from '../data/servicesData';
 
-const SERVICES = [
-    { slug: 'ai-automation', icon: Bot, label: 'AI Automation', line: 'Workflows, document reading and follow-ups that run themselves.' },
-    { slug: 'custom-software', icon: Code2, label: 'Custom Software', line: 'Portals, dashboards and internal tools built around your business.' },
-    { slug: 'web-development', icon: Globe, label: 'Web Development', line: 'Fast websites, 3D showcases and stores designed to convert.' },
-    { slug: 'erp-crm', icon: Database, label: 'ERP & CRM', line: 'Trading ERPs with OCR invoicing, inventory and credit recovery.' },
-    { slug: 'whatsapp-automation', icon: MessageCircle, label: 'WhatsApp Automation', line: 'Official API ordering and support in Tamil and English.' },
-    { slug: 'ai-chatbots', icon: MessagesSquare, label: 'AI Chatbots', line: 'Assistants grounded in your documents, not guesswork.' }
-];
+const PILLAR_ICONS = {
+    'content-web': Film,
+    'leads-sales': Megaphone,
+    'team-automation': Cpu
+} as const;
 
-const CLIENTS = [
-    { name: 'Sree Ambal Catering', note: 'Offline-first banquet inventory PWA with a Tamil/English catalog for remote venues.', to: '/insights/sree-ambal-catering/' },
-    { name: 'Rose Chemicals', note: 'B2B distribution portal with conversational WhatsApp ordering powered by Sarvam AI.', to: '/insights/rose-chemicals/' },
-    { name: 'Arusuvai Arasu', note: 'Banquet quotations generated in about 60 seconds, delivered as PDF proposals.', to: '/projects/' },
-    { name: 'Project Mald', note: 'Full trading ERP: vision-OCR invoice reading, multi-currency FX, automated credit recovery.', to: '/projects/' }
-];
-
-/* Homepage depth: Chennai services, production proof, local advantage and reading links. */
+/* Homepage depth: 3 AI Wing pillars, active monthly partners, local advantage, manifesto, insights. */
 export const HomeDepth = () => {
+    const auditChar = CHARACTER_ACCENTS.audit;
+
     return (
         <>
-            {/* Chennai services */}
+            {/* Three Core AI Wing Pillars */}
             <section className="py-24 px-6 relative">
                 <div className="max-w-6xl mx-auto">
                     <div className="text-center mb-14">
@@ -35,7 +32,7 @@ export const HomeDepth = () => {
                             viewport={{ once: true }}
                             className="inline-flex items-center gap-2 text-orange-600 dark:text-orange-400 font-bold tracking-widest uppercase text-xs mb-4"
                         >
-                            <MapPin className="w-3.5 h-3.5" /> Chennai, Tamil Nadu
+                            <MapPin className="w-3.5 h-3.5" /> What We Run Every Month
                         </motion.div>
                         <motion.h2
                             initial={{ opacity: 0, y: 20 }}
@@ -45,7 +42,9 @@ export const HomeDepth = () => {
                             className="text-3xl md:text-5xl font-black text-black dark:text-white mb-5 tracking-tight"
                         >
                             One Chennai studio for{' '}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">everything your business runs on</span>
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">
+                                your entire AI &amp; tech side
+                            </span>
                         </motion.h2>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -54,57 +53,61 @@ export const HomeDepth = () => {
                             transition={{ delay: 0.2 }}
                             className="text-black/60 dark:text-white/60 text-lg max-w-2xl mx-auto leading-relaxed"
                         >
-                            From a single WhatsApp automation to a complete trading ERP, every service starts with a free consultation and a fixed quote. Each one has a dedicated Chennai page going deep on scope, process and honest pricing.
+                            Pick the category costing you the most time or missed business right now. Each page breaks down what we run every month and how the first 30 days unfold.
                         </motion.p>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {SERVICES.map((s, i) => (
-                            <motion.div
-                                key={s.slug}
-                                initial={{ opacity: 0, y: 24 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, margin: '-40px' }}
-                                transition={{ duration: 0.45, delay: Math.min(i * 0.06, 0.3) }}
-                            >
-                                <Link
-                                    to={`/chennai/${s.slug}/`}
-                                    className="group flex items-start gap-4 h-full bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-2xl p-6 shadow-sm hover:border-orange-500/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {SERVICE_CATEGORIES.map((cat, i) => {
+                            const Icon = PILLAR_ICONS[cat.slug];
+                            return (
+                                <motion.div
+                                    key={cat.slug}
+                                    initial={{ opacity: 0, y: 24 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, margin: '-40px' }}
+                                    transition={{ duration: 0.45, delay: i * 0.08 }}
                                 >
-                                    <span className="w-11 h-11 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center shrink-0 group-hover:bg-orange-500 group-hover:border-orange-500 transition-all duration-300">
-                                        <s.icon className="w-5 h-5 text-orange-500 group-hover:text-white transition-colors" />
-                                    </span>
-                                    <span className="min-w-0">
-                                        <span className="flex items-center gap-1.5 font-black text-black dark:text-white tracking-tight mb-1 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                                            {s.label} in Chennai
-                                            <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+                                    <Link
+                                        to={`/services/${cat.slug}/`}
+                                        className="group flex flex-col justify-between h-full bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-3xl p-7 shadow-sm hover:border-orange-500/40 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300"
+                                    >
+                                        <div>
+                                            <span className="w-12 h-12 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mb-5 group-hover:bg-orange-500 group-hover:border-orange-500 transition-all duration-300">
+                                                <Icon className="w-5 h-5 text-orange-500 group-hover:text-white transition-colors" />
+                                            </span>
+                                            <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-orange-500 mb-2">
+                                                Pillar 0{i + 1}
+                                            </span>
+                                            <h3 className="text-xl font-black text-black dark:text-white tracking-tight mb-3 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+                                                {cat.shortLabel}
+                                            </h3>
+                                            <p className="text-sm text-black/60 dark:text-white/60 leading-relaxed mb-6">
+                                                {cat.summary}
+                                            </p>
+                                        </div>
+                                        <span className="inline-flex items-center gap-1.5 text-sm font-bold text-orange-600 dark:text-orange-400">
+                                            Read how it works
+                                            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                                         </span>
-                                        <span className="block text-sm text-black/55 dark:text-white/55 leading-relaxed">{s.line}</span>
-                                    </span>
-                                </Link>
-                            </motion.div>
-                        ))}
+                                    </Link>
+                                </motion.div>
+                            );
+                        })}
                     </div>
 
-                    <div className="mt-8 text-center">
-                        <Link to="/chennai/" className="inline-flex items-center gap-2 text-sm font-bold text-orange-600 dark:text-orange-400 hover:gap-3 transition-all">
-                            Explore the full Chennai hub <ArrowRight className="w-4 h-4" />
+                    <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm font-bold">
+                        <Link to="/services/" className="inline-flex items-center gap-2 text-orange-600 dark:text-orange-400 hover:gap-3 transition-all">
+                            Full AI Wing overview <ArrowRight className="w-4 h-4" />
+                        </Link>
+                        <Link to="/chennai/" className="inline-flex items-center gap-2 text-black/60 dark:text-white/60 hover:text-orange-500 transition-colors">
+                            Browse Chennai specialties <ArrowRight className="w-4 h-4" />
                         </Link>
                     </div>
-
-                    <motion.p
-                        initial={{ opacity: 0, y: 16 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.5 }}
-                        className="mt-10 max-w-3xl mx-auto text-center text-black/60 dark:text-white/60 leading-relaxed"
-                    >
-                        Not sure which page fits your problem? Start with the workflow that wastes the most hours. If your team retypes orders or invoices, look at AI automation and WhatsApp ordering. If stock, credit and shipments live in spreadsheets, look at ERP and CRM. If customers cannot find you online, start with web development. And if you simply want a tool that matches how your business actually runs, custom software is the honest answer. Every path begins the same way: a free call, a fixed quote, and milestones you can see.
-                    </motion.p>
                 </div>
             </section>
 
-            {/* Production proof — dark band */}
+            {/* Active Monthly Partners — dark band */}
             <section className="py-24 px-6 bg-[#0a0a0a] dark:bg-[#111] relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(251,146,60,0.12),transparent_50%)] pointer-events-none" />
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
@@ -116,7 +119,7 @@ export const HomeDepth = () => {
                             viewport={{ once: true }}
                             className="text-orange-400 font-bold tracking-widest uppercase text-xs mb-4"
                         >
-                            Proof, not promises
+                            Active Monthly Partners
                         </motion.p>
                         <motion.h2
                             initial={{ opacity: 0, y: 20 }}
@@ -125,54 +128,62 @@ export const HomeDepth = () => {
                             transition={{ delay: 0.1 }}
                             className="text-3xl md:text-5xl font-black text-white mb-5 tracking-tight"
                         >
-                            Real systems, real Chennai businesses
+                            Trusted inside real teams right now
                         </motion.h2>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.2 }}
-                            className="text-white/55 text-lg max-w-2xl mx-auto leading-relaxed"
+                            className="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed"
                         >
-                            Eight client systems are live in production right now — taking orders, reading invoices, booking venues and recovering credit. These are a few of them, with daily users and real stakes.
-                        </motion.p>
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.25 }}
-                            className="text-white/45 text-base max-w-2xl mx-auto leading-relaxed mt-4"
-                        >
-                            Each system was scoped from a real workflow, quoted at a fixed price, and delivered in milestones the client could demo before paying. Several run in Tamil and English side by side, and a few keep working when the network at a remote venue drops — because that is the reality they were built for.
+                            Three companies currently rely on us month after month — alongside six earlier production systems shipped across catering, manufacturing, trading, travel, and exhibitions.
                         </motion.p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {CLIENTS.map((c, i) => (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        {ACTIVE_PARTNERS.map((partner, i) => (
                             <motion.div
-                                key={c.name}
+                                key={partner.id}
                                 initial={{ opacity: 0, y: 24 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true, margin: '-40px' }}
-                                transition={{ duration: 0.45, delay: Math.min(i * 0.07, 0.3) }}
+                                transition={{ duration: 0.45, delay: i * 0.08 }}
                             >
-                                <Link
-                                    to={c.to}
-                                    className="group flex flex-col h-full bg-white/5 border border-white/10 rounded-2xl p-7 hover:bg-white/10 hover:border-orange-500/40 transition-all duration-300"
+                                <a
+                                    href={partner.url}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group flex flex-col justify-between h-full bg-white/5 border border-white/10 rounded-3xl p-7 hover:bg-white/10 hover:border-orange-500/40 transition-all duration-300"
                                 >
-                                    <span className="flex items-center justify-between gap-3 mb-3">
-                                        <span className="font-black text-white tracking-tight">{c.name}</span>
-                                        <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
-                                    </span>
-                                    <span className="text-sm text-white/55 leading-relaxed">{c.note}</span>
-                                </Link>
+                                    <div>
+                                        <div className="flex items-center justify-between gap-3 mb-5">
+                                            <div className="w-12 h-12 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0">
+                                                <img src={partner.logo} alt={partner.name} className="w-full h-full object-contain" />
+                                            </div>
+                                            <ArrowUpRight className="w-4 h-4 text-white/35 group-hover:text-orange-400 transition-colors shrink-0" />
+                                        </div>
+                                        <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-orange-400 mb-2">
+                                            {partner.tenure}
+                                        </span>
+                                        <h3 className="font-black text-white text-xl tracking-tight mb-2">{partner.shortName}</h3>
+                                        <p className="text-sm text-white/60 leading-relaxed mb-5">{partner.summary}</p>
+                                    </div>
+                                    <div className="flex flex-wrap gap-1.5">
+                                        {partner.scopeTags.map((tag) => (
+                                            <span key={tag} className="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold text-white/80">
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </a>
                             </motion.div>
                         ))}
                     </div>
 
                     <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
                         <Link to="/projects/" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 text-white text-sm font-bold shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 hover:scale-[1.02] transition-all duration-300">
-                            See all client work <ArrowRight className="w-4 h-4" />
+                            See all partners &amp; earlier builds <ArrowRight className="w-4 h-4" />
                         </Link>
                         <Link to="/insights/" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-white text-sm font-bold hover:bg-white/10 transition-all duration-300">
                             Read the case studies
@@ -181,7 +192,7 @@ export const HomeDepth = () => {
                 </div>
             </section>
 
-            {/* Local advantage */}
+            {/* Local advantage + subtle cherry-on-the-top character accent */}
             <section className="py-24 px-6">
                 <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <motion.div
@@ -196,16 +207,13 @@ export const HomeDepth = () => {
                         </h2>
                         <div className="space-y-4 text-black/60 dark:text-white/60 leading-relaxed">
                             <p>
-                                Software for a Chennai business has to survive Chennai reality: orders that arrive as WhatsApp voice notes, invoices photographed on a phone, staff who switch between Tamil and English mid-sentence, and venues where the network drops. We build for that reality because we work inside it — our studio is in Nungambakkam, and our clients are caterers, distributors, traders and builders across this city.
+                                Real business workflows in Chennai do not look like neat SaaS demos: inquiries land as WhatsApp voice notes, supplier bills are photographed on phones, staff switch between Tamil and English mid-sentence, and venues occasionally lose signal.
                             </p>
                             <p>
-                                Being local also means accountability you can feel. You can meet the founder at the studio or at your office, demo progress in person, and reach a human on phone or WhatsApp when something needs attention. No ticket queue, no offshore handoff, no account manager relaying messages to a team you never see.
+                                Being in Nungambakkam means direct accountability. You can walk through progress with Mohammed in person or over WhatsApp — no offshore handoffs, no ticket queues, and no rotating account managers.
                             </p>
                             <p>
-                                And when your system needs to grow — a new module, a new language, a new integration — the people who built it are still the people maintaining it. That continuity is the difference between software that compounds in value and software that quietly rots.
-                            </p>
-                            <p>
-                                The same studio discipline applies whether you are a two-person trading house near Parrys Corner, a manufacturer in the Ambattur industrial estate, a clinic or showroom in T. Nagar, or a services team on the OMR IT corridor. We scope to your size and your rhythm, quote honestly for it, and build only what earns its keep. If a simpler fix serves you better than custom software, we will say so on the first call — that honesty is why clients stay with us for years.
+                                And because we stay plugged in monthly instead of disappearing after launch, every website, ad flow, and internal tool keeps adapting as your team grows.
                             </p>
                         </div>
                     </motion.div>
@@ -215,37 +223,49 @@ export const HomeDepth = () => {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true, margin: '-40px' }}
                         transition={{ duration: 0.5, delay: 0.1 }}
-                        className="bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-3xl p-8 md:p-10 shadow-sm"
+                        className="relative bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-3xl p-8 md:p-10 shadow-sm overflow-hidden"
                     >
-                        <h3 className="font-black text-black dark:text-white tracking-tight text-lg mb-6">How every engagement runs</h3>
-                        <ul className="space-y-5">
-                            {[
-                                { t: 'Free discovery call', d: 'We walk through your actual workflow and tell you honestly whether software is worth it.' },
-                                { t: 'Fixed written quote', d: 'Scope, milestones, price and timeline — approved by you before any code is written.' },
-                                { t: 'Milestone delivery', d: 'You pay against delivered, demoable progress. Most projects launch in one to three weeks.' },
-                                { t: 'Launch and lasting support', d: 'Deployed on infrastructure you own, with your team trained and a human always reachable.' }
-                            ].map((step, i) => (
-                                <li key={step.t} className="flex gap-4">
-                                    <span className="w-8 h-8 rounded-full bg-orange-500/10 border border-orange-500/25 flex items-center justify-center shrink-0 font-mono text-xs font-bold text-orange-600 dark:text-orange-400">
-                                        {i + 1}
-                                    </span>
-                                    <span>
-                                        <span className="block font-bold text-black dark:text-white text-sm mb-0.5">{step.t}</span>
-                                        <span className="block text-sm text-black/55 dark:text-white/55 leading-relaxed">{step.d}</span>
-                                    </span>
-                                </li>
-                            ))}
-                        </ul>
-                        <div className="mt-8 pt-6 border-t border-black/5 dark:border-white/10 flex flex-wrap gap-2">
-                            {['You own the code', 'Tamil + English', 'No hourly padding', 'NDA on request'].map((chip) => (
+                        <h3 className="font-black text-black dark:text-white tracking-tight text-lg mb-6">What you always get</h3>
+                        <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
+                            <div className="sm:col-span-8">
+                                <ul className="space-y-5">
+                                    {[
+                                        { t: 'Free Business AI Audit', d: 'We map your bottlenecks first — zero sales pressure.' },
+                                        { t: 'Private tailored scope', d: 'No generic public price boxes; only what helps your team.' },
+                                        { t: 'First 30-day win', d: 'Tackle the loudest pain point fast before expanding.' },
+                                        { t: 'Full ownership', d: 'Domains, ad accounts, repos, and data stay 100% yours.' }
+                                    ].map((step, i) => (
+                                        <li key={step.t} className="flex gap-3.5">
+                                            <span className="w-7 h-7 rounded-full bg-orange-500/10 border border-orange-500/25 flex items-center justify-center shrink-0 font-mono text-[11px] font-bold text-orange-600 dark:text-orange-400">
+                                                {i + 1}
+                                            </span>
+                                            <span>
+                                                <span className="block font-bold text-black dark:text-white text-sm mb-0.5">{step.t}</span>
+                                                <span className="block text-xs text-black/55 dark:text-white/55 leading-relaxed">{step.d}</span>
+                                            </span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                            {/* Subtle cherry-on-the-top character accent */}
+                            <div className="sm:col-span-4 flex justify-center sm:justify-end">
+                                <img
+                                    src={auditChar.src}
+                                    alt={auditChar.alt}
+                                    width={auditChar.width}
+                                    height={auditChar.height}
+                                    loading="lazy"
+                                    className="max-h-48 sm:max-h-56 w-auto object-contain drop-shadow-[0_14px_22px_rgba(0,0,0,0.2)]"
+                                />
+                            </div>
+                        </div>
+                        <div className="mt-7 pt-5 border-t border-black/5 dark:border-white/10 flex flex-wrap gap-2">
+                            {['You own everything', 'Tamil + English', 'NDA on request', 'Direct WhatsApp'].map((chip) => (
                                 <span key={chip} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/5 border border-emerald-500/20 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                                     <Check className="w-3 h-3" /> {chip}
                                 </span>
                             ))}
                         </div>
-                        <p className="mt-6 text-sm text-black/55 dark:text-white/55 leading-relaxed">
-                            Under the hood, every system runs on a modern, maintainable stack: React and TypeScript in the browser, Python and FastAPI behind it, Gemini, LangChain or Ollama for the AI layer, Supabase and PostgreSQL for data, and Nginx on cloud infrastructure you control. We choose boring, proven tools over fashionable ones, because your business needs software that still runs in five years and that any competent engineer can maintain. That is the whole philosophy: proven tools, honest scope, lasting support.
-                        </p>
                     </motion.div>
                 </div>
             </section>
@@ -264,7 +284,7 @@ export const HomeDepth = () => {
                         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
                             <div>
                                 <p className="inline-flex items-center gap-2 text-white/80 font-bold tracking-widest uppercase text-xs mb-4">
-                                    <Sparkles className="w-3.5 h-3.5" /> AI & Humans · A letter from our founder
+                                    <Sparkles className="w-3.5 h-3.5" /> AI &amp; Humans · Free Community Initiative
                                 </p>
                                 <h2 className="text-2xl md:text-4xl font-black text-white tracking-tight leading-tight mb-4">
                                     AI is not your competition. It’s your power tool.
@@ -275,7 +295,7 @@ export const HomeDepth = () => {
                             </div>
                             <div>
                                 <p className="text-white/80 leading-relaxed mb-6">
-                                    The honest version of the AI story — why tools delete tasks, not people — plus free hands-on workshops where freshers and college students learn the founder’s exact loop: AI from zero, learning, problem-solving and the psychology of confidence. Marks fade. Leverage compounds.
+                                    Along with our client work, we run free hands-on AI workshops in Chennai (and live online) for freshers and college students in Tamil and English.
                                 </p>
                                 <div className="flex flex-col sm:flex-row gap-3">
                                     <Link to="/ai-for-humans/" className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-orange-600 text-sm font-bold shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-300">
@@ -298,25 +318,22 @@ export const HomeDepth = () => {
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
                             <div>
                                 <p className="text-orange-500 dark:text-orange-400 font-bold tracking-widest uppercase text-xs mb-3">From our insights</p>
-                                <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white tracking-tight">Learn before you spend</h2>
+                                <h2 className="text-2xl md:text-3xl font-black text-black dark:text-white tracking-tight">Practical guides before you start</h2>
                             </div>
                             <Link to="/insights/" className="inline-flex items-center gap-2 text-sm font-bold text-orange-600 dark:text-orange-400 hover:gap-3 transition-all shrink-0">
                                 All insights <ArrowRight className="w-4 h-4" />
                             </Link>
                         </div>
-                        <p className="text-black/60 dark:text-white/60 leading-relaxed mb-8 max-w-3xl">
-                            Before you spend a rupee on software, read what the market actually charges and how real projects unfold. Our guides publish honest Chennai price ranges and plain-language playbooks, and our case studies show exactly what we built, why, and what changed for the client afterwards.
-                        </p>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <Link to="/insights/custom-software-cost-chennai/" className="group border border-black/5 dark:border-white/10 rounded-2xl p-6 hover:border-orange-500/40 hover:shadow-md transition-all duration-300">
                                 <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-orange-600 dark:text-orange-400 mb-3">
-                                    <BookOpen className="w-3 h-3" /> Pricing guide · 10 min
+                                    <BookOpen className="w-3 h-3" /> Scoping guide · 10 min
                                 </span>
                                 <p className="font-black text-black dark:text-white leading-snug mb-2 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                                    How much does custom software cost in Chennai? (2026 honest guide)
+                                    How to scope &amp; evaluate an AI or software partner in Chennai
                                 </p>
                                 <p className="text-sm text-black/55 dark:text-white/55 leading-relaxed">
-                                    Typical market ranges for websites, apps, ERPs and AI automation — and how to read any quote before you sign it.
+                                    What drives scope, how to compare proposals, and when a monthly AI Wing beats a one-off build.
                                 </p>
                             </Link>
                             <Link to="/insights/ai-automation-real-estate-chennai/" className="group border border-black/5 dark:border-white/10 rounded-2xl p-6 hover:border-orange-500/40 hover:shadow-md transition-all duration-300">
@@ -324,10 +341,10 @@ export const HomeDepth = () => {
                                     <BookOpen className="w-3 h-3" /> Industry playbook · 9 min
                                 </span>
                                 <p className="font-black text-black dark:text-white leading-snug mb-2 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
-                                    AI automation for Chennai real estate: leads & site visits
+                                    AI automation for Chennai real estate: leads &amp; site visits
                                 </p>
                                 <p className="text-sm text-black/55 dark:text-white/55 leading-relaxed">
-                                    Stop portal lead leakage with instant WhatsApp follow-up, Tamil AI qualification and automated booking.
+                                    Stop portal lead leakage with instant WhatsApp follow-up, Tamil AI qualification, and automated booking.
                                 </p>
                             </Link>
                         </div>

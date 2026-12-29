@@ -1,38 +1,45 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HelpCircle, ChevronDown } from 'lucide-react';
+import { useJsonLd, faqPage } from '../utils/seo';
+
+const HOME_FAQS = [
+    {
+        q: 'What do you actually run for my business every month?',
+        a: 'Think of us as your own AI and tech department without hiring four full-time roles. Depending on what hurts most, we run daily AI videos, your website, local SEO, Meta Ads, client pitching, WhatsApp follow-ups, and internal multi-team automations — and stay reachable every week.'
+    },
+    {
+        q: 'What kind of companies work best with A Generative Slice?',
+        a: 'Growing businesses (typically 5 to 50+ people) with real daily headaches — inconsistent content, slow lead follow-ups, or staff stuck in repetitive Excel, PDF, and email work. Right now we work monthly with LiteLab Design Consultants, NAS Design & Construction, and Your Huckleberry.'
+    },
+    {
+        q: 'Do my staff or I need to understand AI or coding?',
+        a: 'Not at all. We work in plain English (and Tamil whenever your team prefers). Everything runs inside clean browser screens, WhatsApp, or your existing sheets — and when something needs a tweak, you just message us.'
+    },
+    {
+        q: 'Why aren’t fixed prices listed on the website?',
+        a: 'Because a 35-person lighting firm automating three internal teams needs a very different setup from a bakery running daily videos and Meta Ads. We start with a free Business AI Audit and share a clear monthly scope privately.'
+    },
+    {
+        q: 'Can we start with just one problem first?',
+        a: 'Yes. Most partners start with one clear bottleneck — like daily video content, a new ordering site, or one messy department workflow — see results in the first month, and expand from there.'
+    },
+    {
+        q: 'Who owns our website, ad accounts, and tools?',
+        a: 'You do. Every domain, ad account, spreadsheet, and custom tool stays under your name with NDA protection. You stay because the monthly work pays off — never because you are locked in.'
+    }
+];
 
 export const FAQSection = () => {
     const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-    const faqs = [
-        {
-            question: "What kinds of businesses do you work with?",
-            answer: "From local cloud kitchens, bridal couture ateliers, and architecture firms to fast-growing businesses who want their daily work automated. If you have customers to delight and hours of manual work to save, we're your crew."
-        },
-        {
-            question: "Will I need to understand coding or tech to run this?",
-            answer: "Zero. If you can use WhatsApp or send an email, you can comfortably run whatever we build for you. We keep dashboards and tools delightfully simple so you never have to wrestle with tech."
-        },
-        {
-            question: "How fast can we launch?",
-            answer: "Most projects go from initial chat to live launch in 1 to 3 weeks. We move quickly so you can start seeing real results instead of waiting through months of committee meetings."
-        },
-        {
-            question: "What happens after launch? Will you disappear?",
-            answer: "Never. We stay right by your side. If you ever need a tweak, want to add a feature, or have a question, we're just a quick phone call or message away."
-        },
-        {
-            question: "How does pricing work? Any hidden surprises?",
-            answer: "100% upfront and honest. We give you a straightforward, fixed quote before touching a single line of code. No hidden fees, no hourly padding, and no surprise bills."
-        }
-    ];
+    const schema = useMemo(() => faqPage(HOME_FAQS), []);
+    useJsonLd('home-faq', schema);
 
     return (
         <section className="py-32 px-6 bg-white dark:bg-[#050505]">
             <div className="max-w-3xl mx-auto">
                 <div className="text-center mb-16">
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -41,7 +48,7 @@ export const FAQSection = () => {
                         <HelpCircle className="w-4 h-4" />
                         Common Questions
                     </motion.div>
-                    <motion.h2 
+                    <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
@@ -52,29 +59,27 @@ export const FAQSection = () => {
                 </div>
 
                 <div className="space-y-4">
-                    {faqs.map((faq, i) => (
-                        <motion.div 
-                            key={i}
+                    {HOME_FAQS.map((faq, i) => (
+                        <motion.div
+                            key={faq.q}
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: i * 0.1 }}
+                            transition={{ delay: i * 0.08 }}
                             className="bg-gray-50 dark:bg-[#111111] border border-black/5 dark:border-white/10 rounded-2xl overflow-hidden"
                         >
-                            <div className="sr-only">
-                                <h3>{faq.question}</h3>
-                                <p>{faq.answer}</p>
-                            </div>
-                            <button 
+                            <button
+                                type="button"
+                                aria-expanded={openIndex === i}
                                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
-                                className="w-full flex items-center justify-between p-6 text-left"
+                                className="w-full flex items-center justify-between p-6 text-left gap-4"
                             >
-                                <span className="font-bold text-lg text-black dark:text-white">{faq.question}</span>
-                                <motion.div animate={{ rotate: openIndex === i ? 180 : 0 }}>
+                                <span className="font-bold text-lg text-black dark:text-white">{faq.q}</span>
+                                <motion.div animate={{ rotate: openIndex === i ? 180 : 0 }} className="shrink-0">
                                     <ChevronDown className="w-5 h-5 text-orange-500" />
                                 </motion.div>
                             </button>
-                            <AnimatePresence>
+                            <AnimatePresence initial={false}>
                                 {openIndex === i && (
                                     <motion.div
                                         initial={{ height: 0, opacity: 0 }}
@@ -83,7 +88,7 @@ export const FAQSection = () => {
                                         className="px-6 pb-6"
                                     >
                                         <p className="text-black/60 dark:text-white/60 leading-relaxed">
-                                            {faq.answer}
+                                            {faq.a}
                                         </p>
                                     </motion.div>
                                 )}

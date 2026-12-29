@@ -1,22 +1,34 @@
 export const ROUTE_META: Record<string, { title: string; description: string }> = {
+  '/services/content-web': {
+    title: 'Websites, Daily AI Video & Local Growth | A Generative Slice',
+    description: 'Fast company websites, ordering stores, daily AI video pipelines, local SEO, and Meta Ads managed as part of your monthly AI & Tech Wing in Chennai.'
+  },
+  '/services/leads-sales': {
+    title: 'Client Pitching, Leads & WhatsApp Sales | A Generative Slice',
+    description: 'Verified buyer research, personalized client pitching, Tamil and English WhatsApp Business API replies, and automatic follow-ups built for growing businesses.'
+  },
+  '/services/team-automation': {
+    title: 'Multi-Team Ops & Internal AI Automation | A Generative Slice',
+    description: 'Hands-on audits and internal AI tools across Planning, Design, BOQ, Accounts, HR, and Operations — replacing repetitive spreadsheet work for 5 to 50+ person teams.'
+  },
   '/chennai': {
-    title: 'Dedicated AI Automation & Tech Wing in Chennai | A Generative Slice',
-    description: 'A Generative Slice is Chennai’s dedicated AI & Tech Wing: embedded monthly partners, six core engineering services, and a free initial Business AI Audit.'
+    title: 'AI Automation & Dedicated Tech Wing in Chennai | A Generative Slice',
+    description: 'A Generative Slice is a Nungambakkam, Chennai studio operating as an embedded AI & Tech Wing for businesses across six local specialties. Free initial walk-through.'
   },
   '/chennai/ai-automation': {
-    title: 'AI Automation Agency in Chennai | A Generative Slice',
-    description: 'Chennai AI automation studio building multi-team workflows, document OCR, daily AI content pipelines, and WhatsApp automation. Start with a free Business AI Audit.'
+    title: 'AI Automation in Chennai | A Generative Slice',
+    description: 'Chennai AI automation built around your actual workflow: document reading, daily content pipelines, and follow-up systems. Free Business AI Audit first.'
   },
   '/chennai/custom-software': {
-    title: 'Custom Software Development Company in Chennai | A Generative Slice',
-    description: 'Custom software development in Chennai: internal portals, dashboards, PWAs, and multi-team AI systems engineered end-to-end with ongoing embedded support.'
+    title: 'Custom Software Development in Chennai | A Generative Slice',
+    description: 'Custom software development in Chennai: internal portals, dashboards, PWAs, and multi-team AI tools built end-to-end with ongoing embedded support.'
   },
   '/chennai/web-development': {
-    title: 'Web Development Company in Chennai | A Generative Slice',
-    description: 'Web development studio in Chennai crafting fast, conversion-focused websites, 3D showcases, and ordering stores powered by React, Vite, and TypeScript.'
+    title: 'Web Development in Chennai | A Generative Slice',
+    description: 'Web development in Chennai crafting fast, conversion-focused websites, 3D showcases, and ordering stores powered by React, Vite, and TypeScript.'
   },
   '/chennai/erp-crm': {
-    title: 'ERP & CRM Development Company in Chennai | A Generative Slice',
+    title: 'ERP & CRM Development in Chennai | A Generative Slice',
     description: 'Chennai ERP & CRM development: trading ERPs with vision-OCR invoicing, multi-currency FX, inventory, and automated credit recovery tailored to your operations.'
   },
   '/chennai/whatsapp-automation': {
@@ -24,16 +36,16 @@ export const ROUTE_META: Record<string, { title: string; description: string }> 
     description: 'WhatsApp Business API integration in Chennai: conversational ordering, automated lead follow-up, and support bots in Tamil and English.'
   },
   '/chennai/ai-chatbots': {
-    title: 'AI Chatbot Development Company in Chennai | A Generative Slice',
+    title: 'AI Chatbot Development in Chennai | A Generative Slice',
     description: 'AI chatbot development in Chennai: document-grounded assistants for websites, WhatsApp, and internal divisions built with Gemini, LangChain, and Ollama.'
   },
   '/insights': {
-    title: 'Insights — Chennai AI Playbooks & Case Studies | A Generative Slice',
-    description: 'Practical AI automation playbooks, scoping frameworks, and production case studies from A Generative Slice, Chennai.'
+    title: 'Insights — AI Playbooks & Case Studies | A Generative Slice',
+    description: 'Practical AI automation playbooks, scoping frameworks, and real client case studies from A Generative Slice, Chennai.'
   },
   '/insights/custom-software-cost-chennai': {
     title: 'How to Scope & Evaluate an AI or Software Partner in Chennai',
-    description: 'A practical framework for Chennai business owners: what drives software and AI automation scope, how to read proposals, and how embedded monthly AI Wings compare to one-off builds.'
+    description: 'A practical framework for Chennai business owners: what drives software and AI scope, how to read proposals, and how embedded monthly AI Wings compare to one-off builds.'
   },
   '/insights/ai-automation-real-estate-chennai': {
     title: 'AI Automation for Chennai Real Estate: Leads & Site Visits',

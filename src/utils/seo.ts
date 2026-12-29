@@ -4,6 +4,10 @@ import { useEffect } from 'react';
 export function useJsonLd(id: string, data: unknown) {
   useEffect(() => {
     const idAttr = `jsonld-${id}`;
+    if (data == null) {
+      document.getElementById(idAttr)?.remove();
+      return;
+    }
     let el = document.getElementById(idAttr) as HTMLScriptElement | null;
     if (!el) {
       el = document.createElement('script');

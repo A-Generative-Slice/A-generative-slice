@@ -5,23 +5,23 @@ export const HowItWorks = () => {
     const steps = [
         {
             num: "01",
-            title: "Ready",
-            subtitle: "Architecture & Discovery Blueprint",
-            description: "We analyze your bottlenecks, dissect the vision, and map out a high-velocity execution roadmap — zero tech fluff, pure strategic clarity.",
+            title: "Free Walk-Through",
+            subtitle: "Zero Sales Pressure",
+            description: "We sit down in Chennai or on a quick call, look at how your teams actually work day to day, and spot the 2–3 bottlenecks costing the most time or leads.",
             icon: <LayoutTemplate className="w-8 h-8 text-orange-500" />
         },
         {
             num: "02",
-            title: "Set",
-            subtitle: "Precision Engineering & Rapid Build",
-            description: "We craft your bespoke systems, autonomous AI agents, and 3D experiences with transparent milestones and real-time sprint reviews.",
+            title: "First 30-Day Win",
+            subtitle: "Real Relief Fast",
+            description: "No bloated six-month decks. We tackle your biggest headache first — daily AI videos, a fast website, WhatsApp pitching, or cleaning up slow Excel and BOQ sheets.",
             icon: <Code className="w-8 h-8 text-orange-500" />
         },
         {
             num: "03",
-            title: "Launch",
-            subtitle: "Production Deployment & Scaled Handover",
-            description: "We configure production domains, connect your CRM/data pipelines, train your team in 15 minutes, and hand you full operational command.",
+            title: "Monthly Tech Wing",
+            subtitle: "We Stay & Keep Building",
+            description: "We stay plugged into your business every month — keeping content, ads, pitching, and internal tools running smoothly while automating the next task on your list.",
             icon: <Rocket className="w-8 h-8 text-orange-500" />
         }
     ];
@@ -48,7 +48,7 @@ export const HowItWorks = () => {
                         transition={{ delay: 0.1 }}
                         className="text-4xl md:text-6xl font-black text-black dark:text-white tracking-tight"
                     >
-                        From <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Vision</span> to Scalable Reality
+                        From <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">First Audit</span> to Your Ongoing AI Wing
                     </motion.h2>
                 </div>
 

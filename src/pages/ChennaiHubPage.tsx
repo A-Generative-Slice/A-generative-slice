@@ -10,7 +10,6 @@ import { companyContacts } from '../data/config';
 import { useJsonLd, SITE, breadcrumbList, faqPage } from '../utils/seo';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { ConversionCta } from '../components/ConversionCta';
-import { STUDIO_VISUALS } from '../data/aiWingData';
 
 const SERVICE_ICONS: Record<string, typeof Bot> = {
     'ai-automation': Bot,
@@ -32,24 +31,24 @@ const SERVICE_BLURBS: Record<string, string> = {
 
 const HUB_FAQS = [
     {
-        q: 'How do monthly AI Wing engagements work with your Chennai studio?',
-        a: 'Every engagement starts with a free Business AI Audit where we study your divisions, manual workflows, content needs, and lead bottlenecks. Because every company’s size and pain points differ, we never publish rigid public price tags — we share a clear, tailored monthly partnership plan privately before any work begins.'
+        q: 'How does working with your Chennai studio start?',
+        a: 'Every engagement begins with a free Business AI Audit — a walk-through of how your teams work day to day. Instead of rigid public price boxes, we send a clear, tailored monthly scope privately once we understand your real workload.'
     },
     {
-        q: 'How long does it take to launch?',
-        a: 'Most automations, chatbots and focused websites go live in one to three weeks. Larger systems such as trading ERPs or multi-module portals take longer, and we say so upfront with a milestone plan you can track. You pay against delivered, demoable progress — never against promises.'
+        q: 'How quickly do we see results?',
+        a: 'We start with your single biggest bottleneck — whether daily AI videos, a fast website, WhatsApp lead follow-ups, or automating Excel/BOQ chores — so you feel real relief in Month 1 before expanding.'
     },
     {
         q: 'Do you only work with businesses in Chennai?',
-        a: 'No. Our studio is headquartered in Nungambakkam, Chennai, and we love meeting local clients in person, but we deliver production systems for clients anywhere. Calls, WhatsApp and milestone demos work just as well remotely, and several of our live systems serve users outside India.'
+        a: 'No. Our studio is headquartered in Nungambakkam, Chennai, and we meet local clients in person whenever helpful, while running monthly workflows remotely for multi-city teams like LiteLab across Chennai, Bengaluru, Hyderabad, Dubai, Milan, and Colombo.'
     },
     {
-        q: 'Who owns the code and the system after launch?',
-        a: 'You do. We deploy on infrastructure you own or control, hand over the repositories and credentials, and walk your team through the system in plain language. Post-launch support stays available on phone and WhatsApp — an unmaintained system quietly becomes a liability, so we never disappear after launch.'
+        q: 'Who owns the website, accounts, and tools?',
+        a: 'You do. Every domain, ad account, spreadsheet, repository, and credential stays under your company’s control with NDA protection available before discovery.'
     },
     {
-        q: 'Can you build systems that work in Tamil?',
-        a: 'Yes. Several of our production systems handle Tamil and English side by side — including multilingual catalogs for Sree Ambal Catering and conversational WhatsApp ordering for Rose Chemicals powered by Sarvam AI. If your customers or staff work in Tamil, the system should too.'
+        q: 'Can you build workflows that work in Tamil?',
+        a: 'Yes. Several of our production systems handle Tamil and English side by side — including multilingual catalogs for Sree Ambal Catering and conversational WhatsApp ordering for Rose Chemicals powered by Sarvam AI.'
     }
 ];
 
@@ -57,9 +56,9 @@ const AREAS = ['Nungambakkam', 'T. Nagar', 'Adyar', 'Velachery', 'Anna Nagar', '
 
 const STATS = [
     { value: '3', label: 'active monthly AI Wing partners' },
-    { value: '7', label: 'in-house Slice automation engines' },
-    { value: '6', label: 'core Chennai capabilities' },
-    { value: 'Free', label: 'initial Business AI Audit' }
+    { value: '6', label: 'earlier shipped client systems' },
+    { value: '3', label: 'core AI Wing pillars' },
+    { value: 'Free', label: 'first Business AI Audit' }
 ];
 
 export const ChennaiHubPage = () => {
@@ -69,9 +68,9 @@ export const ChennaiHubPage = () => {
             '@type': 'ProfessionalService',
             name: 'A Generative Slice',
             url: `${SITE}/chennai/`,
-            description: 'AI automation and custom software company in Chennai: agentic workflows, ERPs, web platforms, WhatsApp automation and RAG chatbots. Free consultation, fixed quotes, milestone delivery.',
+            description: 'Dedicated AI & Tech Wing in Nungambakkam, Chennai: daily AI videos, websites, client pitching, WhatsApp automation, and multi-team internal automation.',
             telephone: '+91-78128-91494',
-            hasMap: 'https://maps.google.com/?q=13.05692,80.24248',
+            hasMap: companyContacts.mapsUrl,
             email: 'smdhussain@agenerativeslice.com',
             address: {
                 '@type': 'PostalAddress',
@@ -97,7 +96,7 @@ export const ChennaiHubPage = () => {
     useJsonLd('hub-crumbs', schemas.crumbs);
     useJsonLd('hub-faq', schemas.faq);
 
-    const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('No: 144, Valluvar Kottam High Rd, Nungambakkam, Chennai, Tamil Nadu 600034')}`;
+    const mapsUrl = companyContacts.mapsUrl;
 
     return (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}>
@@ -129,50 +128,36 @@ export const ChennaiHubPage = () => {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1 }}
-                            className="display-hero font-extrabold text-[var(--ink)] mb-6"
+                            className="text-4xl md:text-6xl font-black text-black dark:text-white mb-8 tracking-tight leading-[1.1]"
                         >
-                            AI Automation &amp; Dedicated Tech Wing in{' '}
-                            <span className="text-[var(--signal)]">Chennai</span>
+                            AI Automation & Custom Software Company in{' '}
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Chennai</span>
                         </motion.h1>
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2 }}
-                            className="space-y-4 text-left"
+                            className="space-y-5 text-left"
                         >
-                            <p className="text-[var(--ink-secondary)] text-base sm:text-lg leading-relaxed">
-                                A Generative Slice is a hands-on AI &amp; Tech Wing in Nungambakkam, Chennai, led by Mohammed Hussain. We work directly with growing companies every month — running daily AI videos, client pitching, WhatsApp automation, websites, and internal multi-team tools.
+                            <p className="text-black/70 dark:text-white/70 text-lg leading-relaxed">
+                                A Generative Slice is a dedicated AI &amp; Tech Wing headquartered in Nungambakkam, Chennai, led by Mohammed Hussain. We plug into growing companies every month — spanning daily AI videos, websites, client pitching, WhatsApp automation, and multi-team internal systems — with three active monthly partners and six earlier shipped systems.
                             </p>
-                            <p className="text-[var(--ink-secondary)] text-sm sm:text-base leading-relaxed">
-                                Every partnership starts with a free walk-through of how your company works today. Zero confusing tech talk and zero rigid templates — we map your highest-pain bottlenecks first and tailor a clean monthly scope privately.
+                            <p className="text-black/60 dark:text-white/60 text-base leading-relaxed">
+                                This hub maps our specialized Chennai capabilities. Every partnership starts with a free Business AI Audit and a clear private monthly scope — zero jargon walls and zero generic public price boxes.
                             </p>
                         </motion.div>
-                    </div>
-
-                    <div className="mt-8 flex justify-center">
-                        <picture className="block w-44 sm:w-52 animate-prop-float">
-                            <source srcSet={STUDIO_VISUALS.propGears.webp} type="image/webp" />
-                            <img
-                                src={STUDIO_VISUALS.propGears.png}
-                                alt={STUDIO_VISUALS.propGears.alt}
-                                width={STUDIO_VISUALS.propGears.width}
-                                height={STUDIO_VISUALS.propGears.height}
-                                decoding="async"
-                                className="w-full h-auto object-contain drop-shadow-[0_16px_22px_rgba(20,20,20,0.18)]"
-                            />
-                        </picture>
                     </div>
 
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.3 }}
-                        className="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4"
+                        className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4"
                     >
                         {STATS.map((s) => (
-                            <div key={s.label} className="bg-[var(--paper-elevated)] border border-[var(--rule)] rounded-2xl p-5 text-center">
-                                <p className="text-2xl md:text-3xl font-extrabold text-[var(--signal)] mb-1">{s.value}</p>
-                                <p className="text-[11px] font-bold text-[var(--ink-muted)] uppercase tracking-wide leading-snug">{s.label}</p>
+                            <div key={s.label} className="bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-2xl p-5 shadow-sm text-center">
+                                <p className="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600 mb-1">{s.value}</p>
+                                <p className="text-[11px] font-semibold text-black/50 dark:text-white/50 uppercase tracking-wide leading-snug">{s.label}</p>
                             </div>
                         ))}
                     </motion.div>
@@ -188,7 +173,7 @@ export const ChennaiHubPage = () => {
                             Six dedicated services, one Chennai studio
                         </h2>
                         <p className="text-black/60 dark:text-white/60 max-w-2xl mx-auto leading-relaxed">
-                            Every service is scoped from your actual workflow on a free discovery call, quoted at a fixed price, delivered in visible milestones, and supported after launch. Pick the page closest to your problem — each one goes deep.
+                            Every capability is scoped from your real workflow during a free Business AI Audit, delivered steadily inside a monthly partnership, and supported directly by our Chennai team. Pick the specialty closest to what you need.
                         </p>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -240,7 +225,7 @@ export const ChennaiHubPage = () => {
                         </h2>
                         <div className="space-y-4 text-[15px] leading-relaxed text-black/60 dark:text-white/60">
                             <p>
-                                Most software agencies sell you a team by the hour and disappear after launch. We work the opposite way. You get a founder-led studio that quotes a fixed price before writing code, splits the work into milestones you can see and test, and stays reachable on phone and WhatsApp after the system is live. The number you approve is the number you pay, and the code belongs to you.
+                                Most agencies bill by the hour and vanish after launch. We work as your ongoing tech wing instead — mapping your real workflows first, delivering practical Month 1 wins, and staying reachable on phone and WhatsApp while keeping 100% of accounts, domains, and code under your ownership.
                             </p>
                             <p>
                                 We also build like a product laboratory, not a body shop. Our own Slice Suite — seven open-core products including Slice3D, SliceLeads, SliceMail and SliceClass — means the patterns we sell you are patterns we run ourselves. When we automate document reading, lead follow-up or mailbox triage for a client, we are deploying capabilities already proven in our own stack, on real infrastructure, with real users.
@@ -252,7 +237,7 @@ export const ChennaiHubPage = () => {
                         <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
                             {[
                                 'Free first consultation and honest scoping',
-                                'Fixed written quote before any code',
+                                'Private tailored monthly scope (no rigid public prices)',
                                 'Milestone delivery you can demo and test',
                                 'Tamil and English systems where it matters',
                                 'You own the code, data and infrastructure',
@@ -363,7 +348,7 @@ export const ChennaiHubPage = () => {
                                 <p className="text-xs font-bold uppercase tracking-widest text-black/40 dark:text-white/40 mb-3">Areas we serve</p>
                                 <div className="flex flex-wrap gap-2">
                                     {AREAS.map((a) => (
-                                        <span key={a} className="px-3 py-1.5 rounded-full border border-[var(--rule)] bg-[var(--paper)] text-xs font-semibold text-[var(--ink-secondary)]">
+                                        <span key={a} className="px-3 py-1.5 rounded-full border border-black/10 dark:border-white/10 bg-[#fafafa] dark:bg-[#0a0a0a] text-xs font-semibold text-black/60 dark:text-white/60">
                                             {a}
                                         </span>
                                     ))}
@@ -385,12 +370,12 @@ export const ChennaiHubPage = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <Link to="/insights/custom-software-cost-chennai/" className="group bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-2xl p-6 shadow-sm hover:border-orange-500/40 hover:shadow-md transition-all duration-300">
                                 <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-orange-600 dark:text-orange-400 mb-3">
-                                    <BookOpen className="w-3 h-3" /> Pricing guide · 10 min
+                                    <BookOpen className="w-3 h-3" /> Scoping guide · 10 min
                                 </span>
                                 <p className="font-black text-black dark:text-white leading-snug mb-2 group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
                                     How to scope &amp; evaluate an AI or software partner in Chennai
                                 </p>
-                                <p className="text-xs text-black/50 dark:text-white/50 leading-relaxed">What drives technical scope, how to read proposals, and why an embedded monthly AI Wing beats one-off builds.</p>
+                                <p className="text-xs text-black/50 dark:text-white/50 leading-relaxed">What drives scope, how to read proposals, and how a monthly AI Wing compares to one-off builds.</p>
                             </Link>
                             <Link to="/insights/ai-automation-real-estate-chennai/" className="group bg-white dark:bg-[#111] border border-black/5 dark:border-white/10 rounded-2xl p-6 shadow-sm hover:border-orange-500/40 hover:shadow-md transition-all duration-300">
                                 <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-orange-600 dark:text-orange-400 mb-3">
@@ -405,9 +390,9 @@ export const ChennaiHubPage = () => {
                     </div>
 
                     <ConversionCta
-                        eyebrow="Nungambakkam studio · Free first call"
-                        title="Talk to Chennai's AI & software studio"
-                        text="Whether you need one automation or a full ERP, start with a free conversation. We will tell you honestly what to build, what it costs, and whether it is worth doing at all."
+                        eyebrow="Nungambakkam studio · Free Business AI Audit"
+                        title="Talk to Chennai’s dedicated AI & Tech Wing"
+                        text="Whether you need daily AI videos, better WhatsApp follow-ups, or multi-team internal automation, start with a free walk-through. No sales pressure, no public price boxes."
                     />
                 </div>
             </section>
